@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KŌBŌ Architects — Architecture of silence</title>
+<meta name="description" content="KŌBŌ is an architecture practice in Tokyo and Zurich. We design quiet buildings made of light, weight, and time.">
+<meta name="theme-color" content="#e8e6e1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M8 7v18M8 16l10-9M12 13l10 12' stroke='%23e8e6e1' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/big-shoulders-display.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/inter.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/jetbrains-mono.woff2") format("woff2")}
+:root{
+  --bg:#e8e6e1; --ink:#141414; --muted:#6a6862; --line:rgba(20,20,20,.18); --soft:rgba(20,20,20,.05); --acc:#ff4a1c; --veil:rgba(10,10,10,.46);
+  --disp:"Big Shoulders Display","Arial Narrow",sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s ease,color .5s ease,opacity .28s ease}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{width:min(1440px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.o{position:relative;display:inline-block}
+.o::before{content:"";position:absolute;left:20%;right:20%;top:.07em;height:.075em;background:currentColor}
+
+header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent;color:#fff}
+header.scrolled{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;gap:20px}
+.logo{font-family:var(--disp);font-weight:800;font-size:1.9rem;letter-spacing:.06em;line-height:1;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;font-weight:400;opacity:.75}
+.nav nav{display:flex;gap:34px}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid currentColor;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono);opacity:.75;transition:opacity .25s}
+.shuffle:hover{opacity:1}
+.shuffle svg{width:12px;height:12px;transition:transform .6s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:#fff;background:#111}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 16s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 28%,rgba(0,0,0,.32) 52%,rgba(0,0,0,.82))}
+.hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 54px}
+.hero .coords{position:absolute;top:96px;left:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;opacity:.85}
+.hero .caption{position:absolute;right:0;top:96px;text-align:right;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(4.2rem,13.6vw,13.5rem);line-height:.82;letter-spacing:-.01em;text-transform:uppercase;max-width:11ch;text-shadow:0 4px 50px rgba(0,0,0,.4)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lede{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35)}
+.hero .lede p{max-width:44ch;font-size:1rem;opacity:.9}
+.scroll{display:flex;align-items:center;gap:12px}
+.scroll i{display:block;width:64px;height:1px;background:#fff;transform-origin:left;animation:line 2.2s var(--ease) infinite}
+@keyframes line{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+
+section{padding:120px 0}
+.sec-h{display:grid;grid-template-columns:220px 1fr auto;gap:24px;align-items:end;padding-bottom:26px;border-bottom:2px solid var(--ink);margin-bottom:0}
+.sec-h h2{font-family:var(--disp);font-weight:800;font-size:clamp(3rem,7.5vw,7rem);line-height:.86;text-transform:uppercase;letter-spacing:-.005em}
+.sec-h .n{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.proj{display:grid;grid-template-columns:1.2fr 1fr;min-height:82vh;border-bottom:1px solid var(--line)}
+.proj .ph{position:relative;overflow:hidden;background:#111;min-height:420px}
+.proj .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.proj:hover .ph img{transform:scale(1.05)}
+.proj .txt{padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.proj:nth-child(even) .ph{order:2}
+.proj .no{font-family:var(--disp);font-weight:800;font-size:5rem;line-height:.8;color:var(--acc)}
+.proj h3{font-family:var(--disp);font-weight:700;font-size:clamp(2.6rem,4.6vw,4.6rem);line-height:.9;text-transform:uppercase;margin:18px 0 22px}
+.proj p{color:var(--muted);max-width:42ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:26px 0}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:.86rem}
+.facts span{color:var(--muted)}
+.link{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;transition:gap .35s var(--ease),color .3s}
+.link:hover{gap:18px;color:var(--acc)}
+
+.statement{font-family:var(--disp);font-weight:600;font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.02;text-transform:uppercase;max-width:22ch;margin:64px 0 72px}
+.statement em{font-style:normal;color:var(--acc)}
+.princ{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.princ div{padding:34px 34px 34px 0;border-right:1px solid var(--line)}
+.princ div:not(:first-child){padding-left:34px}.princ div:last-child{border-right:0}
+.princ b{font-family:var(--mono);font-size:.72rem;color:var(--acc);letter-spacing:.14em}
+.princ h4{font-family:var(--disp);font-weight:700;font-size:2rem;text-transform:uppercase;margin:12px 0 10px;line-height:1}
+.princ p{color:var(--muted);font-size:.93rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-block:2px solid var(--ink)}
+.stats div{padding:30px 0;border-right:1px solid var(--line);padding-inline:24px}
+.stats div:first-child{padding-left:0}.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(3rem,6vw,5.6rem);line-height:.85}
+.stats span{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.process{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.process div{padding:34px 26px 40px 0;border-right:1px solid var(--line);position:relative}
+.process div:not(:first-child){padding-left:26px}.process div:last-child{border-right:0}
+.process div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.process div.in::before{transform:scaleX(1)}
+.process b{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.14em}
+.process h4{font-family:var(--disp);font-weight:700;font-size:2rem;text-transform:uppercase;margin:14px 0 10px;line-height:1}
+.process p{color:var(--muted);font-size:.88rem}
+
+.awards .r{display:grid;grid-template-columns:90px 1.4fr 1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:.95rem;transition:background .3s,padding .45s var(--ease),color .3s}
+.awards .r:hover{background:var(--ink);color:var(--bg);padding-inline:18px}
+.awards .r span:nth-child(2){font-weight:600}.awards .r span:nth-child(4){color:var(--muted)}.awards .r:hover span:nth-child(4){color:inherit}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding-top:64px}
+.contact h3{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5.4vw,5rem);line-height:.88;text-transform:uppercase;margin-bottom:28px}
+.mail{font-family:var(--disp);font-weight:700;font-size:clamp(1.6rem,3vw,2.6rem);text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:4px;transition:color .3s,border-color .3s}
+.mail:hover{color:var(--acc);border-color:var(--acc)}
+.studios{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;font-size:.92rem}
+.studios b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.studios span{color:var(--muted)}
+form{display:grid;gap:22px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea,.field select{font:inherit;color:inherit;background:transparent;border:0;border-bottom:2px solid var(--ink);padding:10px 0;outline:none;border-radius:0;transition:border-color .3s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--acc)}
+.field select option{background:var(--bg);color:var(--ink)}
+.field textarea{min-height:96px;resize:vertical}
+.sent{display:none;padding:40px 0}
+.sent.show{display:block;animation:rise .6s var(--ease)}
+.sent h4{font-family:var(--disp);font-weight:800;font-size:3rem;text-transform:uppercase;line-height:.9;margin-bottom:12px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+footer{padding:0 0 30px}
+.giant{font-family:var(--disp);font-weight:800;font-size:31vw;line-height:.74;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;margin:40px 0 22px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.modal{position:fixed;inset:0;z-index:100;display:none;background:var(--bg);color:var(--ink);overflow:auto}
+.modal.open{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:70px;padding:0 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mtop b{font-family:var(--disp);font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em}
+.mbody{display:grid;grid-template-columns:1.3fr 1fr;min-height:calc(100vh - 70px)}
+.mbody .ph{position:relative;min-height:60vh;background:#111}
+.mbody .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mbody .txt{padding:56px 48px}
+.mbody h3{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.9;text-transform:uppercase;margin:16px 0 24px}
+.mbody p{color:var(--muted);margin-bottom:18px;max-width:46ch}
+.ph{isolation:isolate}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s}
+.hero .ph::after{z-index:2}
+body.blueprint .ph::before{background:#2a6fc0;mix-blend-mode:color;opacity:.85}
+body.blueprint .hero .ph img{filter:grayscale(1) contrast(1.08) brightness(.95)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero .ph img{animation:none;transform:none}}
+@media (max-width:1024px){
+  .nav{grid-template-columns:1fr auto}.nav nav,.nav-r .btn{display:none}
+  .sec-h{grid-template-columns:1fr;gap:10px}
+  .proj{grid-template-columns:1fr;min-height:0}.proj .ph{min-height:56vw}.proj:nth-child(even) .ph{order:0}.proj .txt{padding:36px 0}
+  .princ,.process{grid-template-columns:1fr}.princ div,.process div{border-right:0;border-bottom:1px solid var(--line);padding:28px 0!important}
+  .stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line);padding:22px 0!important}
+  .contact,.mbody{grid-template-columns:1fr;gap:40px}.mbody .txt{padding:36px 24px}
+  .awards .r{grid-template-columns:60px 1fr}.awards .r span:nth-child(3),.awards .r span:nth-child(4){display:none}
+  section{padding:80px 0}.hero .caption{display:none}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}.shuffle span{display:none}.studios{grid-template-columns:1fr}.hero .coords{top:84px}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top">K<span class="o">O</span>B<span class="o">O</span><small>Architects</small></a>
+    <nav class="mono"><a href="#projects">01 Projects</a><a href="#practice">02 Practice</a><a href="#process">03 Process</a><a href="#contact">04 Contact</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="Roll a new look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span id="variant">—</span></button>
+      <a class="btn" href="#contact">Inquire</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="ph"><img id="heroImg" alt=""></div>
+    <div class="wrap hero-in">
+      <div class="coords">35°40′N 139°45′E — TOKYO / ZURICH</div>
+      <h1 id="h1"></h1>
+      <div class="lede">
+        <p>KŌBŌ is an architecture practice working between Tokyo and Zurich. We build quiet buildings from light, weight, and time — concrete, timber, and the patience to let them age.</p>
+        <div class="scroll mono"><i></i>Scroll</div>
+      </div>
+      <div class="caption" id="caption"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="n">01 — Selected works</span><h2>Projects</h2><span class="n">2022 — 2026</span></div>
+    </div>
+    <div id="projs"></div>
+  </section>
+
+  <section id="practice">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="n">02 — Practice</span><h2>Manifesto</h2><span class="n">Est. 2011</span></div>
+      <p class="statement reveal">We believe a building should not <em>compete</em> for attention. It should make the light, the wind, and the people inside it more <em>present</em>.</p>
+      <div class="princ">
+        <div class="reveal"><b>01</b><h4>Fewer materials</h4><p>We work with concrete, timber, glass, and stone — and usually no more than three at once. Restraint is not poverty; it is clarity.</p></div>
+        <div class="reveal" style="transition-delay:.1s"><b>02</b><h4>Light as structure</h4><p>Every room is designed around the sun’s path. We cut openings where the light is best, not where the façade is prettiest.</p></div>
+        <div class="reveal" style="transition-delay:.2s"><b>03</b><h4>Built to age</h4><p>Materials that improve with weather and use. A building should look better in fifty years than on the day it is finished.</p></div>
+      </div>
+      <div class="stats">
+        <div class="reveal"><b>15</b><span>Years of practice</span></div>
+        <div class="reveal" style="transition-delay:.08s"><b>46</b><span>Built projects</span></div>
+        <div class="reveal" style="transition-delay:.16s"><b>9</b><span>Countries</span></div>
+        <div class="reveal" style="transition-delay:.24s"><b>21</b><span>Design awards</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="n">03 — Method</span><h2>Process</h2><span class="n">Five phases</span></div>
+      <div class="process" style="margin-top:0">
+        <div class="reveal"><b>01</b><h4>Listen</h4><p>Weeks of conversation, site visits, and measurement. We learn how you live before we draw a line.</p></div>
+        <div class="reveal" style="transition-delay:.1s"><b>02</b><h4>Sketch</h4><p>Hand drawings and study models. Ideas are tested in section and plan, not in renderings.</p></div>
+        <div class="reveal" style="transition-delay:.2s"><b>03</b><h4>Model</h4><p>Physical models at 1:20 and 1:5, with real materials. Clients hold the building before it exists.</p></div>
+        <div class="reveal" style="transition-delay:.3s"><b>04</b><h4>Build</h4><p>We stay on site. Every pour, joint, and reveal is reviewed with the craftspeople who make it.</p></div>
+        <div class="reveal" style="transition-delay:.4s"><b>05</b><h4>Live</h4><p>After handover we return — to tune the light, to plant the garden, and to learn from the building.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="n">04 — Recognition</span><h2>Awards</h2><span class="n">Selected</span></div>
+      <div class="awards reveal" style="margin-top:8px">
+        <div class="r"><span class="mono">2026</span><span>Architectural Institute Prize — Shortlist</span><span>Sea Cliff House</span><span class="mono">JP</span></div>
+        <div class="r"><span class="mono">2025</span><span>Material Prize, Concrete</span><span>House for a Collector</span><span class="mono">CH</span></div>
+        <div class="r"><span class="mono">2024</span><span>International Architecture Award</span><span>Repetition / Tokyo</span><span class="mono">JP</span></div>
+        <div class="r"><span class="mono">2023</span><span>Public Space of the Year</span><span>The Stair</span><span class="mono">JP</span></div>
+        <div class="r"><span class="mono">2022</span><span>Emerging Practice — Monograph</span><span>KŌBŌ 2011–2021</span><span class="mono">DE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="n">05 — Contact</span><h2>Inquire</h2><span class="n">New commissions</span></div>
+      <div class="contact">
+        <div class="reveal">
+          <h3>Tell us about the site.</h3>
+          <a class="mail" href="mailto:studio@kobo.example">studio@kobo.example</a>
+          <div class="studios">
+            <div><b>Tokyo</b>3-14-8 Minami-Aoyama<br><span>Minato-ku, 107-0062</span></div>
+            <div><b>Zurich</b>Limmatstrasse 214<br><span>8005 Zürich</span></div>
+            <div><b>Telephone</b><span>+81 3 5555 0142</span></div>
+            <div><b>Press</b><span>press@kobo.example</span></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <form id="form">
+            <div class="field"><label for="n">Name</label><input id="n" required placeholder="Kenji Sato"></div>
+            <div class="field"><label for="e">Email</label><input id="e" type="email" required placeholder="kenji@domain.com"></div>
+            <div class="field"><label for="t">Typology</label><select id="t"><option>Private residence</option><option>Multi-unit housing</option><option>Cultural / public</option><option>Hospitality</option><option>Other</option></select></div>
+            <div class="field"><label for="m">Project</label><textarea id="m" required placeholder="Location, approximate area, timeline…"></textarea></div>
+            <button class="btn solid" type="submit" style="justify-self:start">Send inquiry</button>
+            <span class="mono" style="color:var(--muted)">Demo form — nothing is sent</span>
+          </form>
+          <div class="sent" id="sent"><span class="mono" style="color:var(--acc)">Received</span><h4>Thank you.</h4><p style="color:var(--muted)">We review every inquiry and reply within one week.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="giant">K<span class="o">O</span>B<span class="o">O</span></div>
+  <div class="legal"><span>© 2026 KŌBŌ Architects — a fictional practice, for demonstration</span><span id="seedlabel"></span></div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mtop"><b id="mtitle"></b><button class="mono" id="mclose">Close ✕</button></div>
+  <div class="mbody"><div class="ph"><img id="mimg" alt=""></div><div class="txt"><span class="mono" id="mno" style="color:var(--acc)"></span><h3 id="mh"></h3><p id="mp1"></p><p id="mp2"></p><div class="facts" id="mfacts"></div></div></div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const THEMES = [
+    { name: 'Concrete', bg: '#e8e6e1', ink: '#141414', muted: '#6a6862', line: 'rgba(20,20,20,.18)', soft: 'rgba(20,20,20,.05)', acc: '#ff4a1c' },
+    { name: 'Night', bg: '#0e0e0e', ink: '#ededed', muted: '#8c8c8c', line: 'rgba(255,255,255,.16)', soft: 'rgba(255,255,255,.05)', acc: '#ff4a1c' },
+    { name: 'Blueprint', bg: '#0e2a4c', ink: '#e8f1ff', muted: '#9db8d9', line: 'rgba(232,241,255,.2)', soft: 'rgba(232,241,255,.05)', acc: '#ffd23f', cls: 'blueprint' },
+    { name: 'Stone', bg: '#d8d0c3', ink: '#221c15', muted: '#70655a', line: 'rgba(34,28,21,.18)', soft: 'rgba(34,28,21,.05)', acc: '#b5431f' },
+  ];
+  const WORDS = ['silence', 'light', 'weight', 'time', 'stillness'];
+  const PROJECTS = [
+    { t: 'Sea Cliff House', loc: 'Seto Inland Sea', typ: 'Private residence', y: '2025', area: '320 m²', img: 'assets/img/cliff.jpg', d1: 'A concrete house anchored to a basalt headland above the Seto Inland Sea. Two volumes are joined by a glazed bridge that frames the horizon.', d2: 'Board-formed concrete inside and out, with untreated cedar ceilings that will silver in the salt air. The house has no corridors — rooms unfold along a single ramped gallery facing the water.' },
+    { t: 'House for a Collector', loc: 'Nagano', typ: 'Residence / gallery', y: '2024', area: '410 m²', img: 'assets/img/interior.jpg', d1: 'A home and private gallery for a ceramic collection, set in a larch forest at 900 metres.', d2: 'North-facing skylights wash the concrete walls in soft, even light. Floors are pale oak; the only colour comes from the work on display and the forest outside.' },
+    { t: 'Repetition / Tokyo', loc: 'Tokyo', typ: 'Multi-unit housing', y: '2023', area: '6,800 m²', img: 'assets/img/facade.jpg', d1: 'Forty-eight apartments behind a deeply recessed concrete façade that shades the interiors and gives every home a private loggia.', d2: 'The façade is a study in rhythm: one module, repeated and rotated. Behind it, each apartment is a single open room that residents divide as they wish.' },
+    { t: 'The Stair', loc: 'Kyoto', typ: 'Cultural centre', y: '2022', area: '1,250 m²', img: 'assets/img/stair.jpg', d1: 'A neighbourhood cultural centre organised around a continuous spiral stair that doubles as auditorium, gallery, and meeting place.', d2: 'Poured in one piece, the stair is the building’s structure and its social heart. A single oculus at the top marks the passing of the day.' },
+  ];
+
+  let seed = 0, rnd = null, order = [];
+
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+  const facts = p => `<div><span>Location</span><b>${p.loc}</b></div><div><span>Typology</span><b>${p.typ}</b></div><div><span>Year</span><b>${p.y}</b></div><div><span>Area</span><b>${p.area}</b></div>`;
+
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    const th = THEMES[pick(THEMES.length, 'kb-theme')];
+    const rs = document.documentElement.style;
+    ['bg', 'ink', 'muted', 'line', 'soft', 'acc'].forEach(k => rs.setProperty('--' + k, th[k]));
+    document.body.classList.toggle('blueprint', th.cls === 'blueprint');
+    document.querySelector('meta[name=theme-color]').content = th.bg;
+    $('#variant').textContent = th.name + ' · ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = 'Variant #' + String(seed % 100000).padStart(5, '0');
+    const word = WORDS[pick(WORDS.length, 'kb-word')];
+    const hi = pick(PROJECTS.length, 'kb-hero');
+    const img = $('#heroImg'); img.src = PROJECTS[hi].img; img.alt = PROJECTS[hi].t;
+    img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+    $('#h1').innerHTML = `Architecture<br>of <em>${word}.</em>`;
+    $('#caption').innerHTML = `0${hi + 1} / ${PROJECTS[hi].t}<br>${PROJECTS[hi].loc} — ${PROJECTS[hi].y}`;
+    order = shuffle(PROJECTS.map((_, i) => i), rnd);
+    const box = $('#projs'); box.innerHTML = '';
+    order.forEach((pi, k) => {
+      const p = PROJECTS[pi];
+      const el = document.createElement('article'); el.className = 'proj';
+      el.innerHTML = `<div class="ph"><img src="${p.img}" alt="${p.t}" loading="lazy"></div><div class="txt"><div><div class="no">0${k + 1}</div><h3>${p.t}</h3><p>${p.d1}</p><div class="facts">${facts(p)}</div></div><div><button class="link" data-i="${pi}">View project <span>→</span></button></div></div>`;
+      box.appendChild(el);
+    });
+    applyHeader();
+  }
+
+  function open(pi) {
+    const p = PROJECTS[pi];
+    $('#mtitle').textContent = 'KŌBŌ — ' + p.t; $('#mimg').src = p.img; $('#mimg').alt = p.t;
+    $('#mno').textContent = 'Project · ' + p.y; $('#mh').textContent = p.t; $('#mp1').textContent = p.d1; $('#mp2').textContent = p.d2; $('#mfacts').innerHTML = facts(p);
+    const m = $('#modal'); m.classList.add('open'); m.scrollTop = 0; document.body.style.overflow = 'hidden';
+  }
+  const close = () => { $('#modal').classList.remove('open'); document.body.style.overflow = ''; };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
+  $('#mclose').addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  const applyHeader = () => $('#hdr').classList.toggle('scrolled', scrollY > innerHeight - 120);
+  addEventListener('scroll', applyHeader, { passive: true });
+  $('#form').addEventListener('submit', e => { e.preventDefault(); $('#form').style.display = 'none'; $('#sent').classList.add('show'); });
+  $('#shuffle').addEventListener('click', () => {
+    document.body.classList.add('swap');
+    setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 280);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -30px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+})();
+</script>
+</body>
+</html>

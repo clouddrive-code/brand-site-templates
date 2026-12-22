@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃域 VOLT — 把极限，变成日常</title>
+<meta name="description" content="燃域 VOLT 健身：力量、体能、私教。60+ 每周课程，18 位认证教练，1,800㎡ 训练空间。">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Cpath d='M18 3L7 18h7l-2 11 13-17h-8z' fill='%23d7ff00'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/anton-400.woff2") format("woff2")}
+@font-face{font-family:"Bebas Neue";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/bebas-neue-400.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/jetbrains-mono.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/noto-sans-sc.woff2") format("woff2")}
+:root{
+  --bg:#080808; --bg2:#111; --text:#f5f5f2; --muted:#a3a39c; --dim:#6b6b66; --line:rgba(255,255,255,.14); --soft:rgba(255,255,255,.05);
+  --acc:#d7ff00; --on-acc:#080808;
+  --disp:"Anton","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; --body:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:opacity .28s ease}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(8,8,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-family:var(--disp);font-weight:400;font-size:1.9rem;line-height:1;color:var(--acc)}
+.logo span{font-weight:900;font-size:1.15rem;letter-spacing:.2em}
+.links{display:flex;gap:32px;font-size:.95rem;font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--acc)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:.74rem;color:var(--muted);transition:all .25s}
+.shuffle:hover{color:var(--text);border-color:var(--acc)}
+.shuffle svg{width:13px;height:13px;transition:transform .6s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;font-weight:700;font-size:1rem;letter-spacing:.1em;background:var(--acc);color:var(--on-acc);transition:transform .25s var(--ease),filter .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.line{background:none;color:var(--text);border:1px solid var(--line)}
+.btn.line:hover{border-color:var(--acc);color:var(--acc)}
+.btn.sm{height:38px;padding:0 18px;font-size:.9rem}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:2px;background:var(--text);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobile{display:none;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 24px 18px}
+.mobile a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+.mobile.open{display:block}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 120px}
+.hero-bg{position:absolute;inset:0 0 0 42%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1) contrast(1.2);transform:scale(1.06);animation:zoom 12s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero-bg::before{content:"";position:absolute;inset:0;background:var(--acc);mix-blend-mode:multiply;opacity:.62}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(8,8,8,.7) 22%,transparent 62%),linear-gradient(0deg,var(--bg) 0%,transparent 34%),linear-gradient(180deg,rgba(8,8,8,.6),transparent 24%)}
+.hero-in{position:relative}
+.htitle{font-family:var(--disp);font-weight:400;line-height:.86;letter-spacing:.01em}
+.htitle .cn{display:block;font-weight:900;font-size:clamp(5.2rem,15.5vw,14rem)}
+.htitle .en{display:block;font-size:clamp(5.2rem,17vw,15.5rem);color:var(--acc)}
+.slogan{font-weight:900;font-size:clamp(1.5rem,3.2vw,2.7rem);letter-spacing:.06em;margin:26px 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:14px 52px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);max-width:720px}
+.stats b{display:block;font-family:var(--disp);font-weight:400;font-size:2.4rem;line-height:1;color:var(--acc)}
+.stats span{font-size:.82rem;color:var(--muted);letter-spacing:.12em}
+.band{position:absolute;left:-5%;right:-5%;bottom:34px;background:var(--acc);color:var(--on-acc);transform:rotate(-2.2deg);overflow:hidden;white-space:nowrap;padding:12px 0;box-shadow:0 20px 60px -20px rgba(0,0,0,.8)}
+.band div{display:inline-flex;gap:30px;font-family:var(--disp);font-weight:400;font-size:1.5rem;letter-spacing:.06em;animation:scroll 24s linear infinite}
+.band div span{font-weight:900}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head h2{font-family:var(--disp);font-weight:400;font-size:clamp(3rem,7vw,6.4rem);line-height:.9}
+.head h2 span{font-weight:900}
+.head p{color:var(--muted);max-width:38ch;margin-top:14px}
+.idx{font-family:var(--mono);font-size:.74rem;color:var(--acc);letter-spacing:.2em}
+
+.days{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.days button{flex:1;min-width:84px;height:54px;border:1px solid var(--line);font-weight:700;letter-spacing:.2em;transition:all .25s}
+.days button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.days button:hover:not(.on){border-color:var(--acc);color:var(--acc)}
+.cls{display:grid;grid-template-columns:110px 1.5fr 1fr 120px 90px auto;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line);animation:rise .5s var(--ease) both}
+.cls:last-child{border-bottom:1px solid var(--line)}
+.cls .time{font-family:var(--disp);font-size:1.7rem;line-height:1}
+.cls b{font-weight:900;font-size:1.25rem;letter-spacing:.06em}
+.cls .who{color:var(--muted)}
+.flames{display:inline-flex;gap:4px}
+.flames i{width:9px;height:16px;background:var(--line);transform:skewX(-14deg)}
+.flames i.on{background:var(--acc)}
+.cls .spots{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prog{border:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.prog:hover{border-color:var(--acc);transform:translateY(-6px)}
+.prog::before{content:attr(data-n);position:absolute;right:16px;top:-14px;font-family:var(--disp);font-size:8rem;line-height:1;color:rgba(255,255,255,.05)}
+.prog .en{font-family:var(--disp);font-size:.9rem;letter-spacing:.3em;color:var(--acc)}
+.prog h3{font-weight:900;font-size:2.3rem;letter-spacing:.1em;line-height:1.2}
+.prog p{color:var(--muted);font-size:.95rem}
+.prog ul{list-style:none;display:grid;gap:8px;font-size:.92rem;color:#d5d5cf}
+.prog li::before{content:"— ";color:var(--acc)}
+.prog .price{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.prog .price b{font-family:var(--disp);font-weight:400;font-size:2.3rem;line-height:1}
+.prog .price span{color:var(--muted);font-size:.85rem}
+
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.coach{border:1px solid var(--line);padding:28px 24px;transition:background .3s,color .3s}
+.coach:hover{background:var(--acc);color:var(--on-acc)}
+.coach .av{width:76px;height:76px;display:grid;place-items:center;font-family:var(--disp);font-size:2rem;background:var(--soft);border:1px solid var(--line);margin-bottom:22px}
+.coach:hover .av{background:var(--on-acc);color:var(--acc);border-color:var(--on-acc)}
+.coach b{display:block;font-weight:900;font-size:1.4rem;letter-spacing:.1em}
+.coach span{display:block;color:var(--muted);font-size:.88rem;margin-top:4px}
+.coach:hover span{color:var(--on-acc);opacity:.8}
+.coach em{display:block;font-style:normal;font-family:var(--mono);font-size:.74rem;margin-top:16px;opacity:.75}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:48px;border:1px solid var(--line);padding:48px}
+.calc h3{font-weight:900;font-size:2rem;letter-spacing:.08em;margin-bottom:8px}
+.calc p.lead{color:var(--muted);margin-bottom:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{display:grid;gap:8px}
+.field label{font-size:.8rem;letter-spacing:.2em;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:1.1rem;font-family:var(--mono);color:var(--text);background:transparent;border:1px solid var(--line);padding:12px 14px;outline:none;border-radius:0;transition:border-color .3s;width:100%}
+.field input:focus,.field select:focus{border-color:var(--acc)}
+.field select option{background:#111;color:var(--text)}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center}
+.res{border:1px solid var(--line);padding:24px}
+.res span{font-size:.8rem;letter-spacing:.2em;color:var(--muted)}
+.res b{display:block;font-family:var(--disp);font-weight:400;font-size:3.6rem;line-height:1.05;color:var(--acc);margin:6px 0}
+.res em{font-style:normal;font-size:.9rem}
+.advice{grid-column:1/-1;border-left:3px solid var(--acc);padding:14px 0 14px 18px;color:#d5d5cf;font-size:.95rem}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{border:1px solid var(--line);padding:36px 30px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s}
+.tier.hot{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.tier h3{font-weight:900;font-size:1.5rem;letter-spacing:.2em}
+.tier .p{font-family:var(--disp);font-size:4rem;line-height:1}
+.tier .p small{font-family:var(--body);font-size:.9rem;opacity:.7;letter-spacing:.1em}
+.tier ul{list-style:none;display:grid;gap:9px;font-size:.94rem;margin:8px 0 18px;opacity:.9}
+.tier li::before{content:"✓ ";font-weight:900}
+.tier .btn{margin-top:auto;width:100%}
+.tier.hot .btn{background:var(--on-acc);color:var(--acc)}
+.tier .tag{align-self:flex-start;font-size:.7rem;letter-spacing:.3em;border:1px solid currentColor;padding:3px 10px}
+
+.join{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.join h2{font-family:var(--disp);font-weight:400;font-size:clamp(3rem,6.4vw,5.6rem);line-height:.92}
+.join h2 span{font-weight:900;color:var(--acc)}
+.join p{color:var(--muted);margin:18px 0 26px;max-width:36ch}
+form.trial{display:grid;gap:18px;border:1px solid var(--line);padding:36px}
+.sent{display:none;padding:50px 20px;text-align:center;border:1px solid var(--line)}
+.sent.show{display:block;animation:rise .6s var(--ease)}
+.sent b{display:block;font-weight:900;font-size:2rem;letter-spacing:.1em;margin-bottom:10px}
+
+footer{border-top:1px solid var(--line);padding:60px 0 36px;color:var(--muted);font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot h4{color:var(--text);font-size:.86rem;letter-spacing:.3em;margin-bottom:14px;font-weight:700}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--acc)}
+.big{font-family:var(--disp);font-weight:400;font-size:24vw;line-height:.76;margin:44px 0 16px;color:transparent;-webkit-text-stroke:1px var(--line);white-space:nowrap;overflow:hidden}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--dim)}
+.toast{position:fixed;right:22px;bottom:22px;z-index:120;padding:14px 18px;background:var(--acc);color:var(--on-acc);font-weight:700;font-size:.9rem;transform:translateY(20px);opacity:0;pointer-events:none;transition:all .4s var(--ease);max-width:340px}
+.toast.show{transform:none;opacity:1}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-bg img{animation:none;transform:none}}
+@media (max-width:1024px){
+  .links,.nav-r .btn{display:none}.burger{display:inline-flex}
+  .hero-bg{inset:0}.hero-bg::after{background:linear-gradient(0deg,var(--bg) 10%,rgba(8,8,8,.75) 45%,rgba(8,8,8,.5))}
+  .hero{align-items:flex-end;padding-top:300px}.hero-bg img{filter:grayscale(1) contrast(1.1) brightness(1.35)}.hero-bg::before{opacity:.4}
+  .stats{grid-template-columns:1fr 1fr}.programs,.tiers{grid-template-columns:1fr}.coaches{grid-template-columns:1fr 1fr}
+  .calc,.join{grid-template-columns:1fr}.cls{grid-template-columns:64px 1fr auto auto;gap:14px}.cls .who,.cls .spots{display:none}
+  .foot{grid-template-columns:1fr 1fr}section{padding:80px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}.shuffle span{display:none}.coaches{grid-template-columns:1fr}.calc{padding:28px 20px}.form-grid,.result{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.band div{font-size:1.15rem}.stats b{font-size:1.9rem}.stats{gap:12px 28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><b>VOLT</b><span>燃域</span></a>
+    <nav class="links"><a href="#classes">课程</a><a href="#programs">方案</a><a href="#coaches">教练</a><a href="#calc">体测</a><a href="#member">会员</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="换一种状态"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="mono" id="variant">—</span></button>
+      <a class="btn sm" href="#trial">预约体验</a>
+      <button class="burger" id="burger" aria-label="菜单"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile"><a href="#classes">课程</a><a href="#programs">方案</a><a href="#coaches">教练</a><a href="#calc">体测</a><a href="#member">会员</a><a href="#trial">预约体验</a></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg"><img id="heroImg" alt="训练中的运动员"></div>
+    <div class="wrap hero-in">
+      <h1 class="htitle"><span class="cn">燃域</span><span class="en">VOLT</span></h1>
+      <p class="slogan" id="slogan"></p>
+      <div class="cta"><a class="btn" href="#trial">预约体验课</a><a class="btn line" href="#classes">查看课表</a></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="band"><div id="mq"></div></div>
+  </section>
+
+  <section id="classes">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="idx">01 / CLASSES</span><h2>今日<span>课表</span></h2><p>每周 60+ 节团课，从清晨到深夜。点击「预约」即可占位。</p></div></div>
+      <div class="reveal"><div class="days" id="days"></div><div id="classList"></div></div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="idx">02 / PROGRAMS</span><h2>训练<span>方案</span></h2><p>有目标，才有训练计划。三个方向，都由教练团队为你定制。</p></div></div>
+      <div class="programs">
+        <article class="prog reveal" data-n="01"><span class="en">STRENGTH</span><h3>力量</h3><p>8 周增肌与力量提升计划。以复合动作为核心，逐步加载。</p><ul><li>每周 4 次训练</li><li>动作评估与纠正</li><li>周期化负荷安排</li><li>饮食建议</li></ul><div class="price"><b>¥2,680</b><span>/ 8 周</span></div></article>
+        <article class="prog reveal" data-n="02" style="transition-delay:.1s"><span class="en">CONDITIONING</span><h3>体能</h3><p>6 周心肺与代谢训练。燃脂、提升耐力，让身体更能扛。</p><ul><li>每周 3 次训练</li><li>心率区间监控</li><li>体测前后对比</li><li>恢复与拉伸</li></ul><div class="price"><b>¥1,980</b><span>/ 6 周</span></div></article>
+        <article class="prog reveal" data-n="03" style="transition-delay:.2s"><span class="en">PERSONAL</span><h3>私教</h3><p>1 对 1 定制，时间、强度、目标全部围绕你。</p><ul><li>12 节起购</li><li>专属教练跟进</li><li>灵活排课</li><li>阶段复盘</li></ul><div class="price"><b>¥360</b><span>/ 节</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="coaches">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="idx">03 / COACHES</span><h2>认证<span>教练</span></h2><p>平均从业 9 年，持国际认证。</p></div></div>
+      <div class="coaches">
+        <div class="coach reveal"><div class="av">凯</div><b>阿凯</b><span>力量训练总监</span><em>NSCA-CSCS · 10 年</em></div>
+        <div class="coach reveal" style="transition-delay:.08s"><div class="av">L</div><b>Lina</b><span>体能与搏击</span><em>CrossFit L2 · 8 年</em></div>
+        <div class="coach reveal" style="transition-delay:.16s"><div class="av">周</div><b>老周</b><span>壶铃与功能训练</span><em>SFG II · 12 年</em></div>
+        <div class="coach reveal" style="transition-delay:.24s"><div class="av">怡</div><b>静怡</b><span>瑜伽与康复</span><em>RYT-500 · 9 年</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="idx">04 / ASSESS</span><h2>在线<span>体测</span></h2><p>输入身高体重，估算 BMI 与体脂率，找到适合你的方案。</p></div></div>
+      <div class="calc reveal">
+        <div>
+          <h3>你的数据</h3><p class="lead">结果仅为估算，真实体测请到店进行。</p>
+          <div class="form-grid">
+            <div class="field"><label for="h">身高 (cm)</label><input id="h" type="number" value="175" min="100" max="230"></div>
+            <div class="field"><label for="w">体重 (kg)</label><input id="w" type="number" value="70" min="25" max="250" step="0.1"></div>
+            <div class="field"><label for="a">年龄</label><input id="a" type="number" value="28" min="10" max="100"></div>
+            <div class="field"><label for="g">性别</label><select id="g"><option value="1">男</option><option value="0">女</option></select></div>
+          </div>
+        </div>
+        <div class="result">
+          <div class="res"><span>BMI</span><b id="bmi">—</b><em id="bmiCat">—</em></div>
+          <div class="res"><span>体脂率估算</span><b id="bf">—</b><em id="bfCat">—</em></div>
+          <div class="advice" id="advice"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="member">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="idx">05 / MEMBERSHIP</span><h2>会员<span>卡项</span></h2><p>不限次数，不限课程。随时可暂停。</p></div></div>
+      <div class="tiers">
+        <div class="tier reveal"><h3>月卡</h3><div class="p">¥399<small> / 月</small></div><ul><li>不限次使用器械区</li><li>团课任选</li><li>体测一次</li></ul><a class="btn line" href="#trial">选择月卡</a></div>
+        <div class="tier hot reveal" style="transition-delay:.1s"><span class="tag">最受欢迎</span><h3>季卡</h3><div class="p">¥999<small> / 季</small></div><ul><li>月卡全部权益</li><li>赠送 2 节私教</li><li>体测三次</li><li>可暂停 30 天</li></ul><a class="btn" href="#trial">选择季卡</a></div>
+        <div class="tier reveal" style="transition-delay:.2s"><h3>年卡</h3><div class="p">¥2,999<small> / 年</small></div><ul><li>季卡全部权益</li><li>赠送 8 节私教</li><li>专属储物柜</li><li>可暂停 90 天</li></ul><a class="btn line" href="#trial">选择年卡</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trial">
+    <div class="wrap join">
+      <div class="reveal"><span class="idx">06 / FREE TRIAL</span><h2>先来<span>练一次</span>。</h2><p>预约一节免费体验课，含体测与教练评估。不用办卡，先感受再说。</p>
+        <ul style="list-style:none;display:grid;gap:10px;color:#d5d5cf"><li>📍 上海市静安区南京西路 1266 号（虚构）</li><li>🕘 每日 06:30 – 23:00</li><li>☎️ 400-000-0000</li></ul></div>
+      <div class="reveal">
+        <form class="trial" id="form">
+          <div class="field"><label for="n">姓名</label><input id="n" required placeholder="怎么称呼你"></div>
+          <div class="field"><label for="p">手机</label><input id="p" required placeholder="138 0000 0000"></div>
+          <div class="field"><label for="goal">目标</label><select id="goal"><option>增肌</option><option>减脂</option><option>提升体能</option><option>保持状态</option></select></div>
+          <button class="btn" type="submit">预约体验课</button>
+          <span style="font-size:.76rem;color:var(--dim)">演示页面，信息不会发送</span>
+        </form>
+        <div class="sent" id="sent"><b>预约成功</b><span id="sentText" style="color:var(--muted)"></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top"><b>VOLT</b><span>燃域</span></a><p style="margin-top:14px;max-width:30ch">把极限，变成日常。</p></div>
+      <div><h4>导航</h4><ul><li><a href="#classes">课程</a></li><li><a href="#programs">方案</a></li><li><a href="#coaches">教练</a></li><li><a href="#member">会员</a></li></ul></div>
+      <div><h4>门店</h4><ul><li>上海 · 静安</li><li>每日 06:30 – 23:00</li><li>400-000-0000</li></ul></div>
+    </div>
+    <div class="big">VOLT</div>
+    <div class="legal"><span>© 2026 燃域 VOLT · 虚构品牌，仅作演示</span><span class="mono" id="seedlabel"></span></div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const THEMES = [
+    { name: '荧光黄', acc: '#d7ff00', on: '#080808' }, { name: '炽红', acc: '#ff3b30', on: '#fff' },
+    { name: '电光蓝', acc: '#2d5bff', on: '#fff' }, { name: '纯白', acc: '#ffffff', on: '#080808' },
+  ];
+  const SLOGANS = ['把极限，变成日常。', '每一滴汗，都算数。', '别等状态来了再练。', '今天不练，明天更难。'];
+  const POOL = [['力量基础', '阿凯'], ['燃脂搏击', 'Lina'], ['壶铃循环', '老周'], ['核心稳定', '静怡'], ['动感单车', '阿杰'], ['瑜伽流', '静怡'], ['体能极限', '大鹏'], ['杠铃操', '阿凯'], ['敏捷梯', 'Lina'], ['泡沫轴放松', '静怡']];
+  const TIMES = ['07:00', '09:30', '12:15', '18:00', '19:30', '20:45'];
+  const DAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  const MQ = ['TRAIN HARDER', '燃尽借口', 'NO EXCUSES', '今天就练', 'SHOW UP', '再来一组', 'ONE MORE REP', '别停'];
+
+  let seed = 0, rnd = null, schedule = [], day = 0;
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('show'), 3000); };
+
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    const th = THEMES[pick(THEMES.length, 'volt-theme')];
+    const rs = document.documentElement.style; rs.setProperty('--acc', th.acc); rs.setProperty('--on-acc', th.on);
+    $('#variant').textContent = th.name + ' · ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = '状态 #' + String(seed % 100000).padStart(5, '0');
+    $('#slogan').textContent = SLOGANS[pick(SLOGANS.length, 'volt-slogan')];
+    $('#heroImg').src = rnd() < .7 ? 'assets/img/hero.jpg' : 'assets/img/gym.jpg';
+    const st = $('#stats'); st.innerHTML = '';
+    [['会员', 2000 + Math.floor(rnd() * 900)], ['认证教练', 12 + Math.floor(rnd() * 10)], ['每周课程', 50 + Math.floor(rnd() * 30)], ['训练空间', 1200 + Math.floor(rnd() * 12) * 100]].forEach(([k, v]) => { const d = document.createElement('div'); d.innerHTML = `<b>${v.toLocaleString('en-US')}${k === '训练空间' ? '㎡' : '+'}</b><span>${k}</span>`; st.appendChild(d); });
+    $('#mq').innerHTML = [...MQ, ...MQ].map(t => `<span>${t}</span><i>⚡</i>`).join('');
+    schedule = DAYS.map(() => shuffle(POOL, rnd).slice(0, 5).map((c, i) => ({ name: c[0], coach: c[1], time: TIMES[i], lvl: 1 + Math.floor(rnd() * 3), spots: Math.floor(rnd() * 12) })));
+    day = pick(7, 'volt-day');
+    $('#days').innerHTML = DAYS.map((d, i) => `<button data-d="${i}" class="${i === day ? 'on' : ''}">${d}</button>`).join('');
+    drawDay();
+  }
+  function drawDay() {
+    $('#classList').innerHTML = schedule[day].map((c, i) => `<div class="cls" style="animation-delay:${i * 50}ms"><span class="time">${c.time}</span><b>${c.name}</b><span class="who">教练 ${c.coach}</span><span class="flames" aria-label="强度 ${c.lvl}">${[1, 2, 3].map(k => `<i class="${k <= c.lvl ? 'on' : ''}"></i>`).join('')}</span><span class="spots">余 ${c.spots} 位</span><button class="btn sm" data-c="${c.name}" data-t="${c.time}">预约</button></div>`).join('');
+  }
+  $('#days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; day = +b.dataset.d; $$('#days button').forEach(x => x.classList.toggle('on', x === b)); drawDay(); });
+  $('#classList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { toast(`已为你预留：${DAYS[day]} ${b.dataset.t} · ${b.dataset.c}（演示）`); b.textContent = '已预约'; b.disabled = true; b.style.opacity = .45; } });
+
+  function calc() {
+    const h = +$('#h').value / 100, w = +$('#w').value, a = +$('#a').value, g = +$('#g').value;
+    if (!(h > 0 && w > 0)) return;
+    const bmi = w / (h * h), bf = Math.max(3, 1.2 * bmi + 0.23 * a - 10.8 * g - 5.4);
+    $('#bmi').textContent = bmi.toFixed(1);
+    const bc = bmi < 18.5 ? '偏瘦' : bmi < 24 ? '标准' : bmi < 28 ? '超重' : '肥胖';
+    $('#bmiCat').textContent = bc;
+    $('#bf').textContent = bf.toFixed(1) + '%';
+    const hi = g ? [10, 18, 25] : [18, 25, 32], lc = g ? ['偏低', '健康', '偏高', '过高'] : ['偏低', '健康', '偏高', '过高'];
+    const bi = bf < hi[0] ? 0 : bf < hi[1] ? 1 : bf < hi[2] ? 2 : 3;
+    $('#bfCat').textContent = lc[bi];
+    const adv = { 0: '建议从「力量」方案开始，先建立肌肉量与基础代谢。', 1: '状态不错。可以选择「体能」或「力量」，按目标推进。', 2: '建议以「体能」方案为主，配合每周 3 次训练与饮食调整。', 3: '建议先从低冲击的「体能」课程开始，循序渐进，教练会全程跟进。' }[bi];
+    $('#advice').textContent = `${bc} · 体脂${lc[bi]}。${adv}`;
+  }
+  ['h', 'w', 'a', 'g'].forEach(id => $('#' + id).addEventListener('input', calc));
+
+  $('#form').addEventListener('submit', e => { e.preventDefault(); $('#form').style.display = 'none'; $('#sent').classList.add('show'); $('#sentText').textContent = `${$('#n').value}，我们的教练会在 24 小时内联系你，目标：${$('#goal').value}。（演示页面，信息不会发送）`; });
+  $('#burger').addEventListener('click', () => $('#mobile').classList.toggle('open'));
+  $$('#mobile a').forEach(a => a.addEventListener('click', () => $('#mobile').classList.remove('open')));
+  $('#shuffle').addEventListener('click', () => { document.body.classList.add('swap'); setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 280); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -30px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+  calc();
+})();
+</script>
+</body>
+</html>

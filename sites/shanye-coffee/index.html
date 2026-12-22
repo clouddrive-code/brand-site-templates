@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山野咖啡 SHANYE — 慢一点，喝一杯</title>
+<meta name="description" content="山野咖啡 SHANYE： small-batch 精品咖啡烘焙，产地直采，每周新鲜烘焙。豆单、冲煮指南与门店信息。">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b211a'/%3E%3Cpath d='M5 22c3-9 6-9 8 0s5 9 8 0 4-6 6-3' fill='none' stroke='%23e0a15e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/fraunces.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/fonts/fraunces-italic.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:200 900;font-display:swap;src:url("assets/fonts/noto-serif-sc.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/noto-sans-sc.woff2") format("woff2")}
+:root{
+  --bg:#f6f1e7; --bg2:#ece4d5; --text:#2b211a; --muted:#7a6c5f; --line:rgba(43,33,26,.14); --acc:#b5552d; --on-acc:#fff; --acc2:#3f6b4f;
+  --disp:"Fraunces","Noto Serif SC","Songti SC",Georgia,serif; --serif:"Noto Serif SC","Songti SC",serif; --sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s,color .6s,opacity .3s}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1300px,100% - 60px);margin-inline:auto}
+.lbl{font-family:var(--disp);font-style:italic;font-size:1.05rem;letter-spacing:.06em;color:var(--acc)}
+
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.logo b{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:.24em}
+.logo span{font-family:var(--disp);font-style:italic;font-size:1.05rem;color:var(--acc)}
+.links{display:flex;gap:34px;font-size:.94rem;letter-spacing:.14em;color:var(--muted)}
+.links a:hover{color:var(--acc)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:.76rem;color:var(--muted);transition:all .25s}
+.shuffle:hover{color:var(--text);border-color:var(--acc)}
+.shuffle svg{width:13px;height:13px;transition:transform .7s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+.cart{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;background:var(--text);color:var(--bg);font-size:.86rem;letter-spacing:.08em}
+.cart i{font-style:normal;min-width:20px;height:20px;border-radius:99px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.5px;background:var(--text);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--text)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.mobile{display:none;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 30px 18px}
+.mobile a{display:block;padding:13px 0;border-bottom:1px solid var(--line);letter-spacing:.14em}
+.mobile.open{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border-radius:99px;background:var(--acc);color:var(--on-acc);font-size:.98rem;letter-spacing:.14em;transition:transform .3s var(--ease),filter .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.line{background:none;color:var(--text);border:1px solid var(--line)}
+.btn.line:hover{border-color:var(--acc);color:var(--acc)}
+.btn.sm{height:40px;padding:0 18px;font-size:.86rem}
+
+.hero{padding:150px 0 100px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.htitle{font-family:var(--disp);font-weight:400;font-size:clamp(3.4rem,8.2vw,7.6rem);line-height:.95;letter-spacing:-.02em;margin:22px 0 26px}
+.htitle em{font-style:italic;color:var(--acc)}
+.hsub{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:.16em;color:var(--muted);max-width:30ch;margin-bottom:36px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.perks{display:flex;gap:30px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:1px solid var(--line);font-size:.86rem;letter-spacing:.12em;color:var(--muted)}
+.perks b{color:var(--text);font-family:var(--serif);font-weight:600}
+.arch{position:relative;aspect-ratio:2/3;max-width:520px;margin-inline:auto;width:100%}
+.arch-in{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;clip-path:circle(0 at 50% 100%);animation:bloom 2s var(--ease) .15s forwards}
+@keyframes bloom{to{clip-path:circle(125% at 50% 100%)}}
+.arch-in img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 14s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.arch::after{content:"";position:absolute;inset:-14px;border:1px solid var(--line);border-radius:999px 999px 40px 40px;pointer-events:none}
+.badge{position:absolute;left:-46px;bottom:44px;width:150px;height:150px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;z-index:2}
+.badge svg{width:132px;height:132px;animation:spin 22s linear infinite}
+.badge svg text{font-family:var(--disp);font-style:italic;font-size:11.5px;fill:var(--text);letter-spacing:.12em}
+.badge b{position:absolute;font-family:var(--serif);font-size:1.5rem;color:var(--acc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steam{position:absolute;right:-34px;top:12%;width:120px;height:220px;z-index:2;pointer-events:none}
+.steam path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;opacity:0;animation:steam 4.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.4s}.steam path:nth-child(3){animation-delay:2.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(26px) scaleX(.9)}30%{opacity:.75}100%{opacity:0;transform:translateY(-54px) scaleX(1.15)}}
+.rise{opacity:0;transform:translateY(34px);animation:rise 1.1s var(--ease) forwards}
+.rise.d1{animation-delay:.5s}.rise.d2{animation-delay:.7s}.rise.d3{animation-delay:.9s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+section{padding:120px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.head h2{font-family:var(--disp);font-weight:400;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.05;letter-spacing:-.01em;margin-top:14px}
+.head h2 em{font-style:italic;color:var(--acc)}
+.head p{color:var(--muted);max-width:38ch;justify-self:end}
+
+.beans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bean{border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px;background:var(--bg2);transition:transform .4s var(--ease),border-color .3s}
+.bean:hover{transform:translateY(-6px);border-color:var(--acc)}
+.bean .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-style:italic;color:var(--muted)}
+.roast{display:inline-flex;gap:5px}
+.roast i{width:9px;height:9px;border-radius:50%;border:1px solid var(--text);opacity:.35}
+.roast i.on{background:var(--acc);border-color:var(--acc);opacity:1}
+.bean h3{font-family:var(--serif);font-weight:700;font-size:1.7rem;letter-spacing:.1em;line-height:1.3}
+.bean .en{font-family:var(--disp);font-style:italic;color:var(--muted);margin-top:-8px}
+.notes{display:flex;gap:8px;flex-wrap:wrap}
+.notes span{font-size:.8rem;letter-spacing:.1em;padding:3px 12px;border:1px solid var(--line);border-radius:99px}
+.bean dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:.88rem;margin:6px 0 10px}
+.bean dt{color:var(--muted);letter-spacing:.2em}
+.bean .buy{margin-top:auto;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+.wt{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.wt button{padding:4px 12px;border-radius:99px;font-size:.78rem;color:var(--muted)}
+.wt button.on{background:var(--text);color:var(--bg)}
+.bean .price{font-family:var(--disp);font-size:1.7rem;text-align:right;white-space:nowrap}
+.bean .price small{font-size:.5em;color:var(--muted);margin-left:2px}
+
+.brew{background:var(--bg2)}
+.brew-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:28px;padding:36px;background:var(--bg)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.seg button{height:42px;padding:0 20px;border:1px solid var(--line);border-radius:99px;font-size:.9rem;letter-spacing:.08em;transition:all .25s}
+.seg button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.slider{display:grid;gap:10px;margin-bottom:30px}
+.slider label{display:flex;justify-content:space-between;font-size:.9rem;letter-spacing:.12em;color:var(--muted)}
+.slider label b{color:var(--text);font-family:var(--disp);font-size:1.4rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--line);border-radius:4px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);cursor:pointer}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.res div{border:1px solid var(--line);border-radius:20px;padding:18px}
+.res span{font-size:.76rem;letter-spacing:.2em;color:var(--muted)}
+.res b{display:block;font-family:var(--disp);font-weight:400;font-size:2.3rem;line-height:1.15;color:var(--acc)}
+.res b small{font-size:.5em;color:var(--muted);margin-left:3px}
+.steps{list-style:none;display:grid;gap:16px;margin-top:26px}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start}
+.steps li b{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--disp);font-style:italic;color:var(--acc)}
+.steps li span{color:var(--muted);font-size:.94rem}
+.drip{aspect-ratio:1;max-width:380px;margin:0 auto 30px}
+.drip .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drip .fl{fill:var(--acc);fill-opacity:.22;stroke:var(--acc);stroke-width:2}
+.drip .st{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;animation:steam 4s ease-in-out infinite}
+.drip .st:nth-child(2){animation-delay:1.3s}.drip .st:nth-child(3){animation-delay:2.6s}
+.drip .drop{fill:var(--acc);animation:drop 1.8s ease-in infinite}
+@keyframes drop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(46px);opacity:0}}
+
+.story{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story figure{border-radius:28px;overflow:hidden;aspect-ratio:4/3}
+.story img{width:100%;height:100%;object-fit:cover}
+.story p{color:var(--muted);margin-bottom:18px}
+.story p.lead{font-family:var(--serif);font-size:1.35rem;color:var(--text);line-height:1.9}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.kpis b{display:block;font-family:var(--disp);font-weight:400;font-size:2.8rem;line-height:1;color:var(--acc)}
+.kpis span{font-size:.8rem;letter-spacing:.2em;color:var(--muted)}
+
+.cafes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cafe{border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--bg2);display:grid;gap:10px}
+.cafe .no{font-family:var(--disp);font-style:italic;color:var(--acc);font-size:1.2rem}
+.cafe h3{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:.1em}
+.cafe p{color:var(--muted);font-size:.92rem}
+.cafe .sig{margin-top:10px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;letter-spacing:.1em}
+.cafe .sig b{color:var(--acc);font-weight:500}
+
+.sub{background:var(--text);color:var(--bg);border-radius:36px;padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.sub h2{font-family:var(--disp);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.1;margin:14px 0 16px}
+.sub h2 em{font-style:italic;color:var(--acc)}
+.sub p{opacity:.75;max-width:36ch}
+.sub form{display:grid;gap:14px}
+.sub input,.sub select{font:inherit;height:54px;padding:0 22px;border-radius:99px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:transparent;color:var(--bg);outline:none;font-size:1rem}
+.sub input::placeholder{color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.sub select option{background:var(--text);color:var(--bg)}
+.sub .btn{height:54px}
+.sub .ok{display:none;font-family:var(--serif);font-size:1.2rem;letter-spacing:.1em;padding:20px 0}
+.sub .ok.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:64px 0 36px;color:var(--muted);font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.foot h4{color:var(--text);font-size:.82rem;letter-spacing:.3em;margin-bottom:14px;font-weight:500}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--acc)}
+.word{font-family:var(--disp);font-style:italic;font-size:21vw;line-height:.8;margin:50px 0 14px;white-space:nowrap;overflow:hidden;color:transparent;-webkit-text-stroke:1px var(--line)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.76rem}
+
+.drawer{position:fixed;inset:0 0 0 auto;z-index:140;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;padding:30px}
+.drawer.open{transform:none;box-shadow:-30px 0 80px rgba(0,0,0,.25)}
+.drawer h3{font-family:var(--serif);font-size:1.5rem;letter-spacing:.14em;display:flex;justify-content:space-between;align-items:center}
+.drawer h3 button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%}
+.items{flex:1;overflow:auto;margin:22px 0;display:grid;gap:14px;align-content:start}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.item b{font-family:var(--serif);font-weight:600}
+.item span{font-size:.8rem;color:var(--muted);display:block}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border:1px solid var(--line);border-radius:50%}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.total b{font-family:var(--disp);font-weight:400;font-size:2rem;color:var(--acc)}
+.note{font-size:.76rem;color:var(--muted);margin-top:10px;text-align:center}
+.back{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+.back.open{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:26px;z-index:160;transform:translate(-50%,20px);padding:12px 22px;background:var(--text);color:var(--bg);border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .4s var(--ease)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.arch-in{animation:none;clip-path:none}.arch-in img,.rise{animation:none;opacity:1;transform:none}}
+@media (max-width:1024px){
+  .links{display:none}.burger{display:inline-flex}
+  section{padding:84px 0}.hero{padding-top:120px}.hero-grid,.head,.brew-grid,.story,.sub{grid-template-columns:1fr;gap:40px}.head p{justify-self:start}
+  .beans,.cafes{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr 1fr}.badge{left:10px}.steam{right:6px}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.shuffle span{display:none}.beans,.cafes,.foot,.res{grid-template-columns:1fr}.bean .price{font-size:1.45rem}.bean .buy{gap:10px}.sub{padding:36px 24px}.panel{padding:26px 20px}.arch{max-width:340px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><b>山野</b><span>Shanye Coffee</span></a>
+    <nav class="links"><a href="#beans">豆单</a><a href="#brew">冲煮</a><a href="#story">关于</a><a href="#cafes">门店</a><a href="#sub">订阅</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="换一种风味"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span id="variant">—</span></button>
+      <button class="cart" id="cartBtn">购物袋 <i id="cartN">0</i></button>
+      <button class="burger" id="burger" aria-label="菜单"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile"><a href="#beans">豆单</a><a href="#brew">冲煮</a><a href="#story">关于</a><a href="#cafes">门店</a><a href="#sub">订阅</a></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="lbl rise">Small batch · 每周新鲜烘焙</span>
+        <h1 class="htitle rise d1" id="htitle"></h1>
+        <p class="hsub rise d2" id="hsub"></p>
+        <div class="cta rise d3"><a class="btn" href="#beans">挑选咖啡豆</a><a class="btn line" href="#brew">冲煮指南</a></div>
+        <div class="perks rise d3"><span><b>产地直采</b> · 6 个产区</span><span><b>48 小时内</b> 烘焙发货</span><span><b>免费</b> 磨豆服务</span></div>
+      </div>
+      <div class="arch">
+        <div class="arch-in"><img id="heroImg" alt="手冲咖啡"></div>
+        <div class="badge"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#cp">FRESH ROASTED · 山野咖啡 · SMALL BATCH · </textPath></text></svg><b>山野</b></div>
+        <svg class="steam" viewBox="0 0 120 220" aria-hidden="true"><path d="M30 210 C10 170 50 150 30 110 S50 50 30 10"/><path d="M62 210 C42 170 82 150 62 110 S82 50 62 10"/><path d="M94 210 C74 170 114 150 94 110 S114 50 94 10"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="beans">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="lbl">01 / The Beans</span><h2>本周<em>豆单</em></h2></div><p>所有豆子均为小批量烘焙，下单后 48 小时内发货。可选 200g 或 500g。</p></div>
+      <div class="beans" id="beanGrid"></div>
+    </div>
+  </section>
+
+  <section class="brew" id="brew">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="lbl">02 / Brew Guide</span><h2>冲煮<em>计算器</em></h2></div><p>选择冲煮方式与杯数，自动计算粉量、水量与时间。</p></div>
+      <div class="brew-grid">
+        <div class="panel reveal">
+          <div class="seg" id="methods"></div>
+          <div class="slider"><label for="cups"><span id="cupsLabel">杯数</span><b id="cupsVal">2</b></label><input id="cups" type="range" min="1" max="6" value="2"></div>
+          <div class="res" id="res"></div>
+          <ol class="steps" id="steps"></ol>
+        </div>
+        <div class="reveal">
+          <svg class="drip" viewBox="0 0 300 300" aria-hidden="true">
+            <path class="st" d="M120 70 C108 52 132 40 120 22"/><path class="st" d="M150 70 C138 52 162 40 150 22"/><path class="st" d="M180 70 C168 52 192 40 180 22"/>
+            <path class="fl" d="M90 84 H210 L170 168 H130 Z"/><path class="ln" d="M84 84 H216 M104 100 L136 160 M196 100 L164 160"/>
+            <path class="ln" d="M120 168 H180 M150 168 V196"/><circle class="drop" cx="150" cy="200" r="4"/>
+            <path class="ln" d="M112 212 H188 L204 268 Q206 282 192 282 H108 Q94 282 96 268 Z"/><path class="fl" d="M104 252 H196 L200 268 Q202 278 190 278 H110 Q98 278 100 268 Z"/>
+            <path class="ln" d="M196 226 Q232 226 226 252 Q222 268 200 266"/>
+          </svg>
+          <p style="text-align:center;color:var(--muted);font-size:.92rem">粉水比会随个人口味调整，建议先按推荐值冲一次，再微调。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <figure class="reveal"><img src="assets/img/beans.jpg" alt="咖啡豆" loading="lazy"></figure>
+      <div class="reveal">
+        <span class="lbl">03 / Our Story</span>
+        <p class="lead" style="margin-top:18px">从一颗生豆，到一杯好咖啡，中间隔着很多个清晨。</p>
+        <p>山野咖啡创立于 2018 年。我们直接向六个产区的合作社采购生豆，在上海的烘焙工坊里用小型烘焙机一批一批地烘焙。每一锅都记录曲线，每一款都经过杯测。</p>
+        <p>我们相信，好咖啡不需要复杂的仪式。一把壶、一只滤杯、一点耐心，就够了。</p>
+        <div class="kpis"><div><b>6</b><span>个产区</span></div><div><b>12</b><span>款常驻豆单</span></div><div><b>2018</b><span>年创立</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cafes">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="lbl">04 / Cafés</span><h2>来<em>坐坐</em></h2></div><p>三家门店，都有手冲吧台与少量座位。</p></div>
+      <div class="cafes">
+        <article class="cafe reveal"><span class="no">No. 01</span><h3>上海 · 武康路</h3><p>徐汇区武康路 210 号（虚构）</p><p>每日 08:00 – 19:00</p><div class="sig">招牌：<b>桂花拿铁</b></div></article>
+        <article class="cafe reveal" style="transition-delay:.1s"><span class="no">No. 02</span><h3>杭州 · 西湖</h3><p>西湖区北山街 38 号（虚构）</p><p>每日 08:30 – 20:00</p><div class="sig">招牌：<b>龙井冷萃</b></div></article>
+        <article class="cafe reveal" style="transition-delay:.2s"><span class="no">No. 03</span><h3>成都 · 玉林</h3><p>武侯区玉林西路 86 号（虚构）</p><p>每日 09:00 – 21:00</p><div class="sig">招牌：<b>花椒美式</b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sub">
+    <div class="wrap">
+      <div class="sub reveal">
+        <div><span class="lbl">05 / Subscription</span><h2>每月一袋，<em>新鲜到家</em>。</h2><p>订阅后每月寄送两袋 200g 的当季豆子，可随时更换或暂停。</p></div>
+        <div>
+          <form id="subForm"><input id="se" type="email" required placeholder="你的邮箱"><select id="sf"><option>每月配送</option><option>每两周配送</option><option>每季度配送</option></select><button class="btn" type="submit">开始订阅</button></form>
+          <div class="ok" id="subOk"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top"><b>山野</b><span>Shanye Coffee</span></a><p style="margin-top:14px;max-width:30ch">慢一点，喝一杯。</p></div>
+      <div><h4>导航</h4><ul><li><a href="#beans">豆单</a></li><li><a href="#brew">冲煮</a></li><li><a href="#story">关于</a></li><li><a href="#cafes">门店</a></li></ul></div>
+      <div><h4>烘焙工坊</h4><ul><li>上海市松江区（虚构）</li><li>hello@shanye.example</li><li>周一至周五 09:00 – 18:00</li></ul></div>
+    </div>
+    <div class="word">Shanye</div>
+    <div class="legal"><span>© 2026 山野咖啡 SHANYE · 虚构品牌，仅作演示</span><span id="seedlabel"></span></div>
+  </div>
+</footer>
+
+<div class="back" id="back"></div>
+<aside class="drawer" id="drawer" aria-label="购物袋">
+  <h3>购物袋 <button id="closeCart" aria-label="关闭">×</button></h3>
+  <div class="items" id="items"></div>
+  <div class="total"><span>合计</span><b id="total">¥0</b></div>
+  <button class="btn" id="checkout">去结算</button>
+  <p class="note">演示页面，不会产生真实订单</p>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const THEMES = [
+    { name: '浅烘', bg: '#f6f1e7', bg2: '#ece4d5', text: '#2b211a', muted: '#7a6c5f', line: 'rgba(43,33,26,.14)', acc: '#b5552d', on: '#fff', acc2: '#3f6b4f', meta: '#f6f1e7' },
+    { name: '深烘', bg: '#1c1512', bg2: '#261d18', text: '#f1e8dc', muted: '#b3a595', line: 'rgba(241,232,220,.14)', acc: '#e0a15e', on: '#1c1512', acc2: '#7fa37a', meta: '#1c1512' },
+    { name: '抹茶', bg: '#eef0e4', bg2: '#e1e5d3', text: '#1f2a1f', muted: '#66705f', line: 'rgba(31,42,31,.14)', acc: '#5f7f3a', on: '#fff', acc2: '#c96f3b', meta: '#eef0e4' },
+    { name: '莓果', bg: '#f7ecec', bg2: '#eedddd', text: '#2c1a1d', muted: '#7d6064', line: 'rgba(44,26,29,.14)', acc: '#a8324a', on: '#fff', acc2: '#c98a3a', meta: '#f7ecec' },
+  ];
+  const HEADS = [['Slow coffee,<br><em>wild</em> hills.', '慢一点，喝一杯。'], ['From the <em>mountain</em>,<br>to your cup.', '从山野，到杯中。'], ['Roasted <em>weekly</em>,<br>shipped fresh.', '每周烘焙，新鲜发货。'], ['A quiet cup<br>for a <em>busy</em> day.', '给忙碌的一天，一杯安静。']];
+  const BEANS = [
+    { n: '耶加雪菲', en: 'Yirgacheffe · Ethiopia', roast: 2, proc: '水洗', alt: '1,900 m', notes: ['茉莉', '柠檬', '蜜桃'], p: 98 },
+    { n: '曼特宁', en: 'Mandheling · Indonesia', roast: 5, proc: '湿刨', alt: '1,400 m', notes: ['黑巧', '雪松', '焦糖'], p: 88 },
+    { n: '瑰夏', en: 'Geisha · Panama', roast: 1, proc: '日晒', alt: '1,700 m', notes: ['花香', '佛手柑', '热带水果'], p: 268 },
+    { n: '肯尼亚 AA', en: 'AA · Kenya', roast: 3, proc: '水洗', alt: '1,800 m', notes: ['黑加仑', '番茄', '乌梅'], p: 108 },
+    { n: '喜拉多', en: 'Cerrado · Brazil', roast: 4, proc: '半日晒', alt: '1,100 m', notes: ['坚果', '奶油', '可可'], p: 78 },
+    { n: '保山', en: 'Baoshan · Yunnan', roast: 3, proc: '厌氧日晒', alt: '1,500 m', notes: ['红酒', '草莓', '奶油'], p: 118 },
+  ];
+  const BREW = {
+    v60: { name: 'V60 手冲', unit: '杯', max: 6, ratio: 15, temp: '92°C', time: '2:30', grind: '中细', water: 240, steps: ['研磨咖啡豆，润湿滤纸。', '注入 2 倍粉量的水，闷蒸 30 秒。', '分两次缓慢注水至目标水量。', '等待滴滤完成，约 2 分 30 秒。'] },
+    press: { name: '法压壶', unit: '杯', max: 6, ratio: 15, temp: '95°C', time: '4:00', grind: '粗', water: 240, steps: ['咖啡粉倒入壶中，一次性注入热水。', '静置 4 分钟，不要搅拌。', '轻轻撇去表面浮沫。', '缓慢下压滤网，倒出咖啡。'] },
+    esp: { name: '意式浓缩', unit: 'shot', max: 4, ratio: 2, temp: '93°C', time: '0:28', grind: '细', water: 36, steps: ['称取 18g 咖啡粉，均匀布粉。', '压粉平整，锁紧手柄。', '萃取 36g 咖啡液，约 28 秒。', '趁热饮用，或加入牛奶。'] },
+    cold: { name: '冷萃', unit: '杯', max: 6, ratio: 8, temp: '室温', time: '12 小时', grind: '粗', water: 240, steps: ['咖啡粉与冷水按 1:8 混合。', '密封后冷藏 12 小时。', '用滤纸过滤咖啡液。', '加冰或牛奶饮用，可保存 3 天。'] },
+  };
+  let seed = 0, rnd = null, method = 'v60', cart = [];
+  try { cart = JSON.parse(store.get('shanye-cart') || '[]') } catch (e) { }
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('show'), 2400); };
+  const price = (b, w) => w === 500 ? Math.round(b.p * 2.3) : b.p;
+
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    const th = THEMES[pick(THEMES.length, 'sy-theme')], rs = document.documentElement.style;
+    ['bg', 'bg2', 'text', 'muted', 'line', 'acc', 'on-acc', 'acc2'].forEach(k => rs.setProperty('--' + k, th[k]));
+    $('meta[name=theme-color]').content = th.meta;
+    $('#variant').textContent = th.name + ' · ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = '风味 #' + String(seed % 100000).padStart(5, '0');
+    const h = HEADS[pick(HEADS.length, 'sy-head')]; $('#htitle').innerHTML = h[0]; $('#hsub').textContent = h[1];
+    $('#heroImg').src = rnd() < .5 ? 'assets/img/hero.jpg' : 'assets/img/pour.jpg';
+    $('#beanGrid').innerHTML = shuffle(BEANS, rnd).map((b, i) => `<article class="bean" data-i="${i}"><div class="top"><span>No. ${String(i + 1).padStart(2, '0')}</span><span class="roast" title="烘焙度 ${b.roast}/5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= b.roast ? 'on' : ''}"></i>`).join('')}</span></div><h3>${b.n}</h3><p class="en">${b.en}</p><div class="notes">${b.notes.map(n => `<span>${n}</span>`).join('')}</div><dl><dt>处理法</dt><dd>${b.proc}</dd><dt>海拔</dt><dd>${b.alt}</dd></dl><div class="buy"><div class="wt"><button class="on" data-w="200">200g</button><button data-w="500">500g</button></div><div class="price">¥<span>${b.p}</span><small>/ 200g</small></div><button class="btn sm add">加入</button></div></article>`).join('');
+    $('#methods').innerHTML = Object.entries(BREW).map(([k, v]) => `<button data-k="${k}" class="${k === method ? 'on' : ''}">${v.name}</button>`).join('');
+    drawBrew();
+  }
+  function drawBrew() {
+    const m = BREW[method], n = +$('#cups').value, water = m.water * n, coffee = water / m.ratio;
+    $('#cupsLabel').textContent = m.unit === 'shot' ? '份数' : '杯数'; $('#cupsVal').textContent = n;
+    $('#res').innerHTML = [['咖啡粉', coffee.toFixed(coffee < 20 ? 1 : 0), 'g'], ['水量', water, 'ml'], ['水温', m.temp, ''], ['时间', m.time, ''], ['研磨', m.grind, ''], ['粉水比', '1:' + m.ratio, '']].map(([k, v, u]) => `<div><span>${k}</span><b>${v}<small>${u}</small></b></div>`).join('');
+    $('#steps').innerHTML = m.steps.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('');
+    $$('#methods button').forEach(b => b.classList.toggle('on', b.dataset.k === method));
+  }
+  $('#methods').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; method = b.dataset.k; $('#cups').max = BREW[method].max; if (+$('#cups').value > BREW[method].max) $('#cups').value = BREW[method].max; drawBrew(); });
+  $('#cups').addEventListener('input', drawBrew);
+
+  function drawCart() {
+    const n = cart.reduce((a, c) => a + c.q, 0), total = cart.reduce((a, c) => a + c.p * c.q, 0);
+    $('#cartN').textContent = n; $('#total').textContent = '¥' + total.toLocaleString('en-US');
+    $('#items').innerHTML = cart.length ? cart.map((c, i) => `<div class="item"><div><b>${c.n}</b><span>${c.w}g · ¥${c.p}</span></div><div class="qty"><button data-a="-1" data-i="${i}">−</button><span>${c.q}</span><button data-a="1" data-i="${i}">+</button></div><b>¥${c.p * c.q}</b></div>`).join('') : '<p style="color:var(--muted)">购物袋是空的。去豆单挑一袋吧。</p>';
+    store.set('shanye-cart', JSON.stringify(cart));
+  }
+  const openCart = () => { $('#drawer').classList.add('open'); $('#back').classList.add('open'); };
+  const closeCart = () => { $('#drawer').classList.remove('open'); $('#back').classList.remove('open'); };
+  $('#cartBtn').addEventListener('click', openCart); $('#closeCart').addEventListener('click', closeCart); $('#back').addEventListener('click', closeCart);
+  $('#beanGrid').addEventListener('click', e => {
+    const card = e.target.closest('.bean'); if (!card) return; const b = BEANS[+card.dataset.i];
+    const wb = e.target.closest('.wt button');
+    if (wb) { $$('.wt button', card).forEach(x => x.classList.toggle('on', x === wb)); const w = +wb.dataset.w; $('.price', card).innerHTML = `¥<span>${price(b, w)}</span><small>/ ${w}g</small>`; return; }
+    if (e.target.closest('.add')) {
+      const w = +$('.wt button.on', card).dataset.w, p = price(b, w), key = b.n + w, ex = cart.find(c => c.k === key);
+      if (ex) ex.q++; else cart.push({ k: key, n: b.n, w, p, q: 1 });
+      drawCart(); toast(`已加入：${b.n} ${w}g`);
+    }
+  });
+  $('#items').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; cart[i].q += +b.dataset.a; if (cart[i].q <= 0) cart.splice(i, 1); drawCart(); });
+  $('#checkout').addEventListener('click', () => { if (!cart.length) return toast('购物袋是空的'); cart = []; drawCart(); closeCart(); toast('演示订单已提交，感谢光临（未产生真实交易）'); });
+  $('#subForm').addEventListener('submit', e => { e.preventDefault(); $('#subForm').style.display = 'none'; const ok = $('#subOk'); ok.textContent = `已订阅：${$('#se').value} · ${$('#sf').value}。（演示页面，信息不会发送）`; ok.classList.add('show'); });
+  $('#burger').addEventListener('click', () => $('#mobile').classList.toggle('open'));
+  $$('#mobile a').forEach(a => a.addEventListener('click', () => $('#mobile').classList.remove('open')));
+  $('#shuffle').addEventListener('click', () => { document.body.classList.add('swap'); setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 300); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -30px' });
+  $$('.reveal').forEach(el => io.observe(el));
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+  drawCart();
+})();
+</script>
+</body>
+</html>

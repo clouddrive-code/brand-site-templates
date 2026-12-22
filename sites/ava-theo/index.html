@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ava &amp; Theo — 2027.06.20 婚礼邀请</title>
+<meta name="description" content="Ava 与 Theo 的婚礼邀请：2027 年 6 月 20 日，海边仪式。日程、地点、着装要求与宾客回执。">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fbf8f3'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-style='italic' font-size='14' text-anchor='middle' fill='%23b08d6e'%3EA%26amp;T%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url("assets/fonts/cormorant-garamond-300.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/cormorant-garamond-400.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/cormorant-garamond-500.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/cormorant-garamond-600.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300;font-display:swap;src:url("assets/fonts/cormorant-garamond-italic-300.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/cormorant-garamond-italic-400.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("assets/fonts/cormorant-garamond-italic-500.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/montserrat.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:200 900;font-display:swap;src:url("assets/fonts/noto-serif-sc.woff2") format("woff2")}
+:root{
+  --bg:#fbf8f3; --bg2:#f3ede3; --text:#2f2a26; --muted:#8a8178; --line:rgba(47,42,38,.14); --acc:#b08d6e; --acc2:#e9dccb;
+  --serif:"Cormorant Garamond","Noto Serif SC","Songti SC",Georgia,serif; --cn:"Noto Serif SC","Songti SC",serif; --sans:"Montserrat","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s,color .6s,opacity .3s}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 60px);margin-inline:auto}
+.lbl{font-family:var(--sans);font-size:.72rem;letter-spacing:.42em;color:var(--acc);text-transform:uppercase}
+#petals{position:fixed;inset:0;z-index:50;pointer-events:none}
+
+.env{position:fixed;inset:0;z-index:300;pointer-events:none}
+.env i{position:absolute;inset:0;background:var(--acc);animation:flap 1.5s var(--ease) .35s forwards;transform-origin:top}
+.env i+b{background:var(--bg2);clip-path:polygon(0 50%,50% 64%,100% 50%,100% 100%,0 100%);transform-origin:bottom;animation:drop 1.5s var(--ease) .35s forwards}
+@keyframes flap{to{transform:scaleY(0)}}
+@keyframes drop{to{transform:scaleY(0)}}
+.seal{position:fixed;left:50%;top:57%;z-index:310;width:120px;height:120px;margin:-60px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:2rem;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:seal 1.2s var(--ease) .9s forwards}
+@keyframes seal{to{transform:scale(.2);opacity:0}}
+
+header{position:fixed;inset:0 0 auto 0;z-index:60;color:#fff;transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+.logo{font-family:var(--serif);font-style:italic;font-size:1.7rem;letter-spacing:.04em;white-space:nowrap}
+.links{display:flex;gap:34px;font-size:.82rem;letter-spacing:.3em}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;align-items:center;gap:12px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid currentColor;border-radius:99px;font-size:.7rem;letter-spacing:.14em;opacity:.85;transition:opacity .3s}
+.shuffle:hover{opacity:1}
+.shuffle svg{width:13px;height:13px;transition:transform .7s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+.burger{display:none;width:40px;height:40px;border:1px solid currentColor;border-radius:50%;align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1px;background:currentColor}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.mobile{display:none;background:var(--bg);color:var(--text);border-bottom:1px solid var(--line);padding:6px 30px 18px}
+.mobile a{display:block;padding:13px 0;border-bottom:1px solid var(--line);letter-spacing:.2em;font-size:.9rem}
+.mobile.open{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 36px;border-radius:99px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-size:.86rem;letter-spacing:.34em;transition:transform .35s var(--ease),filter .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.line{background:none;color:inherit;border-color:currentColor}
+.btn.line:hover{border-color:var(--acc);color:var(--acc)}
+
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;padding:120px 0 150px}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 16s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,20,.5),rgba(30,24,20,.2) 45%,rgba(30,24,20,.62))}
+.hero-in{position:relative}
+.hero .lbl{color:#fff;opacity:.95;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.names{font-family:var(--serif);font-weight:400;font-size:clamp(4.6rem,15vw,13rem);line-height:.9;letter-spacing:-.01em;margin:26px 0 22px;text-shadow:0 8px 60px rgba(0,0,0,.35)}
+.names em{font-style:italic;color:var(--acc2)}
+.hero .when{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,2rem);letter-spacing:.3em;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.hero .where{font-size:.86rem;letter-spacing:.42em;margin-top:12px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.cd{position:relative;display:flex;gap:44px;justify-content:center;margin-top:54px;flex-wrap:wrap}
+.cd div b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1;text-shadow:0 2px 22px rgba(0,0,0,.5)}
+.cd div span{font-size:.68rem;letter-spacing:.4em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.rise{opacity:0;transform:translateY(34px);animation:rise 1.4s var(--ease) forwards}
+.rise.d1{animation-delay:1.5s}.rise.d2{animation-delay:1.75s}.rise.d3{animation-delay:2s}.rise.d4{animation-delay:2.25s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+section{padding:130px 0}
+.head{text-align:center;margin-bottom:64px}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.1;margin:16px 0 14px}
+.head h2 em{font-style:italic;color:var(--acc)}
+.head p{color:var(--muted);max-width:40ch;margin:0 auto}
+
+.letter{max-width:760px;margin:0 auto;background:var(--bg2);padding:70px 80px;position:relative;box-shadow:0 30px 80px -40px rgba(0,0,0,.25)}
+.letter::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
+.letter p{font-family:var(--cn);font-size:1.12rem;line-height:2.3;text-indent:2em;color:#4a433c}
+.letter p.first{text-indent:0;font-family:var(--serif);font-style:italic;font-size:1.9rem;color:var(--acc);margin-bottom:18px;line-height:1.4}
+.letter .sign{text-align:right;font-family:var(--serif);font-style:italic;font-size:2rem;margin-top:30px;color:var(--acc)}
+
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.story figure{aspect-ratio:2/3;overflow:hidden;position:relative}
+.story figure::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.7);pointer-events:none}
+.story img{width:100%;height:100%;object-fit:cover}
+.tl{list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 42px 44px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:2px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--acc)}
+.tl .y{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--acc);line-height:1}
+.tl h3{font-family:var(--cn);font-weight:600;font-size:1.3rem;letter-spacing:.2em;margin:6px 0 4px}
+.tl p{color:var(--muted);font-size:.96rem}
+
+.sched{background:var(--bg2)}
+.sched .list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sched .it{padding:46px 30px;text-align:center;border-right:1px solid var(--line)}
+.sched .it:last-child{border-right:0}
+.sched .it svg{width:46px;height:46px;margin:0 auto 22px;stroke:var(--acc);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sched .t{font-family:var(--serif);font-size:2rem;color:var(--acc);line-height:1}
+.sched h3{font-family:var(--cn);font-weight:600;font-size:1.25rem;letter-spacing:.3em;margin:12px 0 6px}
+.sched p{color:var(--muted);font-size:.9rem}
+
+.venue{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.venue figure{aspect-ratio:3/4;overflow:hidden;max-width:460px;justify-self:center;width:100%}
+.venue img{width:100%;height:100%;object-fit:cover}
+.venue h3{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1.2;margin:14px 0 18px}
+.venue ul{list-style:none;margin:26px 0 34px}
+.venue li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:.95rem}
+.venue li:last-child{border-bottom:1px solid var(--line)}
+.venue li span{color:var(--muted);letter-spacing:.3em;font-size:.8rem}
+
+.dress{text-align:center}
+.swatches{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:10px 0 26px}
+.swatches div{width:104px}
+.swatches i{display:block;width:104px;height:104px;border-radius:50%;margin-bottom:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.swatches span{font-size:.74rem;letter-spacing:.24em;color:var(--muted)}
+
+.rsvp{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.rsvp h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.1;margin:16px 0 18px}
+.rsvp h2 em{font-style:italic;color:var(--acc)}
+.rsvp p{color:var(--muted);max-width:34ch}
+form{display:grid;gap:22px;background:var(--bg2);padding:48px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{display:grid;gap:6px}
+.field label{font-size:.7rem;letter-spacing:.34em;color:var(--muted);text-transform:uppercase}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;outline:none;border-radius:0;width:100%;resize:vertical;transition:border-color .3s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc)}
+.field select option{background:var(--bg);color:var(--text)}
+.sent{display:none;background:var(--bg2);padding:70px 40px;text-align:center}
+.sent.show{display:block}
+.sent b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:2.6rem;color:var(--acc);margin-bottom:12px}
+.sent span{color:var(--muted)}
+
+footer{text-align:center;padding:90px 0 50px;border-top:1px solid var(--line)}
+footer .mono{font-family:var(--serif);font-style:italic;font-size:clamp(3.4rem,9vw,7.5rem);line-height:1;color:var(--acc)}
+footer .mono span{color:var(--text)}
+footer p{color:var(--muted);font-size:.86rem;letter-spacing:.24em;margin-top:18px}
+footer .legal{font-size:.74rem;color:var(--muted);margin-top:34px;letter-spacing:.08em}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.env,.seal{display:none}.hero-bg img,.rise{animation:none;opacity:1;transform:none}#petals{display:none}}
+@media (max-width:1024px){
+  .links{display:none}.burger{display:inline-flex}
+  section{padding:86px 0}.story,.venue,.rsvp{grid-template-columns:1fr;gap:44px}.sched .list{grid-template-columns:1fr 1fr}.sched .it:nth-child(2){border-right:0}.sched .it:nth-child(1),.sched .it:nth-child(2){border-bottom:1px solid var(--line)}
+  .letter{padding:50px 36px}.story figure{max-width:420px;justify-self:center;width:100%}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}.shuffle span{display:none}.row2{grid-template-columns:1fr}.sched .list{grid-template-columns:1fr}.sched .it{border-right:0;border-bottom:1px solid var(--line)}.sched .it:last-child{border-bottom:0}.cd{gap:24px}.swatches div,.swatches i{width:78px;height:auto}.swatches i{height:78px}form{padding:32px 24px}}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+<div class="env"><i></i><b></b></div>
+<div class="seal">A&amp;T</div>
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Ava &amp; Theo</a>
+    <nav class="links"><a href="#letter">邀请</a><a href="#story">故事</a><a href="#schedule">日程</a><a href="#venue">地点</a><a href="#dress">着装</a><a href="#rsvp">回执</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="换一种色调"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span id="variant">—</span></button>
+      <button class="burger" id="burger" aria-label="菜单"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile"><a href="#letter">邀请</a><a href="#story">故事</a><a href="#schedule">日程</a><a href="#venue">地点</a><a href="#dress">着装</a><a href="#rsvp">回执</a></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg"><img src="assets/img/beach.jpg" alt="海边"></div>
+    <div class="wrap hero-in">
+      <span class="lbl rise">Together with their families</span>
+      <h1 class="names rise d1">Ava <em>&amp;</em> Theo</h1>
+      <p class="when rise d2" id="when"></p>
+      <p class="where rise d3">中国 · 三亚 · 海边草坪</p>
+      <div class="cd rise d4" id="cd"></div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="wrap">
+      <div class="head reveal"><span class="lbl">The Invitation</span><h2>诚邀<em>见证</em></h2></div>
+      <div class="letter reveal">
+        <p class="first" id="quote"></p>
+        <p>我们决定在海边，在最亲近的人面前，许下承诺。</p>
+        <p>从认识到今天，我们一起走过了很多个平凡的日子：一起做饭，一起旅行，一起为一点小事笑很久。我们想把这些平凡，延续成更长的以后。</p>
+        <p>如果您能来，我们会非常开心。请在下方填写回执，也欢迎带上您的家人。</p>
+        <div class="sign">Ava &amp; Theo</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <figure class="reveal"><img src="assets/img/bride.jpg" alt="Ava" loading="lazy"></figure>
+      <div class="reveal">
+        <span class="lbl">Our Story</span>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.1;margin:14px 0 34px">我们的<em style="font-style:italic;color:var(--acc)">故事</em></h2>
+        <ol class="tl" id="tl"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sched" id="schedule">
+    <div class="wrap">
+      <div class="head reveal"><span class="lbl">The Day</span><h2>婚礼<em>日程</em></h2><p>当天提供接驳车，从酒店大堂出发。</p></div>
+      <div class="list">
+        <div class="it reveal"><svg viewBox="0 0 48 48"><circle cx="18" cy="28" r="10"/><circle cx="30" cy="28" r="10"/><path d="M14 14l4 6 4-6M26 14l4 6 4-6"/></svg><div class="t">16:00</div><h3>证婚仪式</h3><p>海边草坪，面向大海</p></div>
+        <div class="it reveal" style="transition-delay:.1s"><svg viewBox="0 0 48 48"><path d="M16 8h16l-2 14a6 6 0 0 1-12 0zM24 22v14M16 38h16"/></svg><div class="t">17:00</div><h3>鸡尾酒会</h3><p>日落时分，合影留念</p></div>
+        <div class="it reveal" style="transition-delay:.2s"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="10"/><path d="M6 24h4M38 24h4"/></svg><div class="t">18:30</div><h3>晚宴</h3><p>长桌晚宴与致辞</p></div>
+        <div class="it reveal" style="transition-delay:.3s"><svg viewBox="0 0 48 48"><path d="M18 34V12l16-4v22"/><circle cx="13" cy="34" r="5"/><circle cx="29" cy="30" r="5"/></svg><div class="t">20:30</div><h3>派对</h3><p>第一支舞与舞池</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="venue">
+    <div class="wrap venue">
+      <figure class="reveal"><img src="assets/img/aerial.jpg" alt="场地" loading="lazy"></figure>
+      <div class="reveal">
+        <span class="lbl">The Venue</span>
+        <h3>三亚 · 海边草坪<br><em style="font-style:italic;color:var(--acc)">The Shore Lawn</em></h3>
+        <p style="color:var(--muted)">仪式与晚宴都在同一片草坪，面向大海。请穿着舒适的鞋子。</p>
+        <ul>
+          <li><span>地址</span><b>三亚市海棠湾某某路 1 号（虚构）</b></li>
+          <li><span>接驳车</span><b>15:00 酒店大堂出发</b></li>
+          <li><span>住宿</span><b>宾客可享协议房价</b></li>
+          <li><span>天气</span><b>六月傍晚约 28°C</b></li>
+        </ul>
+        <a class="btn line" href="#rsvp">填写回执</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dress" id="dress">
+    <div class="wrap">
+      <div class="head reveal"><span class="lbl">Dress Code</span><h2>着装<em>建议</em></h2><p>半正式 · 海边风。请避开纯白与黑色。</p></div>
+      <div class="swatches reveal" id="swatches"></div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="wrap rsvp">
+      <div class="reveal"><span class="lbl">R.S.V.P.</span><h2>期待<em>您的</em><br>回复。</h2><p>请在婚礼前 60 天内填写回执，以便我们为您安排座位与接驳。</p></div>
+      <div class="reveal">
+        <form id="form">
+          <div class="row2"><div class="field"><label for="n">姓名</label><input id="n" required placeholder="您的姓名"></div><div class="field"><label for="p">电话</label><input id="p" required placeholder="138 0000 0000"></div></div>
+          <div class="row2"><div class="field"><label for="a">出席</label><select id="a"><option>欣然出席</option><option>遗憾缺席</option></select></div><div class="field"><label for="g">人数</label><select id="g"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+          <div class="field"><label for="d">饮食禁忌</label><input id="d" placeholder="如：素食、海鲜过敏"></div>
+          <div class="field"><label for="s">想听的歌</label><input id="s" placeholder="派对上为您播放"></div>
+          <button class="btn" type="submit">发送回执</button>
+          <span style="font-size:.76rem;color:var(--muted)">演示页面，信息不会发送</span>
+        </form>
+        <div class="sent" id="sent"><b>Thank you</b><span id="sentText"></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mono">Ava <span>&amp;</span> Theo</div>
+    <p id="fdate"></p>
+    <p class="legal">© 2026 Ava &amp; Theo · 虚构婚礼邀请，仅作演示 · <span id="seedlabel"></span></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pad = n => String(n).padStart(2, '0');
+
+  const THEMES = [
+    { name: '象牙', bg: '#fbf8f3', bg2: '#f3ede3', text: '#2f2a26', muted: '#8a8178', line: 'rgba(47,42,38,.14)', acc: '#b08d6e', acc2: '#e9dccb', sw: [['香槟', '#e6d3b3'], ['燕麦', '#d8c7ab'], ['鼠尾草', '#a9b5a0'], ['雾蓝', '#9fb0bf'], ['陶土', '#c58b7e']] },
+    { name: '鼠尾草', bg: '#f6f8f3', bg2: '#e9eee4', text: '#262b25', muted: '#7b8377', line: 'rgba(38,43,37,.14)', acc: '#7d8f7a', acc2: '#dbe4d5', sw: [['鼠尾草', '#a9b5a0'], ['橄榄', '#8a8f6a'], ['米白', '#efe9dc'], ['浅驼', '#cdb89a'], ['雾绿', '#c3d1c0']] },
+    { name: '雾蓝', bg: '#f4f6f9', bg2: '#e6ebf0', text: '#242a31', muted: '#78828d', line: 'rgba(36,42,49,.14)', acc: '#7f93a8', acc2: '#d5dfe8', sw: [['雾蓝', '#9fb0bf'], ['灰蓝', '#7f93a8'], ['银白', '#e3e7ea'], ['浅驼', '#cdb89a'], ['淡紫', '#b9b3c9']] },
+    { name: '陶粉', bg: '#fbf5f2', bg2: '#f3e7e1', text: '#332824', muted: '#8d7a73', line: 'rgba(51,40,36,.14)', acc: '#c58b7e', acc2: '#f0d9d0', sw: [['陶粉', '#d9a79b'], ['玫瑰', '#c58b7e'], ['奶油', '#f1e6d8'], ['橄榄', '#a9a58a'], ['可可', '#9a7b6a']] },
+  ];
+  const QUOTES = ['“我们想邀请您，见证我们人生中最重要的一天。”', '“爱是长久地相伴，也是此刻的邀请。”', '“愿与您分享，这一天的海风与日落。”', '“因为有你们，这一天才完整。”'];
+  const STORY = [['2019', '初遇', '在朋友的生日派对上，因为一本书聊了一整晚。'], ['2020', '第一次旅行', '两个人，一张地图，去了海边。'], ['2022', '同一个家', '一只猫，两把椅子，一扇朝南的窗。'], ['2024', '求婚', '在日落的海边，问了一个问题。'], ['2027', '婚礼', '期待与你见证这一天。']];
+  const now = new Date(); let wy = now.getFullYear(), wd = new Date(wy, 5, 20, 16, 0);
+  if (wd - now < 120 * 864e5) { wy++; wd = new Date(wy, 5, 20, 16, 0); }
+  $('#when').textContent = `${wy} · 06 · 20　星期六`;
+  $('#fdate').textContent = `${wy}.06.20 · 三亚`;
+  let seed = 0, rnd = null, petalCol = '#b08d6e';
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    const th = THEMES[pick(THEMES.length, 'at-theme')], rs = document.documentElement.style;
+    ['bg', 'bg2', 'text', 'muted', 'line', 'acc', 'acc2'].forEach(k => rs.setProperty('--' + k, th[k]));
+    $('meta[name=theme-color]').content = th.bg; petalCol = th.acc;
+    $('#variant').textContent = th.name + ' · ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = '色调 #' + String(seed % 100000).padStart(5, '0');
+    $('#quote').textContent = QUOTES[pick(QUOTES.length, 'at-quote')];
+    $('#tl').innerHTML = STORY.map(([y, h, p]) => `<li><div class="y">${y}</div><h3>${h}</h3><p>${p}</p></li>`).join('');
+    $('#swatches').innerHTML = th.sw.map(([n, c]) => `<div><i style="background:${c}"></i><span>${n}</span></div>`).join('');
+  }
+  const tick = () => { const d = Math.max(0, wd - Date.now()), dd = Math.floor(d / 864e5), h = Math.floor(d / 36e5) % 24, m = Math.floor(d / 6e4) % 60; $('#cd').innerHTML = [[dd, '天'], [h, '时'], [m, '分']].map(([v, k]) => `<div><b>${pad(v)}</b><span>${k}</span></div>`).join(''); };
+  tick(); setInterval(tick, 30000);
+
+  // petals
+  const cv = $('#petals'), ctx = cv.getContext('2d'); let P = [], W = 0, H = 0;
+  const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  const mk = () => ({ x: Math.random() * W, y: Math.random() * H, s: 5 + Math.random() * 9, vy: .35 + Math.random() * .7, vx: -.3 + Math.random() * .6, r: Math.random() * 6.28, vr: -.02 + Math.random() * .04, a: .1 + Math.random() * .2, sw: Math.random() * 6.28 });
+  resize(); P = Array.from({ length: innerWidth < 700 ? 14 : 28 }, mk); addEventListener('resize', resize);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop() { ctx.clearRect(0, 0, W, H); for (const p of P) { p.y += p.vy; p.x += p.vx + Math.sin(p.sw += .012) * .35; p.r += p.vr; if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; } ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = p.a; ctx.fillStyle = petalCol; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.283); ctx.fill(); ctx.restore(); } requestAnimationFrame(loop); }
+  if (!reduce) loop();
+
+  $('#form').addEventListener('submit', e => { e.preventDefault(); $('#form').style.display = 'none'; $('#sent').classList.add('show'); const go = $('#a').value === '欣然出席'; $('#sentText').textContent = go ? `${$('#n').value}，感谢您的回复。我们已为您预留 ${$('#g').value} 个座位，${wy} 年 6 月 20 日见。` : `${$('#n').value}，谢谢您的心意，我们会想念您的。`; });
+  $('#burger').addEventListener('click', () => $('#mobile').classList.toggle('open'));
+  $$('#mobile a').forEach(a => a.addEventListener('click', () => $('#mobile').classList.remove('open')));
+  $('#shuffle').addEventListener('click', () => { document.body.classList.add('swap'); setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 300); });
+  const hd = $('#hd'); const onScroll = () => hd.classList.toggle('solid', scrollY > 60); addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -30px' });
+  $$('.reveal').forEach(el => io.observe(el));
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+})();
+</script>
+</body>
+</html>

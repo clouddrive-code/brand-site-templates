@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雲山 · 茶宴 — 山中茶事，城里山居</title>
+<meta name="description" content="雲山茶宴：以茶入馔，以山入席。八道时令茶馔，六款名山好茶，三间独立茶室。">
+<meta name="theme-color" content="#efe9dc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b3261e'/%3E%3Cpath d='M6 22l6-9 4 5 3-4 7 8z' fill='%23efe9dc'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/cormorant-garamond-400.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/cormorant-garamond-500.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/cormorant-garamond-italic-400.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:200 900;font-display:swap;src:url("assets/fonts/noto-serif-sc.woff2") format("woff2")}
+@font-face{font-family:"Ma Shan Zheng";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/ma-shan-zheng.woff2") format("woff2")}
+:root{
+  --bg:#efe9dc; --ink:#1c1a17; --muted:#6f675a; --line:rgba(28,26,23,.16); --panel:rgba(28,26,23,.04); --acc:#b3261e;
+  --serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+  --latin:"Cormorant Garamond","Noto Serif SC",serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s ease,color .6s ease,opacity .3s ease}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - 56px);margin-inline:auto}
+.label{font-size:.78rem;letter-spacing:.42em;color:var(--muted)}
+.num{font-family:var(--latin);font-style:italic;font-weight:400}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .5s,border-color .5s,backdrop-filter .5s;border-bottom:1px solid transparent}
+header.scrolled{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.logo{display:flex;align-items:baseline;gap:14px}
+.logo b{font-family:"Ma Shan Zheng",var(--serif);font-weight:400;font-size:2rem;line-height:1}
+.logo span{font-family:var(--latin);font-size:.95rem;letter-spacing:.34em;color:var(--muted)}
+.nav nav{display:flex;gap:38px;font-size:1rem;letter-spacing:.3em}
+.nav nav a{position:relative;padding-left:.3em}
+.nav nav a::after{content:"";position:absolute;left:0;right:.3em;bottom:-4px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;align-items:center;gap:20px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.2em;color:var(--muted);transition:color .3s}
+.shuffle:hover{color:var(--acc)}
+.shuffle svg{width:13px;height:13px;transition:transform .7s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 28px;border:1px solid var(--ink);font-size:.95rem;letter-spacing:.4em;text-indent:.4em;transition:all .4s var(--ease)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.acc{border-color:var(--acc);color:var(--acc)}
+.btn.acc:hover{background:var(--acc);color:#fff}
+.burger{display:none;width:40px;height:40px;align-items:center;justify-content:center}
+.burger span{display:block;width:20px;height:1px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:1px;background:var(--ink)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobile{display:none;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 28px 20px}
+.mobile a{display:block;padding:12px 0;letter-spacing:.3em;border-bottom:1px solid var(--line)}
+.mobile.open{display:block}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;padding:0}
+#ink{position:absolute;inset:0;width:100%;height:100%}
+.mist{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 82%,transparent) 26%,transparent 58%),linear-gradient(0deg,var(--bg) 0%,transparent 34%)}
+.hero-in{position:relative;height:100%;display:flex;align-items:flex-start;gap:clamp(22px,4vw,60px);padding-top:15vh}
+.vgroup{position:relative}
+.vtitle{writing-mode:vertical-rl;font-family:"Ma Shan Zheng",var(--serif);font-size:clamp(6.5rem,19vh,14rem);line-height:.95;letter-spacing:.02em;margin-left:clamp(0px,3vw,40px);text-shadow:0 0 60px var(--bg),0 0 120px var(--bg);user-select:none;line-height:1}
+.poem{writing-mode:vertical-rl;font-size:clamp(.95rem,1.5vh,1.12rem);letter-spacing:.5em;line-height:2.3;color:var(--muted);height:min(36vh,340px);display:flex;gap:0;text-shadow:0 0 30px var(--bg),0 0 60px var(--bg)}
+.poem span{display:block}
+.seal{width:58px;padding:9px 0;background:var(--acc);color:#fff;font-weight:900;font-size:1.02rem;line-height:1.15;writing-mode:vertical-rl;letter-spacing:.1em;text-align:center;border-radius:5px;position:absolute;left:calc(100% + 14px);bottom:6px;transform:rotate(-3deg);box-shadow:0 10px 30px -12px var(--acc)}
+.hero-copy{position:absolute;left:0;bottom:8vh;max-width:460px}
+.tagline{font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:.22em;margin:14px 0 26px;font-weight:500}
+.season{position:absolute;right:0;top:15vh;writing-mode:vertical-rl;letter-spacing:.5em;font-size:.9rem;color:var(--muted)}
+.season b{font-weight:500;color:var(--acc);font-size:1.3rem}
+
+/* sections */
+section{padding:150px 0}
+.sec-h{display:grid;grid-template-columns:120px 1fr;gap:40px;align-items:start;margin-bottom:76px}
+.sec-h .idx{writing-mode:vertical-rl;font-size:.9rem;letter-spacing:.5em;color:var(--muted);padding-top:10px}
+.sec-h h2{font-weight:500;font-size:clamp(2.4rem,4.6vw,4rem);letter-spacing:.12em;line-height:1.3}
+.sec-h h2 em{font-style:normal;color:var(--acc)}
+.sec-h p{color:var(--muted);margin-top:22px;max-width:44em;font-size:1.05rem}
+
+.intro{font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.75;letter-spacing:.1em;font-weight:400;max-width:26em}
+.intro em{font-style:normal;color:var(--acc)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:64px;color:var(--muted);font-size:1.05rem}
+.cols p:first-child::first-letter{font-size:2.6em;line-height:1;float:left;margin:.08em .14em 0 0;color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:72px}
+.facts div{border-top:1px solid var(--line);padding-top:18px}
+.facts b{display:block;font-weight:500;font-size:2.6rem;letter-spacing:.1em;line-height:1.2}
+.facts span{color:var(--muted);letter-spacing:.3em;font-size:.9rem}
+
+/* tea */
+.tea{border-top:1px solid var(--line)}
+.tea:last-child{border-bottom:1px solid var(--line)}
+.tea-head{width:100%;display:grid;grid-template-columns:70px 1.3fr 1fr 1.6fr auto;gap:24px;align-items:baseline;padding:26px 0;text-align:left;transition:padding .5s var(--ease),color .3s}
+.tea-head:hover{padding-inline:14px}
+.tea-head .no{color:var(--acc);font-size:1.05rem}
+.tea-head .name{font-size:1.55rem;letter-spacing:.14em;font-weight:500}
+.tea-head .origin,.tea-head .notes{color:var(--muted);font-size:1rem}
+.tea-head .price{font-family:var(--latin);font-size:1.5rem;font-style:italic}
+.tea-head .price small{font-family:var(--serif);font-style:normal;font-size:.8rem;color:var(--muted);margin-left:4px}
+.tea-body{max-height:0;overflow:hidden;transition:max-height .8s var(--ease)}
+.tea-inner{display:grid;grid-template-columns:70px 1fr auto;gap:24px;padding:0 0 34px}
+.params{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-content:start}
+.params div{border-left:1px solid var(--line);padding-left:16px}
+.params span{display:block;color:var(--muted);font-size:.82rem;letter-spacing:.3em}
+.params b{font-weight:500;font-size:1.25rem;letter-spacing:.08em}
+.timer{display:flex;align-items:center;gap:18px;position:relative}
+.ring{position:relative;width:76px;height:76px;flex:none}
+.timer svg{width:76px;height:76px;transform:rotate(-90deg);display:block}
+.timer circle{fill:none;stroke-width:3}
+.timer .track{stroke:var(--line)}
+.timer .prog{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6}
+.timer .tnum{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--latin);font-size:1.5rem;font-style:italic}
+.tbtn{height:42px;padding:0 20px;border:1px solid var(--ink);font-size:.9rem;letter-spacing:.3em;text-indent:.3em;transition:all .3s}
+.tbtn:hover{background:var(--ink);color:var(--bg)}
+.tea.open .tea-head .name{color:var(--acc)}
+
+/* menu */
+.tabs{display:flex;gap:6px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+.tabs button{width:84px;height:54px;font-size:1.25rem;letter-spacing:.2em;color:var(--muted);position:relative;transition:color .3s}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .5s var(--ease)}
+.tabs button.on{color:var(--ink)}.tabs button.on::after{transform:scaleX(1)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.course{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);animation:rise .7s var(--ease) both}
+.course .n{color:var(--acc)}
+.course h4{font-weight:500;font-size:1.3rem;letter-spacing:.14em}
+.course p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.course .pair{font-size:.9rem;color:var(--muted);letter-spacing:.2em;white-space:nowrap}
+.course .pair b{color:var(--ink);font-weight:500}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.menu-note{margin-top:40px;color:var(--muted);font-size:.95rem;letter-spacing:.1em}
+
+/* spaces */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.room{border:1px solid var(--line);padding:40px 34px;background:var(--panel);transition:border-color .5s,transform .6s var(--ease)}
+.room:hover{border-color:var(--acc);transform:translateY(-6px)}
+.room svg{width:120px;height:80px;color:var(--ink);margin-bottom:30px}
+.room h3{font-weight:500;font-size:2rem;letter-spacing:.3em;margin-bottom:10px}
+.room .cap{color:var(--acc);letter-spacing:.3em;font-size:.9rem;margin-bottom:18px}
+.room p{color:var(--muted);font-size:1rem}
+
+/* reserve */
+.reserve{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.reserve h2{font-weight:500;font-size:clamp(2.2rem,4vw,3.4rem);letter-spacing:.14em;line-height:1.5;margin:22px 0 26px}
+.info{display:grid;gap:22px;margin-top:40px;color:var(--muted)}
+.info div{display:grid;grid-template-columns:110px 1fr;gap:20px;border-top:1px solid var(--line);padding-top:18px}
+.info b{color:var(--ink);font-weight:500;letter-spacing:.3em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;border:1px solid var(--line);padding:44px;background:var(--panel)}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;letter-spacing:.3em;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:1.05rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;outline:none;border-radius:0;transition:border-color .3s}
+.field select option{background:var(--bg);color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--acc)}
+.field input::placeholder{color:color-mix(in srgb,var(--muted) 60%,transparent)}
+form .btn{grid-column:1/-1;justify-self:start;background:var(--acc);border-color:var(--acc);color:#fff}
+form .btn:hover{filter:brightness(1.12)}
+.sent{display:none;grid-column:1/-1;text-align:center;padding:50px 10px}
+.sent.show{display:block;animation:rise .8s var(--ease)}
+.sent h3{font-weight:500;font-size:1.9rem;letter-spacing:.2em;margin:14px 0}
+.sent p{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:80px 0 44px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.foot .big{font-family:"Ma Shan Zheng",var(--serif);font-size:clamp(4rem,10vw,8rem);line-height:1}
+.foot .links{display:flex;gap:30px;letter-spacing:.3em;color:var(--muted);font-size:.95rem}
+.foot .links a:hover{color:var(--acc)}
+.legal{margin-top:44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;letter-spacing:.14em}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:980px){
+  .nav nav,.nav-r .btn{display:none}.burger{display:inline-flex}
+  .sec-h{grid-template-columns:1fr;gap:12px}.sec-h .idx{writing-mode:horizontal-tb}
+  .cols,.menu,.reserve{grid-template-columns:1fr}.rooms{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
+  .tea-head{grid-template-columns:40px 1fr auto}.tea-head .origin,.tea-head .notes{display:none}
+  .tea-inner{grid-template-columns:1fr}.params{grid-template-columns:1fr 1fr}
+  section{padding:96px 0}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 36px)}.poem{display:none}.hero-copy{bottom:6vh}.tagline{font-size:1.3rem;letter-spacing:.14em}
+  form{grid-template-columns:1fr;padding:28px 22px}.logo span{display:none}.shuffle span{display:none}
+  .vtitle{font-size:6rem}.seal{left:auto;right:-64px;bottom:-8px;width:46px;font-size:.86rem}
+}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><b><!--brush-->雲山<!--/brush--></b><span>YUNSHAN</span></a>
+    <nav><a href="#intro">序</a><a href="#tea">茶</a><a href="#feast">宴</a><a href="#space">境</a><a href="#reserve">约</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="换一景"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span id="variant">—</span></button>
+      <a class="btn acc" href="#reserve">预约</a>
+      <button class="burger" id="burger" aria-label="菜单"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile"><a href="#intro">序</a><a href="#tea">茶</a><a href="#feast">宴</a><a href="#space">境</a><a href="#reserve">约</a></div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <div class="mist"></div>
+    <div class="wrap hero-in">
+      <div class="vgroup"><div class="vtitle"><!--brush-->雲山<!--/brush--></div><div class="seal" aria-hidden="true">雲山</div></div>
+      <div class="poem" id="poem"></div>
+      <div class="hero-copy">
+        <span class="label">雲山 · 茶宴</span>
+        <p class="tagline">山中茶事，城里山居。</p>
+        <a class="btn" href="#reserve">预约席位</a>
+      </div>
+      <div class="season"><b id="seasonName">春</b><span id="seasonText">茶季</span></div>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="idx">壹 · 序</span><div><h2>以茶入馔，<em>以山入席</em>。</h2></div></div>
+      <p class="intro reveal">雲山，取意「云无心以出岫」。我们把山中的茶事搬进城里：<em>一席茶宴，八道时令，一壶好茶</em>。</p>
+      <div class="cols">
+        <p class="reveal">茶，是这席宴的骨架。每一道菜，都为一款茶而做；每一款茶，也都为一道菜而选。茶汤的甘苦、香气的层次，与食物在口腔里彼此成全。</p>
+        <p class="reveal">山，是这席宴的气息。松、竹、石、雾，被我们搬进室内。坐在这里，时间慢下来，只剩下水沸的声音，和窗外的风声。</p>
+      </div>
+      <div class="facts">
+        <div class="reveal"><b>八道</b><span>时令茶馔</span></div>
+        <div class="reveal" style="transition-delay:.1s"><b>六款</b><span>名山好茶</span></div>
+        <div class="reveal" style="transition-delay:.2s"><b>三间</b><span>独立茶室</span></div>
+        <div class="reveal" style="transition-delay:.3s"><b>四季</b><span>不时不食</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tea">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="idx">贰 · 茶</span><div><h2>六款<em>名山</em>茶</h2><p>皆为原产地直采，手工炭焙或日晒萎凋。点选一款，查看冲泡参数，并可即时计时。</p></div></div>
+      <div id="teas" class="reveal"></div>
+    </div>
+  </section>
+
+  <section id="feast">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="idx">叁 · 宴</span><div><h2>八道<em>时令</em>茶馔</h2><p>菜单随节气更替。每一道菜，都标注了与之相配的茶。</p></div></div>
+      <div class="reveal"><div class="tabs" id="tabs"></div><div class="menu" id="menu"></div>
+        <p class="menu-note">＊ 整套茶宴 ¥ 688 / 位，含六款茶品畅饮。素食与忌口请于预约时注明。</p></div>
+    </div>
+  </section>
+
+  <section id="space">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="idx">肆 · 境</span><div><h2>三间<em>独立</em>茶室</h2><p>每一间都有自己的窗景与气味。推开竹门，像是走进山里的某一处。</p></div></div>
+      <div class="rooms">
+        <article class="room reveal">
+          <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 70C28 58 40 44 62 40s38-14 52-30"/><g><path d="M40 48l-12-8M40 48l-6-15M40 48l2-16M40 48l10-12M40 48l13-3"/><path d="M70 34l-13-6M70 34l-8-14M70 34l0-16M70 34l9-12M70 34l13-4"/><path d="M98 18l-12-3M98 18l-9-11M98 18l-2-14M98 18l8-10M98 18l12-2"/></g></svg>
+          <h3>松风</h3><div class="cap">二 至 六 位</div><p>临窗见松，风来有声。适合密谈与小聚。</p></article>
+        <article class="room reveal" style="transition-delay:.12s">
+          <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M30 78V6M30 30h0M30 52h0M58 78V12M58 40h0M86 78V22M86 50h0"/><path d="M24 30h12M52 40h12M80 50h12"/><path d="M58 22c10-8 18-8 24-6M58 24c8 2 14 8 18 14M30 14c-10-6-16-5-22-2M86 30c8-4 14-3 20 0"/></svg>
+          <h3>竹露</h3><div class="cap">六 至 十 位</div><p>竹林环绕，露水初凝。适合家宴与雅集。</p></article>
+        <article class="room reveal" style="transition-delay:.24s">
+          <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M14 60c0-10 8-14 14-10 0-12 16-16 22-6 6-10 22-8 24 4 10-4 18 4 14 12"/><path d="M26 66h62"/><path d="M40 30c-8-6-4-16 4-14M78 28c6-6 14-2 12 6"/><path d="M22 44c-8-2-8-10-2-12M92 42c8 0 10 8 4 12"/></svg>
+          <h3>云起</h3><div class="cap">十 至 十 六 位</div><p>独栋茶室，俯瞰全园。适合宴请与茶会。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="wrap reserve">
+      <div class="reveal"><span class="label">伍 · 约</span><h2>留一席，<br>等你入山。</h2>
+        <div class="info">
+          <div><b>地址</b><span>杭州市西湖区灵隐路 28 号（虚构）</span></div>
+          <div><b>时间</b><span>每日 11:00 – 22:00 · 周一休</span></div>
+          <div><b>电话</b><span class="num">0571 8800 0000</span></div>
+          <div><b>提示</b><span>茶宴需提前一日预约；午后茶席 13:30 起。</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="form">
+          <div class="field"><label for="n">姓名</label><input id="n" required placeholder="如何称呼您"></div>
+          <div class="field"><label for="p">电话</label><input id="p" required placeholder="138 0000 0000"></div>
+          <div class="field"><label for="d">日期</label><input id="d" type="date" required></div>
+          <div class="field"><label for="g">人数</label><select id="g"><option>2 位</option><option>3–4 位</option><option>5–6 位</option><option>7–10 位</option><option>10 位以上</option></select></div>
+          <div class="field full"><label for="r">席型</label><select id="r"><option>大厅 · 散座</option><option>松风 · 2–6 位</option><option>竹露 · 6–10 位</option><option>云起 · 10–16 位</option></select></div>
+          <div class="field full"><label for="t">备注</label><input id="t" placeholder="忌口、素食、纪念日…（选填）"></div>
+          <button class="btn" type="submit">提交预约</button>
+        </form>
+        <div class="sent" id="sent"><span class="label">已收到</span><h3>恭候光临</h3><p id="sentText"></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot"><div class="big">雲山</div>
+      <div class="links"><a href="#intro">序</a><a href="#tea">茶</a><a href="#feast">宴</a><a href="#space">境</a><a href="#reserve">约</a></div></div>
+    <div class="legal"><span>© 2026 雲山茶宴 · 虚构品牌，仅作演示</span><span id="seedlabel"></span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const THEMES = [
+    { name: '宣纸', bg: '#efe9dc', ink: '#1c1a17', muted: '#6f675a', line: 'rgba(28,26,23,.16)', panel: 'rgba(28,26,23,.04)', acc: '#b3261e', layers: ['#d9d2c3', '#c1b9a8', '#a19988', '#7b7463', '#4d463b', '#211f1b'], sun: '#b3261e' },
+    { name: '墨金', bg: '#0f0e0c', ink: '#ece4d2', muted: '#a39a86', line: 'rgba(236,228,210,.14)', panel: 'rgba(236,228,210,.04)', acc: '#c9a25a', layers: ['#2e2a24', '#26231e', '#1e1b17', '#161412', '#0e0d0b', '#070605'], sun: '#d8b46a' },
+    { name: '松烟', bg: '#10231c', ink: '#e8e2cf', muted: '#9fb0a4', line: 'rgba(232,226,207,.14)', panel: 'rgba(232,226,207,.04)', acc: '#d9c08a', layers: ['#25463b', '#1f3c33', '#19312a', '#13261f', '#0d1c17', '#07110e'], sun: '#e9dfc4' },
+    { name: '靛蓝', bg: '#0e1a2b', ink: '#e6e9f0', muted: '#9aa6ba', line: 'rgba(230,233,240,.14)', panel: 'rgba(230,233,240,.04)', acc: '#e0563a', layers: ['#263d5c', '#20344f', '#1a2b42', '#142133', '#0e1826', '#080e18'], sun: '#d9482b' },
+  ];
+  const POEMS = [
+    ['松风煮茗', '竹露听琴', '一席山水', '半日浮生'],
+    ['山中何所有', '岭上多白云', '只可自怡悦', '不堪持赠君'],
+    ['竹里煎茶', '溪边拾句', '坐看云起', '行到水穷'],
+  ];
+  const SEASONS = [
+    { k: '春', t: '茶季', c: [['迎春冷盘', '春笋 · 荠菜 · 樱桃萝卜', '碧螺春'], ['龙井虾仁', '河虾仁 · 明前龙井', '龙井'], ['茶香熏鱼', '鳜鱼 · 祁门红茶', '祁红'], ['春韭炒螺', '韭菜 · 青螺', '白牡丹'], ['腌笃鲜', '咸肉 · 竹笋 · 百叶结', '老白茶'], ['青团', '艾草 · 豆沙', '茉莉银针'], ['樱花酪', '樱花 · 牛奶', '白毫银针']] },
+    { k: '夏', t: '荷风', c: [['冰镇苦瓜', '苦瓜 · 蜂蜜 · 桂花', '恩施玉露'], ['荷叶粉蒸肉', '五花肉 · 荷叶', '冻顶乌龙'], ['凉拌海蜇', '海蜇 · 黄瓜 · 香醋', '绿茶'], ['茶油焖笋', '冬笋 · 茶油', '普洱生茶'], ['清蒸白水鱼', '白水鱼 · 葱油', '白鸡冠'], ['绿豆糕', '绿豆 · 桂花', '菊花普洱'], ['冰粉', '冰粉 · 山楂 · 葡萄干', '茉莉花茶']] },
+    { k: '秋', t: '桂雨', c: [['桂花糖藕', '莲藕 · 桂花 · 糯米', '桂花乌龙'], ['蟹粉狮子头', '蟹粉 · 猪肉 · 马蹄', '熟普'], ['板栗烧鸡', '板栗 · 土鸡', '武夷水仙'], ['松茸土鸡汤', '松茸 · 土鸡', '老白茶'], ['柿子饼', '柿子 · 核桃', '正山小种'], ['糖炒栗子', '板栗 · 粗盐', '凤凰单丛'], ['桂花酒酿', '酒酿 · 桂花', '祁红']] },
+    { k: '冬', t: '围炉', c: [['围炉烤茶', '橘子 · 花生 · 板栗', '普洱熟茶'], ['腊味煲仔饭', '腊肠 · 腊肉 · 香米', '陈年普洱'], ['羊肉煲', '羊肉 · 萝卜', '正山小种'], ['茶香红烧肉', '五花肉 · 红茶', '祁门红茶'], ['冬笋炒雪菜', '冬笋 · 雪里蕻', '武夷肉桂'], ['酒酿圆子', '汤圆 · 酒酿', '桂花乌龙'], ['烤红薯', '红薯 · 蜂蜜', '老白茶']] },
+  ];
+  const TEAS = [
+    { n: '武夷肉桂', o: '福建 · 武夷山', f: '岩骨花香，辛锐回甘', p: 168, temp: '98°C', sec: 15, ware: '盖碗', dose: '8 克' },
+    { n: '西湖龙井', o: '浙江 · 杭州', f: '豆香清鲜，甘醇鲜爽', p: 148, temp: '85°C', sec: 20, ware: '玻璃杯', dose: '5 克' },
+    { n: '古树普洱', o: '云南 · 勐海', f: '陈香醇厚，喉韵悠长', p: 188, temp: '100°C', sec: 30, ware: '紫砂壶', dose: '9 克' },
+    { n: '凤凰单丛', o: '广东 · 潮州', f: '蜜韵兰香，山韵持久', p: 158, temp: '100°C', sec: 12, ware: '盖碗', dose: '8 克' },
+    { n: '福鼎老白茶', o: '福建 · 福鼎', f: '枣香药香，温润甘甜', p: 138, temp: '100°C', sec: 45, ware: '煮茶壶', dose: '7 克' },
+    { n: '祁门红茶', o: '安徽 · 祁门', f: '似花似果似蜜，祁门香', p: 128, temp: '95°C', sec: 20, ware: '盖碗', dose: '6 克' },
+  ];
+  const CN = ['一', '二', '三', '四', '五', '六', '七', '八'];
+
+  let seed = 0, rnd = null, theme = null, layers = [], raf = 0, heroVisible = true, timerId = 0;
+
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+
+  /* ---------- ink landscape ---------- */
+  const cv = $('#ink'), ctx = cv.getContext('2d');
+  function buildLayers() {
+    const W = cv.clientWidth, H = cv.clientHeight, n = 6; layers = [];
+    for (let i = 0; i < n; i++) {
+      const d = i / (n - 1), k = 2 * Math.PI / W;
+      layers.push({
+        base: H * (0.44 + d * 0.36), amp: H * (0.07 + 0.1 * d) * (0.75 + rnd() * 0.5),
+        f1: (1 + Math.floor(rnd() * 2)) * k, p1: rnd() * 6.28, f2: (4 + Math.floor(rnd() * 5)) * k, p2: rnd() * 6.28, f3: (11 + Math.floor(rnd() * 9)) * k, p3: rnd() * 6.28,
+        sharp: rnd() < .55, off: rnd() * W, speed: (0.05 + d * 0.22) * (rnd() < .5 ? -1 : 1), col: theme.layers[i],
+      });
+    }
+  }
+  function ridge(l, x) {
+    const a = Math.sin(x * l.f1 + l.p1), b = Math.sin(x * l.f2 + l.p2), c = Math.sin(x * l.f3 + l.p3);
+    const v = l.sharp ? (1 - Math.abs(a)) * 0.72 + b * 0.24 + c * 0.1 : a * 0.6 + b * 0.3 + c * 0.14;
+    return l.base - l.amp * (v * 0.5 + 0.5);
+  }
+  function draw() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    // sun
+    const sx = W * (0.62 + 0.2 * Math.sin(layers[0].p1)), sy = H * 0.27, sr = Math.min(W, H) * 0.075;
+    const g0 = ctx.createRadialGradient(sx, sy, sr * 0.2, sx, sy, sr * 2.6);
+    g0.addColorStop(0, theme.sun + '55'); g0.addColorStop(1, theme.sun + '00');
+    ctx.fillStyle = g0; ctx.beginPath(); ctx.arc(sx, sy, sr * 2.6, 0, 7); ctx.fill();
+    ctx.fillStyle = theme.sun; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 7); ctx.fill();
+    // ridges
+    for (const l of layers) {
+      const g = ctx.createLinearGradient(0, l.base - l.amp, 0, l.base + l.amp * 2.1);
+      g.addColorStop(0, l.col); g.addColorStop(1, theme.bg + '00');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H);
+      for (let x = 0; x <= W + 6; x += 6) ctx.lineTo(x, ridge(l, x + l.off));
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    }
+  }
+  function loop() {
+    if (heroVisible) { for (const l of layers) l.off += l.speed; draw(); }
+    raf = requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe(cv);
+  addEventListener('resize', () => { buildLayers(); draw(); });
+
+  /* ---------- content ---------- */
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    theme = THEMES[pick(THEMES.length, 'ys-theme')];
+    const rs = document.documentElement.style;
+    ['bg', 'ink', 'muted', 'line', 'panel', 'acc'].forEach(k => rs.setProperty('--' + k, theme[k]));
+    document.querySelector('meta[name=theme-color]').content = theme.bg;
+    buildLayers(); draw();
+    $('#variant').textContent = theme.name + ' · ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = '景 #' + String(seed % 100000).padStart(5, '0');
+    $('#poem').innerHTML = shuffle(POEMS[pick(POEMS.length, 'ys-poem')], rnd).map(l => `<span>${l}</span>`).join('');
+    const si = pick(SEASONS.length, 'ys-season');
+    $('#seasonName').textContent = SEASONS[si].k; $('#seasonText').textContent = SEASONS[si].t;
+    drawMenu(si); buildTeas();
+  }
+  function drawMenu(si) {
+    $$('#tabs button').forEach((b, i) => b.classList.toggle('on', i === si));
+    $('#menu').innerHTML = SEASONS[si].c.map((c, i) => `<div class="course" style="animation-delay:${i * 60}ms"><span class="n">${CN[i]}</span><div><h4>${c[0]}</h4><p>${c[1]}</p></div><span class="pair">配 <b>${c[2]}</b></span></div>`).join('');
+  }
+  $('#tabs').innerHTML = SEASONS.map((s, i) => `<button data-i="${i}">${s.k}</button>`).join('');
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) drawMenu(+b.dataset.i); });
+
+  function buildTeas() {
+    clearInterval(timerId); timerId = 0;
+    const box = $('#teas'); box.innerHTML = '';
+    shuffle(TEAS, rnd).forEach((t, i) => {
+      const el = document.createElement('div'); el.className = 'tea';
+      el.innerHTML = `<button class="tea-head"><span class="no">${CN[i]}</span><span class="name">${t.n}</span><span class="origin">${t.o}</span><span class="notes">${t.f}</span><span class="price">¥${t.p}<small>/壶</small></span></button>
+        <div class="tea-body"><div class="tea-inner"><span></span>
+          <div class="params"><div><span>水温</span><b>${t.temp}</b></div><div><span>时间</span><b>${t.sec} 秒</b></div><div><span>器具</span><b>${t.ware}</b></div><div><span>投茶</span><b>${t.dose}</b></div></div>
+          <div class="timer"><div class="ring"><svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="prog" cx="40" cy="40" r="34"/></svg><div class="tnum">${t.sec}</div></div><button class="tbtn">开始计时</button></div>
+        </div></div>`;
+      const body = el.querySelector('.tea-body'), head = el.querySelector('.tea-head');
+      head.addEventListener('click', () => {
+        const open = !el.classList.contains('open');
+        $$('.tea', box).forEach(o => { o.classList.remove('open'); o.querySelector('.tea-body').style.maxHeight = '0px'; });
+        if (open) { el.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px'; }
+      });
+      const btn = el.querySelector('.tbtn'), prog = el.querySelector('.prog'), num = el.querySelector('.tnum');
+      btn.addEventListener('click', () => {
+        clearInterval(timerId);
+        if (btn.dataset.on) { delete btn.dataset.on; btn.textContent = '开始计时'; prog.style.strokeDashoffset = 213.6; num.textContent = t.sec; return; }
+        $$('.tbtn', box).forEach(b => { delete b.dataset.on; b.textContent = '开始计时'; });
+        $$('.prog', box).forEach(p => p.style.strokeDashoffset = 213.6);
+        btn.dataset.on = '1'; btn.textContent = '冲泡中…';
+        const t0 = performance.now();
+        timerId = setInterval(() => {
+          const k = Math.min(1, (performance.now() - t0) / (t.sec * 1000));
+          prog.style.strokeDashoffset = 213.6 * (1 - k); num.textContent = Math.ceil(t.sec * (1 - k));
+          if (k >= 1) { clearInterval(timerId); btn.textContent = '出汤 · 再来'; delete btn.dataset.on; }
+        }, 80);
+      });
+      box.appendChild(el);
+    });
+  }
+
+  /* ---------- chrome ---------- */
+  addEventListener('scroll', () => $('#hdr').classList.toggle('scrolled', scrollY > 40), { passive: true });
+  $('#burger').addEventListener('click', () => $('#mobile').classList.toggle('open'));
+  $$('#mobile a').forEach(a => a.addEventListener('click', () => $('#mobile').classList.remove('open')));
+  const today = new Date().toISOString().slice(0, 10); $('#d').value = today; $('#d').min = today;
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault(); const f = $('#form'); f.style.display = 'none'; $('#sent').classList.add('show');
+    $('#sentText').textContent = `${$('#n').value}，${$('#d').value} · ${$('#g').value} · ${$('#r').value}。我们已为您留席。（演示页面，信息不会发送）`;
+  });
+  $('#shuffle').addEventListener('click', () => {
+    document.body.classList.add('swap');
+    setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 300);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -40px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+  loop();
+})();
+</script>
+</body>
+</html>

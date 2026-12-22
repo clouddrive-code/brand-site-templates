@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Protocol — Liquidity, in orbit</title>
+<meta name="description" content="Orbit is a decentralized liquidity layer. Provide liquidity, earn fees, and govern the protocol.">
+<meta name="theme-color" content="#06070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070d'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%238b5cf6'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='5' fill='none' stroke='%2322d3ee' stroke-width='1.6' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url("assets/fonts/space-grotesk.woff2") format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/geist.woff2") format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/geist-mono.woff2") format("woff2")}
+:root{
+  --bg:#06070d; --bg2:#0b0d16; --text:#e9ecf5; --muted:#8f97ad; --dim:#5a6278; --line:rgba(255,255,255,.09); --panel:rgba(255,255,255,.035);
+  --a:#8b5cf6; --b:#22d3ee; --up:#34d399; --down:#fb7185;
+  --disp:"Space Grotesk",system-ui,sans-serif; --body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:opacity .28s ease}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.bgfx{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 78% -6%,color-mix(in srgb,var(--a) 26%,transparent),transparent 70%),radial-gradient(700px 500px at 4% 30%,color-mix(in srgb,var(--b) 12%,transparent),transparent 70%),var(--bg)}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(800px 520px at 70% 0%,#000,transparent 80%);mask-image:radial-gradient(800px 520px at 70% 0%,#000,transparent 80%);opacity:.45}
+
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(6,7,13,.66);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.1rem;letter-spacing:.08em}
+.brand svg{width:28px;height:28px}
+.links{display:flex;gap:30px;font-size:.9rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border:1px solid var(--line);border-radius:99px;font-size:.74rem;color:var(--muted);transition:all .25s}
+.shuffle:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.shuffle svg{width:13px;height:13px;transition:transform .6s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:.9rem;transition:all .25s var(--ease);white-space:nowrap}
+.btn.primary{color:#fff;background:linear-gradient(110deg,var(--a),var(--b));box-shadow:0 12px 40px -14px var(--a)}
+.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07)}
+.btn.sm{height:38px;padding:0 15px;font-size:.84rem}
+.burger{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.5px;background:var(--text);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--text)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.mobile{display:none;padding:6px 24px 18px;border-bottom:1px solid var(--line);background:rgba(6,7,13,.95)}
+.mobile a{display:block;padding:11px 0;color:var(--muted);border-bottom:1px solid var(--line)}
+.mobile.open{display:block}
+
+.hero{padding:84px 0 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.03);margin-bottom:24px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.8rem,6vw,5.2rem);line-height:1;letter-spacing:-.04em}
+h1 .grad{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:1.08rem;max-width:50ch;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:var(--mono);font-weight:600;font-size:1.35rem;letter-spacing:-.02em}
+.stats span{font-size:.76rem;color:var(--muted)}
+.orbit{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
+.orbit canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbit .chip{position:absolute;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(10,12,20,.8);backdrop-filter:blur(8px);font-size:.78rem;display:flex;gap:8px;align-items:center}
+.orbit .chip i{width:8px;height:8px;border-radius:50%}
+.orbit .c1{top:8%;left:0}.orbit .c2{bottom:12%;right:0}
+
+section{padding:96px 0}
+.head{max-width:640px;margin-bottom:44px}
+.kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:14px}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.03em}
+.head p{color:var(--muted);margin-top:14px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px}
+.tabs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px}
+.tabs button{padding:5px 11px;border-radius:7px;font-family:var(--mono);font-size:.74rem;color:var(--muted);transition:all .2s}
+.tabs button.on{background:rgba(255,255,255,.1);color:var(--text)}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.price{font-family:var(--mono);font-size:2rem;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.chg{font-family:var(--mono);font-size:.86rem}
+.chg.up{color:var(--up)}.chg.down{color:var(--down)}
+.chart{position:relative;height:300px}
+.chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.chart .tip{position:absolute;top:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(10,12,20,.9);font-family:var(--mono);font-size:.74rem;pointer-events:none;opacity:0;transition:opacity .2s;transform:translateX(-50%)}
+.chart:hover .tip{opacity:1}
+
+.pools{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr auto;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);transition:background .25s}
+.row:last-child{border:0}
+.row.head-row{font-size:.74rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono);padding:13px 22px}
+.row:not(.head-row):hover{background:rgba(255,255,255,.035)}
+.pair{display:flex;align-items:center;gap:12px;font-weight:600}
+.tok{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.68rem;font-weight:700;color:#06070d;position:relative}
+.tok + .tok{margin-left:-20px;border:2px solid var(--bg2)}
+.row .v{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.row .apr{color:var(--up);font-weight:600}
+.spark{width:110px;height:36px}
+.spark svg{width:100%;height:100%;overflow:visible}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 30%,transparent),color-mix(in srgb,var(--b) 20%,transparent));border:1px solid var(--line);margin-bottom:18px}
+.step .ic svg{width:22px;height:22px}
+.step h3{font-family:var(--disp);font-size:1.2rem;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+.step p{color:var(--muted);font-size:.93rem}
+
+.tok2{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.donut{position:relative;max-width:320px;margin-inline:auto;aspect-ratio:1}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .mid b{font-family:var(--mono);font-size:2.2rem;font-weight:600;line-height:1}
+.donut .mid span{font-size:.76rem;color:var(--muted)}
+.legend{display:grid;gap:14px}
+.legend div{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;font-size:.93rem}
+.legend i{width:10px;height:10px;border-radius:3px}
+.legend span{color:var(--muted)}
+.legend b{font-family:var(--mono);font-weight:600}
+.vest{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.vest .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px}
+.vest .bar i{display:block;height:100%}
+.vest p{font-size:.78rem;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between}
+
+.audits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.audit{display:flex;gap:14px;align-items:flex-start}
+.audit .ck{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}
+.audit b{display:block;margin-bottom:4px}.audit span{font-size:.84rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 20px}
+details+details{margin-top:10px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:20px;height:20px;position:relative}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--muted);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s}
+details[open] summary i::after{opacity:0}
+details p{padding:0 0 18px;color:var(--muted);font-size:.93rem;max-width:70ch}
+.faq{max-width:820px;margin-inline:auto}
+
+.cta-box{position:relative;text-align:center;border:1px solid var(--line);border-radius:26px;padding:72px 24px;overflow:hidden}
+.cta-box::before{content:"";position:absolute;left:15%;right:15%;top:-120px;height:280px;background:linear-gradient(100deg,var(--a),var(--b));filter:blur(100px);opacity:.35}
+.cta-box>*{position:relative}
+.cta-box p{color:var(--muted);margin:14px 0 26px}
+footer{border-top:1px solid var(--line);padding:60px 0 36px;color:var(--muted);font-size:.88rem}
+.foot{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:36px}
+.foot h4{color:var(--text);font-size:.8rem;font-weight:600;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--text)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;font-size:.78rem;color:var(--dim)}
+
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.66);backdrop-filter:blur(8px);padding:20px}
+.modal.open{display:grid;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mbox{width:min(440px,100%);border:1px solid var(--line);border-radius:20px;background:var(--bg2);padding:26px;box-shadow:0 40px 100px -30px #000}
+.mbox h3{font-family:var(--disp);font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.mbox .x{float:right;color:var(--muted);font-size:1.1rem}
+.wallets{display:grid;gap:10px;margin-top:20px}
+.wallets button{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;font-weight:500;transition:all .2s;text-align:left}
+.wallets button:hover{border-color:var(--b);background:rgba(255,255,255,.04)}
+.wallets i{width:30px;height:30px;border-radius:9px}
+.mnote{margin-top:16px;font-size:.82rem;color:var(--muted);min-height:1.4em}
+.inp{display:grid;gap:8px;margin-top:18px}
+.inp label{font-size:.78rem;color:var(--muted)}
+.inp input,.inp select{font:inherit;font-family:var(--mono);color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;width:100%}
+.inp input:focus,.inp select:focus{border-color:var(--b)}
+.inp select option{background:var(--bg2)}
+.est{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);margin:16px 0}
+.est b{color:var(--up);font-family:var(--mono)}
+.toast{position:fixed;right:22px;bottom:22px;z-index:120;padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:var(--bg2);font-size:.86rem;transform:translateY(20px);opacity:0;pointer-events:none;transition:all .4s var(--ease);max-width:340px}
+.toast.show{transform:none;opacity:1}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:980px){
+  .links,.nav-r .btn{display:none}.burger{display:inline-flex}
+  .hero{grid-template-columns:1fr;padding-top:52px}.orbit{max-width:440px;order:-1}
+  .stats{grid-template-columns:1fr 1fr}.steps,.audits{grid-template-columns:1fr}.tok2{grid-template-columns:1fr}
+  .row{grid-template-columns:1.4fr 1fr 1fr auto}.row>*:nth-child(4){display:none}
+  .foot{grid-template-columns:1fr 1fr}section{padding:68px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}.shuffle span{display:none}.cta .btn{width:100%}.row{grid-template-columns:1fr auto auto}.row>*:nth-child(2),.row>*:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.5" fill="var(--a)"/><ellipse cx="16" cy="16" rx="12" ry="5.5" fill="none" stroke="var(--b)" stroke-width="1.6" transform="rotate(-30 16 16)"/><circle cx="26" cy="10.5" r="2" fill="var(--b)"/></svg>ORBIT</a>
+    <nav class="links"><a href="#pools">Pools</a><a href="#how">Protocol</a><a href="#token">Token</a><a href="#security">Security</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="Roll a new look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="mono" id="variant">—</span></button>
+      <button class="btn primary sm" id="connect">Connect wallet</button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile"><a href="#pools">Pools</a><a href="#how">Protocol</a><a href="#token">Token</a><a href="#security">Security</a><a href="#faq">FAQ</a></div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <div class="badge reveal"><i></i>v3.2 is live — concentrated liquidity is now 4× more capital efficient</div>
+      <h1 class="reveal" style="transition-delay:.06s">Liquidity,<br><span class="grad">in orbit.</span></h1>
+      <p class="lede reveal" style="transition-delay:.12s">Orbit is a decentralized liquidity layer. Provide liquidity once, earn fees across every market, and govern the protocol with your ORB.</p>
+      <div class="cta reveal" style="transition-delay:.18s"><button class="btn primary" id="launch">Launch app</button><a class="btn ghost" href="#how">Read the docs</a></div>
+      <div class="stats reveal" style="transition-delay:.24s">
+        <div><b id="s-tvl">$0</b><span>Total value locked</span></div>
+        <div><b id="s-vol">$0</b><span>24h volume</span></div>
+        <div><b id="s-pools">0</b><span>Active pools</span></div>
+        <div><b id="s-stake">0</b><span>ORB stakers</span></div>
+      </div>
+    </div>
+    <div class="orbit reveal" style="transition-delay:.1s">
+      <canvas id="orbit"></canvas>
+      <div class="chip c1"><i style="background:var(--a)"></i><span class="mono" id="chip1">ORB</span></div>
+      <div class="chip c2"><i style="background:var(--b)"></i><span class="mono" id="chip2">$1.00</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:20px">
+    <div class="card reveal">
+      <div class="chart-head">
+        <div><div class="kicker" style="margin:0 0 6px">ORB / USD</div><div class="price" id="price">$0.00</div><div class="chg up" id="chg">+0.00%</div></div>
+        <div class="tabs" id="tf"><button data-t="1D" class="on">1D</button><button data-t="1W">1W</button><button data-t="1M">1M</button><button data-t="1Y">1Y</button></div>
+      </div>
+      <div class="chart" id="chartbox"><canvas id="chart"></canvas><div class="tip" id="tip"></div></div>
+    </div>
+  </section>
+
+  <section id="pools" class="wrap">
+    <div class="head reveal"><div class="kicker">Pools</div><h2>Earn on assets you already hold.</h2><p>Fees accrue in real time and compound automatically. Withdraw any time — no lockups, no gatekeepers.</p></div>
+    <div class="pools reveal" id="poolList"></div>
+  </section>
+
+  <section id="how" class="wrap">
+    <div class="head reveal"><div class="kicker">Protocol</div><h2>Three steps. No paperwork.</h2></div>
+    <div class="steps">
+      <div class="card step reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><h3>Deposit</h3><p>Choose a pool and deposit any amount. Orbit positions are represented as transferable tokens.</p></div>
+      <div class="card step reveal" style="transition-delay:.1s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></div><h3>Earn</h3><p>Collect swap fees and ORB rewards. Auto-compounding keeps your capital working around the clock.</p></div>
+      <div class="card step reveal" style="transition-delay:.2s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Govern</h3><p>Stake ORB to vote on emissions, fee tiers, and protocol upgrades. Every vote happens on-chain.</p></div>
+    </div>
+  </section>
+
+  <section id="token" class="wrap">
+    <div class="head reveal"><div class="kicker">Token</div><h2>ORB — aligned incentives, on-chain.</h2></div>
+    <div class="tok2">
+      <div class="donut reveal" id="donut"></div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="legend" id="legend"></div>
+        <div class="vest"><div class="bar" id="vest"></div><p><span>Genesis</span><span>Fully unlocked by Q4 2029</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="wrap">
+    <div class="head reveal"><div class="kicker">Security</div><h2>Audited, monitored, and battle-tested.</h2><p>Over $1.2B has flowed through the protocol without a single incident.</p></div>
+    <div class="audits">
+      <div class="card audit reveal"><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Halcyon Security</b><span>Core contracts · Mar 2026</span></div></div>
+      <div class="card audit reveal" style="transition-delay:.1s"><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Veritas Labs</b><span>Router &amp; oracle · Jul 2026</span></div></div>
+      <div class="card audit reveal" style="transition-delay:.2s"><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>$2M bug bounty</b><span>Live on Immunefi-style program</span></div></div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <div class="head reveal" style="margin-inline:auto;text-align:center"><div class="kicker">FAQ</div><h2>Questions, answered.</h2></div>
+    <div class="faq reveal">
+      <details open><summary>Is Orbit custodial?<i></i></summary><p>No. Orbit never takes custody of your assets. Liquidity positions are represented as tokens held in your own wallet, and you can withdraw at any block.</p></details>
+      <details><summary>What are the risks?<i></i></summary><p>Smart-contract risk and impermanent loss. The protocol has been audited three times, but no audit removes risk entirely. Never deposit more than you can afford to lose.</p></details>
+      <details><summary>Which chains are supported?<i></i></summary><p>Orbit runs on Ethereum, Arbitrum, Base, and Optimism, with a unified liquidity layer across all four.</p></details>
+      <details><summary>How are fees distributed?<i></i></summary><p>Swap fees go to liquidity providers in proportion to their share of the active tick range. A small protocol fee routes to the treasury, governed by ORB holders.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-box reveal"><h2>Put your liquidity in orbit.</h2><p>Join 84,000+ liquidity providers earning around the clock.</p><div class="cta" style="justify-content:center"><button class="btn primary" id="launch2">Launch app</button><a class="btn ghost" href="#pools">Explore pools</a></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top" style="color:var(--text)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.5" fill="var(--a)"/><ellipse cx="16" cy="16" rx="12" ry="5.5" fill="none" stroke="var(--b)" stroke-width="1.6" transform="rotate(-30 16 16)"/></svg>ORBIT</a><p style="margin-top:12px;max-width:32ch">A decentralized liquidity layer. A fictional protocol, for demonstration only — nothing here is financial advice.</p></div>
+      <div><h4>Protocol</h4><ul><li><a href="#pools">Pools</a></li><li><a href="#token">Token</a></li><li><a href="#security">Security</a></li><li><a href="#">Docs</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="#">Governance</a></li><li><a href="#">Forum</a></li><li><a href="#">GitHub</a></li><li><a href="#">Status</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Risk disclosure</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Orbit Protocol — fictional, for demonstration</span><span class="mono" id="seedlabel"></span></div>
+  </div>
+</footer>
+
+<div class="modal" id="mwallet" role="dialog" aria-modal="true"><div class="mbox">
+  <button class="x" data-close>✕</button><h3>Connect a wallet</h3>
+  <div class="wallets" id="wallets"></div><div class="mnote" id="mnote"></div>
+</div></div>
+<div class="modal" id="mdeposit" role="dialog" aria-modal="true"><div class="mbox">
+  <button class="x" data-close>✕</button><h3 id="dtitle">Deposit</h3>
+  <div class="inp"><label>Amount</label><input id="damount" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+  <div class="inp"><label>Token</label><select id="dtoken"></select></div>
+  <div class="est"><span>Estimated APR</span><b id="dapr">—</b></div>
+  <button class="btn primary" id="dconfirm" style="width:100%">Confirm deposit</button>
+  <div class="mnote" id="dnote"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const usd = n => n >= 1e9 ? '$' + (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+  const THEMES = [
+    { name: 'Violet', a: '#8b5cf6', b: '#22d3ee' }, { name: 'Lime', a: '#84cc16', b: '#34d399' },
+    { name: 'Ember', a: '#fb923c', b: '#f43f5e' }, { name: 'Ice', a: '#60a5fa', b: '#e2e8f0' },
+  ];
+  const POOLS = [
+    { p: 'ORB / USDC', a: 'ORB', b: 'USDC', ca: '#8b5cf6', cb: '#22d3ee', tvl: 182.4e6, apr: 14.2, tok: ['ORB', 'USDC'] },
+    { p: 'ETH / ORB', a: 'ETH', b: 'ORB', ca: '#a78bfa', cb: '#34d399', tvl: 96.1e6, apr: 9.8, tok: ['ETH', 'ORB'] },
+    { p: 'WBTC / ETH', a: 'WBTC', b: 'ETH', ca: '#f59e0b', cb: '#818cf8', tvl: 64.7e6, apr: 6.1, tok: ['WBTC', 'ETH'] },
+    { p: 'USDC / USDT', a: 'USDC', b: 'USDT', ca: '#38bdf8', cb: '#34d399', tvl: 51.3e6, apr: 4.4, tok: ['USDC', 'USDT'] },
+    { p: 'SOL / ORB', a: 'SOL', b: 'ORB', ca: '#fb7185', cb: '#8b5cf6', tvl: 28.9e6, apr: 21.7, tok: ['SOL', 'ORB'] },
+    { p: 'ARB / USDC', a: 'ARB', b: 'USDC', ca: '#60a5fa', cb: '#22d3ee', tvl: 19.2e6, apr: 11.3, tok: ['ARB', 'USDC'] },
+  ];
+  const TOKENOMICS = [['Community & ecosystem', 38], ['Liquidity mining', 22], ['Team', 15], ['Treasury', 15], ['Investors', 10]];
+  const WALLETS = [['MetaMask', 'linear-gradient(135deg,#f6851b,#e2761b)'], ['Rabby', 'linear-gradient(135deg,#7084ff,#8697ff)'], ['Coinbase Wallet', 'linear-gradient(135deg,#0052ff,#3b82f6)'], ['WalletConnect', 'linear-gradient(135deg,#3b99fc,#1a6dff)']];
+
+  let seed = 0, rnd = null, theme = null, tf = '1D', series = [], liveTimer = 0, basePrice = 1, stats = {};
+
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('show'), 3200); };
+
+  /* ---------- orbit canvas ---------- */
+  const oc = $('#orbit'), octx = oc.getContext('2d');
+  let rings = [], stars = [], mx = 0, my = 0, t0 = performance.now();
+  function buildOrbit() {
+    rings = []; const n = 4 + Math.floor(rnd() * 2);
+    for (let i = 0; i < n; i++) rings.push({ r: 0.2 + i * (0.72 / n), tilt: rnd() * Math.PI, sq: 0.32 + rnd() * 0.3, speed: (0.5 - i * 0.07) * (rnd() < .5 ? -1 : 1), sats: Array.from({ length: 1 + Math.floor(rnd() * 3) }, () => ({ ph: rnd() * 6.28, size: 2.5 + rnd() * 3, col: rnd() < .5 ? 'a' : 'b' })) });
+    stars = Array.from({ length: 70 }, () => ({ x: rnd(), y: rnd(), s: rnd() * 1.4 + .3, ph: rnd() * 6.28 }));
+  }
+  function drawOrbit(now) {
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = oc.clientWidth, H = oc.clientHeight;
+    if (oc.width !== Math.round(W * dpr)) { oc.width = Math.round(W * dpr); oc.height = Math.round(H * dpr); }
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, W, H);
+    const t = (now - t0) / 1000, R = Math.min(W, H) / 2;
+    for (const s of stars) { octx.globalAlpha = 0.25 + 0.35 * Math.sin(t * 1.3 + s.ph) ** 2; octx.fillStyle = '#fff'; octx.beginPath(); octx.arc(s.x * W, s.y * H, s.s, 0, 7); octx.fill(); }
+    octx.globalAlpha = 1;
+    octx.save(); octx.translate(W / 2, H / 2); octx.rotate(mx * 0.25); octx.scale(1, 1 - Math.abs(my) * 0.12);
+    const g = octx.createRadialGradient(0, 0, 0, 0, 0, R * 0.5);
+    g.addColorStop(0, theme.a + 'aa'); g.addColorStop(1, theme.a + '00');
+    octx.fillStyle = g; octx.beginPath(); octx.arc(0, 0, R * 0.5, 0, 7); octx.fill();
+    octx.fillStyle = theme.b; octx.beginPath(); octx.arc(0, 0, R * 0.075, 0, 7); octx.fill();
+    octx.fillStyle = '#fff'; octx.beginPath(); octx.arc(0, 0, R * 0.035, 0, 7); octx.fill();
+    for (const rg of rings) {
+      const rad = rg.r * R;
+      octx.save(); octx.rotate(rg.tilt); octx.scale(1, rg.sq);
+      octx.strokeStyle = 'rgba(255,255,255,.13)'; octx.lineWidth = 1 / rg.sq; octx.beginPath(); octx.arc(0, 0, rad, 0, 7); octx.stroke();
+      for (const s of rg.sats) {
+        const ang = t * rg.speed + s.ph, col = s.col === 'a' ? theme.a : theme.b;
+        for (let k = 0; k < 14; k++) { octx.globalAlpha = (k + 1) / 14 * 0.6; octx.strokeStyle = col; octx.lineWidth = (s.size * (k + 1) / 14) / rg.sq; octx.beginPath(); octx.arc(0, 0, rad, ang - (14 - k) * 0.035 * Math.sign(rg.speed), ang - (13 - k) * 0.035 * Math.sign(rg.speed) + 0.001); octx.stroke(); }
+        octx.globalAlpha = 1; octx.save(); octx.translate(Math.cos(ang) * rad, Math.sin(ang) * rad); octx.scale(1, 1 / rg.sq);
+        octx.shadowColor = col; octx.shadowBlur = 14; octx.fillStyle = col; octx.beginPath(); octx.arc(0, 0, s.size, 0, 7); octx.fill(); octx.restore();
+      }
+      octx.restore();
+    }
+    octx.restore();
+    requestAnimationFrame(drawOrbit);
+  }
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+  /* ---------- price chart ---------- */
+  const cc = $('#chart'), cctx = cc.getContext('2d');
+  const VOL = { '1D': .006, '1W': .014, '1M': .028, '1Y': .06 };
+  function genSeries() {
+    const n = 140, v = VOL[tf]; let p = basePrice * (0.82 + rnd() * 0.3); series = [];
+    for (let i = 0; i < n; i++) { p *= 1 + (rnd() - 0.485) * v * 2; series.push(p); }
+    basePrice = p;
+  }
+  function drawChart() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = cc.clientWidth, H = cc.clientHeight;
+    if (cc.width !== Math.round(W * dpr)) { cc.width = Math.round(W * dpr); cc.height = Math.round(H * dpr); }
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0); cctx.clearRect(0, 0, W, H);
+    const n = series.length, min = Math.min(...series), max = Math.max(...series), pad = 14;
+    const X = i => pad + i / (n - 1) * (W - pad * 2), Y = v => H - pad - (v - min) / (max - min || 1) * (H - pad * 2);
+    cctx.strokeStyle = 'rgba(255,255,255,.06)'; cctx.lineWidth = 1;
+    for (let k = 0; k < 4; k++) { const y = pad + k * (H - pad * 2) / 3; cctx.beginPath(); cctx.moveTo(0, y); cctx.lineTo(W, y); cctx.stroke(); }
+    const up = series[n - 1] >= series[0], col = up ? theme.b : '#fb7185';
+    const g = cctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, col + '55'); g.addColorStop(1, col + '00');
+    cctx.beginPath(); cctx.moveTo(X(0), H); series.forEach((v, i) => cctx.lineTo(X(i), Y(v))); cctx.lineTo(X(n - 1), H); cctx.closePath(); cctx.fillStyle = g; cctx.fill();
+    cctx.beginPath(); series.forEach((v, i) => i ? cctx.lineTo(X(i), Y(v)) : cctx.moveTo(X(i), Y(v)));
+    cctx.strokeStyle = col; cctx.lineWidth = 2; cctx.lineJoin = 'round'; cctx.shadowColor = col; cctx.shadowBlur = 12; cctx.stroke(); cctx.shadowBlur = 0;
+    cctx.fillStyle = col; cctx.beginPath(); cctx.arc(X(n - 1), Y(series[n - 1]), 4.5, 0, 7); cctx.fill();
+    cctx.strokeStyle = col + '66'; cctx.setLineDash([4, 4]); cctx.beginPath(); cctx.moveTo(0, Y(series[n - 1])); cctx.lineTo(W, Y(series[n - 1])); cctx.stroke(); cctx.setLineDash([]);
+    const ch = (series[n - 1] / series[0] - 1) * 100;
+    $('#price').textContent = '$' + series[n - 1].toFixed(3);
+    const ce = $('#chg'); ce.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '% · ' + tf; ce.className = 'chg ' + (ch >= 0 ? 'up' : 'down');
+    $('#chip2').textContent = '$' + series[n - 1].toFixed(2);
+  }
+  $('#chartbox').addEventListener('pointermove', e => {
+    const r = $('#chartbox').getBoundingClientRect(), i = Math.max(0, Math.min(series.length - 1, Math.round((e.clientX - r.left - 14) / (r.width - 28) * (series.length - 1))));
+    const tip = $('#tip'); tip.textContent = '$' + series[i].toFixed(3); tip.style.left = (14 + i / (series.length - 1) * (r.width - 28)) + 'px';
+  });
+  $('#tf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tf = b.dataset.t; $$('#tf button').forEach(x => x.classList.toggle('on', x === b)); genSeries(); drawChart(); });
+
+  /* ---------- render ---------- */
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    theme = THEMES[pick(THEMES.length, 'orb-theme')];
+    const rs = document.documentElement.style; rs.setProperty('--a', theme.a); rs.setProperty('--b', theme.b);
+    $('#variant').textContent = theme.name + ' · ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = 'Variant #' + String(seed % 100000).padStart(5, '0');
+    buildOrbit();
+    basePrice = 0.6 + rnd() * 3.2; tf = ['1D', '1W', '1M', '1Y'][pick(4, 'orb-tf')];
+    $$('#tf button').forEach(x => x.classList.toggle('on', x.dataset.t === tf));
+    genSeries(); drawChart();
+    clearInterval(liveTimer); liveTimer = setInterval(() => { series.shift(); series.push(series[series.length - 1] * (1 + (Math.random() - .49) * VOL[tf])); drawChart(); }, 2600);
+    stats = { tvl: 0.9e9 + rnd() * 0.9e9, vol: 60e6 + rnd() * 120e6, pools: 110 + Math.floor(rnd() * 90), stake: 60000 + Math.floor(rnd() * 40000) };
+    $('#chip1').textContent = 'ORB';
+    // pools
+    const box = $('#poolList'); box.innerHTML = '<div class="row head-row"><span>Pool</span><span>TVL</span><span>APR</span><span>7d</span><span></span></div>';
+    shuffle(POOLS, rnd).slice(0, 5).forEach(p => {
+      const pts = Array.from({ length: 24 }, (_, i) => { let v = 50; for (let k = 0; k <= i; k++) v += (rnd() - .47) * 8; return v; });
+      const mn = Math.min(...pts), mx2 = Math.max(...pts), d = pts.map((v, i) => `${i / 23 * 110},${34 - (v - mn) / (mx2 - mn || 1) * 30}`).join(' ');
+      const up = pts[23] >= pts[0];
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<div class="pair"><span class="tok" style="background:${p.ca}">${p.a.slice(0, 3)}</span><span class="tok" style="background:${p.cb}">${p.b.slice(0, 3)}</span>${p.p}</div><div class="v">${usd(p.tvl)}</div><div class="v apr">${p.apr.toFixed(1)}%</div><div class="spark"><svg viewBox="0 0 110 36"><polyline points="${d}" fill="none" stroke="${up ? 'var(--up)' : 'var(--down)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><button class="btn ghost sm">Deposit</button>`;
+      row.querySelector('button').addEventListener('click', () => openDeposit(p));
+      box.appendChild(row);
+    });
+    // tokenomics
+    const cols = [theme.a, theme.b, '#f59e0b', '#f472b6', '#64748b']; let acc = 0;
+    $('#donut').innerHTML = `<svg viewBox="0 0 42 42">${TOKENOMICS.map((t, i) => { const dash = `${t[1]} ${100 - t[1]}`, off = 100 - acc; acc += t[1]; return `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${cols[i]}" stroke-width="5" stroke-dasharray="${dash}" stroke-dashoffset="${off}"/>`; }).join('')}</svg><div class="mid"><b>1B</b><span>ORB supply</span></div>`;
+    $('#legend').innerHTML = TOKENOMICS.map((t, i) => `<div><i style="background:${cols[i]}"></i><span>${t[0]}</span><b>${t[1]}%</b></div>`).join('');
+    $('#vest').innerHTML = [40, 30, 20, 10].map((w, i) => `<i style="width:${w}%;background:${cols[i]}"></i>`).join('');
+  }
+  // count-up stats
+  const countUp = () => { const t0 = performance.now(), dur = 1400; const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3; $('#s-tvl').textContent = usd(stats.tvl * e); $('#s-vol').textContent = usd(stats.vol * e); $('#s-pools').textContent = Math.round(stats.pools * e); $('#s-stake').textContent = Math.round(stats.stake * e).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { countUp(); } }, { threshold: .3 }).observe($('.stats'));
+
+  /* ---------- modals ---------- */
+  const openM = id => $(id).classList.add('open'), closeM = () => $$('.modal').forEach(m => m.classList.remove('open'));
+  $$('[data-close]').forEach(b => b.addEventListener('click', closeM));
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeM(); }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+  $('#wallets').innerHTML = WALLETS.map(w => `<button data-w="${w[0]}"><i style="background:${w[1]}"></i>${w[0]}</button>`).join('');
+  $('#wallets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('#mnote').textContent = `${b.dataset.w} selected — demo mode, no wallet is connected and nothing is signed.`; });
+  const connect = () => { $('#mnote').textContent = ''; openM('#mwallet'); };
+  $('#connect').addEventListener('click', connect); $('#launch').addEventListener('click', connect); $('#launch2').addEventListener('click', connect);
+  let curPool = null;
+  function openDeposit(p) {
+    curPool = p; $('#dtitle').textContent = 'Deposit · ' + p.p; $('#dapr').textContent = p.apr.toFixed(1) + '%'; $('#dnote').textContent = '';
+    $('#dtoken').innerHTML = p.tok.map(t => `<option>${t}</option>`).join(''); openM('#mdeposit');
+  }
+  $('#dconfirm').addEventListener('click', () => { closeM(); toast(`Demo: ${$('#damount').value || 0} ${$('#dtoken').value} into ${curPool.p} — no transaction was submitted.`); });
+
+  $('#burger').addEventListener('click', () => $('#mobile').classList.toggle('open'));
+  $$('#mobile a').forEach(a => a.addEventListener('click', () => $('#mobile').classList.remove('open')));
+  addEventListener('resize', drawChart);
+  $('#shuffle').addEventListener('click', () => {
+    document.body.classList.add('swap');
+    setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); countUp(); }, 280);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -30px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+  requestAnimationFrame(drawOrbit);
+})();
+</script>
+</body>
+</html>

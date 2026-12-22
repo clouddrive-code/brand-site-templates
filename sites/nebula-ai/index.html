@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebula — Intelligence that ships with you</title>
+<meta name="description" content="Nebula is the AI workspace for teams that ship. One interface for every model, your knowledge, and your workflows.">
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2305060b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url("assets/fonts/manrope.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/inter.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/jetbrains-mono.woff2") format("woff2")}
+:root{
+  --bg:#05060b; --bg2:#0a0c15; --text:#eef0f6; --muted:#98a1b6; --dim:#5d6579;
+  --line:rgba(255,255,255,.09); --panel:rgba(255,255,255,.035);
+  --a:#7c5cff; --b:#22d3ee; --c:#ff6ad5; --r:22px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:opacity .28s ease}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------- background ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1200px 700px at 50% -10%,rgba(255,255,255,.05),transparent 70%),var(--bg)}
+.aurora::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 18%,rgba(5,6,11,.5) 55%,rgba(5,6,11,.82) 100%)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(120px);opacity:.36;will-change:transform;animation:drift 22s var(--ease) infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;min-width:420px;min-height:420px;background:var(--a);left:var(--x1);top:var(--y1)}
+.aurora i:nth-child(2){width:38vw;height:38vw;min-width:360px;min-height:360px;background:var(--b);left:var(--x2);top:var(--y2);animation-duration:28s;animation-direction:alternate-reverse;opacity:.24}
+.aurora i:nth-child(3){width:30vw;height:30vw;min-width:300px;min-height:300px;background:var(--c);left:var(--x3);top:var(--y3);animation-duration:34s;opacity:.16}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,-4vh,0) scale(1.18)}}
+.grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(900px 600px at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(900px 600px at 50% 0%,#000,transparent 75%);opacity:.5}
+.noise{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(5,6,11,.6);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Manrope";font-weight:800;letter-spacing:-.02em;font-size:1.12rem}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:32px;font-size:.92rem;color:var(--muted)}
+.links a{transition:color .2s}
+.links a:hover{color:var(--text)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border:1px solid var(--line);border-radius:99px;font-size:.76rem;color:var(--muted);transition:all .25s}
+.shuffle:hover{color:var(--text);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+.shuffle svg{width:13px;height:13px;transition:transform .5s var(--ease)}
+.shuffle:hover svg{transform:rotate(180deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;font-weight:600;font-size:.94rem;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s;white-space:nowrap}
+.btn.primary{color:#fff;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 10px 40px -12px var(--a),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 50px -12px var(--a),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07)}
+.btn.sm{height:36px;padding:0 16px;font-size:.86rem}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.5px;background:var(--text);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--text)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.mobile{display:none;padding:8px 24px 22px;border-bottom:1px solid var(--line);background:rgba(5,6,11,.92)}
+.mobile a{display:block;padding:12px 0;color:var(--muted);border-bottom:1px solid var(--line)}
+.mobile.open{display:block}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 64px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.03);margin-bottom:28px}
+.eyebrow b{font-weight:600;color:#fff;padding:2px 10px;border-radius:99px;background:linear-gradient(100deg,var(--a),var(--b));font-size:.72rem;letter-spacing:.02em}
+h1{font-family:"Manrope";font-weight:800;font-size:clamp(2.7rem,6.6vw,5.6rem);line-height:1.02;letter-spacing:-.04em;max-width:15ch;margin-inline:auto}
+.grad{background:linear-gradient(100deg,var(--a),var(--b) 52%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:60ch;margin:26px auto 34px;color:var(--muted);font-size:clamp(1rem,1.25vw,1.16rem)}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.trust{margin-top:22px;font-size:.8rem;color:var(--dim)}
+
+/* mock */
+.stage{position:relative;margin:64px auto 0;max-width:1060px}
+.stage::before{content:"";position:absolute;left:12%;right:12%;top:-60px;height:220px;background:linear-gradient(100deg,var(--a),var(--b),var(--c));filter:blur(90px);opacity:.35;border-radius:50%}
+.mock{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(180deg,rgba(18,20,32,.92),rgba(9,10,18,.94));box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;text-align:left}
+.mock::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--a),var(--b),var(--c),transparent)}
+.mock-bar{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-bottom:1px solid var(--line);font-size:.76rem;color:var(--dim)}
+.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
+.mock-bar .url{flex:1;text-align:center}
+.mock-bar .live{display:inline-flex;align-items:center;gap:6px;color:#7ef0b0}
+.mock-bar .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#7ef0b0;box-shadow:0 0 10px #7ef0b0;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.mock-body{display:grid;grid-template-columns:220px 1fr;min-height:430px}
+.mock-side{padding:18px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:.86rem}
+.ws{display:flex;align-items:center;gap:10px;font-weight:600;padding:6px 8px 16px}
+.ws span{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--a),var(--c))}
+.mock-side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--muted)}
+.mock-side a.on{background:rgba(255,255,255,.07);color:var(--text)}
+.mock-side a i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
+.usage{margin-top:auto;padding:12px;border:1px solid var(--line);border-radius:14px;font-size:.76rem;color:var(--muted)}
+.usage b{color:var(--text);font-weight:600}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:4px}
+.mock-main{display:flex;flex-direction:column;padding:22px 24px 18px;min-width:0}
+.chat{display:flex;flex-direction:column;gap:16px;flex:1}
+.msg{display:flex;gap:12px;max-width:86%;animation:rise .5s var(--ease) both}
+.msg.user{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:.92rem}
+.msg.ai{align-self:flex-start}
+.ava{flex:none;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));position:relative}
+.ava::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
+.bubble{font-size:.92rem;color:#d8dcea;min-width:0}
+.caret{display:inline-block;width:7px;height:1.05em;margin-left:2px;vertical-align:-.16em;background:var(--b);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.artifact{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.35);overflow:hidden;opacity:0;transform:translateY(8px);transition:all .5s var(--ease)}
+.artifact.in{opacity:1;transform:none}
+.artifact pre{padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.7;overflow-x:auto;color:#c9d1e6;white-space:pre}
+.artifact pre .k{color:var(--c)}.artifact pre .s{color:#8ee7c1}.artifact pre .n{color:var(--b)}
+.artifact table{width:100%;border-collapse:collapse;font-size:.82rem}
+.artifact td{padding:10px 14px;border-bottom:1px solid var(--line)}.artifact tr:last-child td{border:0}
+.artifact td:last-child{text-align:right;color:var(--muted)}
+.artifact .tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.7rem;border:1px solid var(--line)}
+.artifact .tag.good{color:#7ef0b0;border-color:rgba(126,240,176,.35)}
+.artifact .tag.warn{color:#ffcf6b;border-color:rgba(255,207,107,.35)}
+.composer{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px 11px 16px;border:1px solid var(--line);border-radius:14px;color:var(--dim);font-size:.88rem;background:rgba(255,255,255,.02)}
+.composer kbd{font-family:"JetBrains Mono";font-size:.7rem;padding:3px 7px;border:1px solid var(--line);border-radius:6px}
+.composer .send{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center}
+.composer .send svg{width:14px;height:14px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* logos */
+.logos{margin:72px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:20px 56px;color:var(--dim);font-size:.95rem}
+.logos span{transition:color .3s}.logos span:hover{color:var(--muted)}
+.logos .l1{font-family:"Manrope";font-weight:800;letter-spacing:.3em;font-size:.8rem}
+.logos .l2{font-family:"Manrope";font-weight:300;font-size:1.2rem;letter-spacing:-.01em}
+.logos .l3{font-family:"JetBrains Mono";font-size:.86rem}
+.logos .l4{font-family:"Manrope";font-weight:600;letter-spacing:.12em;font-size:.78rem}
+.logos .l5{font-family:"Manrope";font-weight:300;letter-spacing:.42em;font-size:.74rem}
+.logos .l6{font-family:"Manrope";font-weight:800;font-size:1rem;letter-spacing:-.04em}
+
+/* ---------- sections ---------- */
+section{padding:112px 0}
+.head{max-width:680px;margin-bottom:56px}
+.head.center{margin-inline:auto;text-align:center}
+.kicker{font-family:"JetBrains Mono";font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--b);margin-bottom:16px}
+h2{font-family:"Manrope";font-weight:800;font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;letter-spacing:-.035em}
+.head p{margin-top:16px;color:var(--muted);font-size:1.05rem}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));padding:26px;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.card:hover{border-color:rgba(255,255,255,.22);transform:translateY(-3px)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at var(--mx,80%) var(--my,0%),color-mix(in srgb,var(--a) 16%,transparent),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card h3{font-family:"Manrope";font-weight:700;font-size:1.18rem;letter-spacing:-.02em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.94rem;max-width:46ch}
+.card .viz{margin-top:22px}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s12{grid-column:span 12}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.03)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--a)}
+.chip.on{color:var(--text);border-color:color-mix(in srgb,var(--b) 60%,transparent);box-shadow:0 0 24px -8px var(--b)}
+.chip:nth-child(2n) i{background:var(--b)}.chip:nth-child(3n) i{background:var(--c)}
+.lines{display:grid;gap:9px}
+.lines div{height:11px;border-radius:6px;background:rgba(255,255,255,.07)}
+.lines div:nth-child(1){width:92%}.lines div:nth-child(2){width:74%}.lines div:nth-child(3){width:83%}.lines div:nth-child(4){width:48%}
+.lines div:nth-child(2){background:linear-gradient(90deg,var(--a),transparent)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.node{padding:9px 14px;border:1px solid var(--line);border-radius:12px;font-size:.8rem;background:rgba(255,255,255,.03)}
+.node.hot{border-color:color-mix(in srgb,var(--a) 60%,transparent);box-shadow:0 0 30px -10px var(--a)}
+.arrow{flex:1;height:1px;min-width:18px;background:linear-gradient(90deg,var(--line),var(--b),var(--line))}
+.code{font-family:"JetBrains Mono";font-size:.78rem;line-height:1.75;padding:16px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);color:#c9d1e6;overflow-x:auto;white-space:pre}
+.code .k{color:var(--c)}.code .s{color:#8ee7c1}.code .n{color:var(--b)}.code .c{color:var(--dim)}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;border:1px solid var(--line);font-family:"JetBrains Mono";font-size:.6rem;letter-spacing:.06em;color:var(--muted);text-align:center;line-height:1.3;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.08),transparent 70%)}
+.api{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{counter-increment:s;padding:28px;border-top:1px solid var(--line);position:relative}
+.step::before{content:"0" counter(s);font-family:"JetBrains Mono";font-size:.8rem;color:var(--b)}
+.step h3{font-family:"Manrope";font-weight:700;font-size:1.3rem;letter-spacing:-.02em;margin:14px 0 10px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* pricing */
+.toggle{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:99px;margin-top:26px;background:rgba(255,255,255,.03)}
+.toggle button{padding:7px 18px;border-radius:99px;font-size:.84rem;color:var(--muted);transition:all .25s}
+.toggle button.on{background:rgba(255,255,255,.1);color:var(--text)}
+.toggle em{font-style:normal;color:#7ef0b0;margin-left:6px;font-size:.74rem}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.tier{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));display:flex;flex-direction:column;position:relative}
+.tier.hot{border-color:color-mix(in srgb,var(--a) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 16%,transparent),rgba(255,255,255,.02));box-shadow:0 30px 80px -40px var(--a)}
+.tier .tag{position:absolute;top:18px;right:18px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:linear-gradient(100deg,var(--a),var(--b));color:#fff;font-weight:700}
+.tier h3{font-family:"Manrope";font-weight:700;font-size:1.1rem}
+.tier .price{font-family:"Manrope";font-weight:800;font-size:3.3rem;letter-spacing:-.04em;line-height:1;margin:18px 0 6px}
+.tier .price small{font-size:.95rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.tier .desc{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.tier ul{list-style:none;display:grid;gap:11px;margin-bottom:28px;font-size:.92rem;color:#cfd4e3}
+.tier li{display:flex;gap:10px;align-items:flex-start}
+.tier li svg{flex:none;width:16px;height:16px;margin-top:4px;color:var(--b)}
+.tier .btn{margin-top:auto;width:100%}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:22px}
+.quote p{font-size:1rem;color:#dfe3ee;line-height:1.7}
+.quote footer{display:flex;align-items:center;gap:12px;margin-top:auto}
+.quote .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#fff}
+.quote b{display:block;font-size:.92rem}.quote span{font-size:.8rem;color:var(--muted)}
+
+/* faq */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:10px}
+details{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:0 24px;transition:border-color .3s}
+details[open]{border-color:rgba(255,255,255,.22)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-family:"Manrope";font-weight:700;font-size:1.02rem}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .3s var(--ease)}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1.5px;background:var(--muted);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s}
+details[open] summary i{transform:rotate(180deg)}details[open] summary i::after{opacity:0}
+details p{padding:0 0 22px;color:var(--muted);font-size:.95rem;max-width:70ch}
+
+/* cta + footer */
+.cta-box{position:relative;text-align:center;border:1px solid var(--line);border-radius:32px;padding:84px 28px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+.cta-box::before{content:"";position:absolute;left:10%;right:10%;top:-140px;height:320px;background:linear-gradient(100deg,var(--a),var(--b),var(--c));filter:blur(110px);opacity:.4}
+.cta-box>*{position:relative}
+footer.site{border-top:1px solid var(--line);padding:72px 0 40px;color:var(--muted);font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+.foot h4{color:var(--text);font-size:.82rem;font-weight:600;margin-bottom:14px;letter-spacing:.02em}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a:hover{color:var(--text)}
+.wordmark{margin-top:64px;font-family:"Manrope";font-weight:800;font-size:clamp(4rem,17vw,15rem);letter-spacing:-.06em;line-height:.8;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:.8rem;color:var(--dim)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.aurora i{animation:none}}
+
+@media (max-width:980px){
+  .links,.nav-r .btn{display:none}.burger{display:inline-flex}
+  .s7,.s5,.s4{grid-column:span 12}.api{grid-template-columns:1fr}
+  .steps,.tiers,.quotes{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .mock-body{grid-template-columns:1fr}.mock-side{display:none}
+  section{padding:76px 0}.hero{padding:64px 0 40px}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}.shuffle span{display:none}.msg{max-width:100%}
+  .cta .btn{width:100%}.foot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="aurora" id="aurora"><i></i><i></i><i></i></div>
+<div class="grid"></div><div class="noise"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Nebula home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--b)"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="url(#lg)"/><circle cx="16" cy="16" r="5.5" fill="#05060b"/><circle cx="24.5" cy="8.5" r="2.2" fill="#fff"/></svg>
+      Nebula
+    </a>
+    <nav class="links"><a href="#features">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="Roll a new look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="mono" id="variant">—</span></button>
+      <a class="btn ghost sm" href="#pricing">Sign in</a>
+      <a class="btn primary sm" href="#pricing">Start free</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile">
+    <a href="#features">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow reveal"><b>NEW</b> Nebula 2.0 — multi-model workflows are live</div>
+      <h1 class="reveal" style="--d:80ms" id="h1"></h1>
+      <p class="lede reveal" style="--d:160ms">One calm workspace for every model, your company knowledge, and the workflows that turn ideas into shipped work.</p>
+      <div class="cta reveal" style="--d:240ms">
+        <a class="btn primary" href="#pricing">Start building free <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="#features">Watch the film</a>
+      </div>
+      <p class="trust reveal" style="--d:300ms">No credit card · SOC 2 Type II · Set up in two minutes</p>
+
+      <div class="stage reveal" style="--d:360ms">
+        <div class="mock">
+          <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">app.nebula.ai / workspace</span><span class="live mono">live</span></div>
+          <div class="mock-body">
+            <aside class="mock-side">
+              <div class="ws"><span></span>Acme Studio</div>
+              <a class="on"><i></i>Assistant</a><a><i></i>Knowledge</a><a><i></i>Workflows</a><a><i></i>Evaluations</a><a><i></i>API keys</a>
+              <div class="usage"><b>62%</b> of monthly credits<div class="bar"><i></i></div>Renews in 12 days</div>
+            </aside>
+            <div class="mock-main">
+              <div class="chat" id="chat"></div>
+              <div class="composer"><span>Ask anything, or type / for workflows</span><span style="display:flex;gap:10px;align-items:center"><kbd>⌘K</kbd><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logos reveal">
+        <span class="l1">KESTREL</span><span class="l2">Northwind</span><span class="l3">LUMEN//</span><span class="l4">VANTAGE</span><span class="l5">AETHER</span><span class="l6">MONOLITH</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head reveal"><div class="kicker">Platform</div><h2>Everything you need to put AI into production.</h2><p>Models change every quarter. Your workflows shouldn’t. Nebula gives your team a stable layer for reasoning, retrieval, and action.</p></div>
+      <div class="bento" id="bento">
+        <article class="card s7 reveal"><h3>Multi-model routing</h3><p>Send every prompt to the right model for the job — and fall back automatically when one is slow or down.</p><div class="viz chips"><span class="chip on"><i></i>Nebula-4</span><span class="chip"><i></i>Orbit Mini</span><span class="chip"><i></i>Lyra 70B</span><span class="chip"><i></i>Atlas Vision</span><span class="chip"><i></i>Your fine-tune</span></div></article>
+        <article class="card s5 reveal"><h3>Grounded in your knowledge</h3><p>Connect docs, tickets, and databases. Answers cite their sources, always.</p><div class="viz lines"><div></div><div></div><div></div><div></div></div></article>
+        <article class="card s4 reveal"><h3>Workflows</h3><p>Chain steps, tools, and approvals with a visual builder.</p><div class="viz flow"><span class="node hot">Trigger</span><span class="arrow"></span><span class="node">Reason</span><span class="arrow"></span><span class="node">Ship</span></div></article>
+        <article class="card s4 reveal"><h3>Code that ships</h3><p>Review, test, and merge changes with repository-aware context.</p><div class="viz"><div class="code"><span class="k">export async function</span> <span class="n">summarize</span>(doc) {
+  <span class="k">const</span> res = <span class="k">await</span> nebula.<span class="n">run</span>(<span class="s">'brief.v2'</span>, { doc })
+  <span class="k">return</span> res.<span class="n">text</span>
+}</div></div></article>
+        <article class="card s4 reveal"><h3>Enterprise-grade security</h3><p>Zero data retention, SSO, and region pinning out of the box.</p><div class="viz badges"><span class="badge">SOC 2<br>TYPE II</span><span class="badge">ISO<br>27001</span><span class="badge">GDPR<br>READY</span></div></article>
+        <article class="card s12 reveal"><div class="api"><div><h3>One API. Every capability.</h3><p>Drop-in compatible endpoints, streaming, structured output, and tool use — with usage analytics per key.</p></div><div class="code"><span class="c"># Install the SDK</span>
+$ npm i @nebula/sdk
+
+<span class="c"># Run a workflow</span>
+<span class="k">import</span> { Nebula } <span class="k">from</span> <span class="s">'@nebula/sdk'</span>
+<span class="k">const</span> ai = <span class="k">new</span> <span class="n">Nebula</span>({ apiKey: process.env.<span class="n">NEBULA_KEY</span> })
+<span class="k">const</span> out = <span class="k">await</span> ai.workflows.<span class="n">run</span>(<span class="s">'launch-note'</span>, { audience: <span class="s">'enterprise'</span> })</div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head reveal"><div class="kicker">How it works</div><h2>From idea to production in an afternoon.</h2></div>
+      <div class="steps">
+        <div class="step reveal"><h3>Connect</h3><p>Bring your models, documents, and tools. Nebula indexes everything with permissions intact.</p></div>
+        <div class="step reveal" style="--d:100ms"><h3>Compose</h3><p>Build assistants and workflows in a visual canvas — or describe what you need in plain language.</p></div>
+        <div class="step reveal" style="--d:200ms"><h3>Ship &amp; measure</h3><p>Deploy behind an API or an app, then watch quality, latency, and cost in one dashboard.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head center reveal"><div class="kicker">Pricing</div><h2>Simple plans that scale with you.</h2>
+        <div class="toggle" id="toggle"><button data-plan="m">Monthly</button><button data-plan="y" class="on">Yearly<em>−20%</em></button></div>
+      </div>
+      <div class="tiers">
+        <div class="tier reveal"><h3>Starter</h3><div class="price">$0<small> / forever</small></div><p class="desc">For exploring and small personal projects.</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>50 messages a day</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>2 workflows</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Community support</li></ul>
+          <a class="btn ghost" href="#">Get started</a></div>
+        <div class="tier hot reveal" style="--d:100ms"><span class="tag">Most popular</span><h3>Pro</h3><div class="price"><span data-m="24" data-y="19">$19</span><small> / month</small></div><p class="desc">For professionals who need more power and context.</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Unlimited messages</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Unlimited workflows &amp; knowledge</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>All models, priority routing</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>API access</li></ul>
+          <a class="btn primary" href="#">Start 14-day trial</a></div>
+        <div class="tier reveal" style="--d:200ms"><h3>Team</h3><div class="price"><span data-m="60" data-y="48">$48</span><small> / seat</small></div><p class="desc">For organizations with security and scale needs.</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Everything in Pro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>SSO, SCIM &amp; audit logs</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Zero data retention</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Dedicated solution architect</li></ul>
+          <a class="btn ghost" href="#">Talk to sales</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal"><div class="kicker">Customers</div><h2>Trusted by teams that care about craft.</h2></div>
+      <div class="quotes" id="quotes">
+        <figure class="quote reveal"><p>“We replaced four tools and a pile of glue code. Our support resolution time dropped 41% in the first month.”</p><footer><span class="av" style="background:linear-gradient(135deg,#7c5cff,#22d3ee)">MR</span><div><b>Maya Rao</b><span>VP Product, Kestrel</span></div></footer></figure>
+        <figure class="quote reveal" style="--d:100ms"><p>“The routing layer alone paid for the contract. We finally use the best model for each task without rewriting anything.”</p><footer><span class="av" style="background:linear-gradient(135deg,#f97316,#f43f5e)">JL</span><div><b>Jonas Lindqvist</b><span>CTO, Northwind</span></div></footer></figure>
+        <figure class="quote reveal" style="--d:200ms"><p>“It feels like software designed by people who actually ship. Fast, quiet, and the evaluations keep us honest.”</p><footer><span class="av" style="background:linear-gradient(135deg,#10b981,#38bdf8)">AC</span><div><b>Amara Chen</b><span>Head of AI, Lumen</span></div></footer></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head center reveal"><div class="kicker">FAQ</div><h2>Questions, answered.</h2></div>
+      <div class="faq reveal">
+        <details open><summary>Do you train on our data?<i></i></summary><p>Never. Prompts and responses are never used for training. On Team plans we offer zero data retention, so nothing is stored after a response is returned.</p></details>
+        <details><summary>Can I bring my own models?<i></i></summary><p>Yes. Connect any OpenAI-compatible endpoint, a self-hosted open model, or a fine-tune. Nebula treats them all the same.</p></details>
+        <details><summary>How does routing decide which model to use?<i></i></summary><p>You set the policy: quality, speed, or cost. Nebula benchmarks continuously and falls back to the next-best model if one is degraded.</p></details>
+        <details><summary>What happens if we exceed our plan?<i></i></summary><p>Nothing breaks. We notify you and keep your workflows running; you can add credits or upgrade at any time.</p></details>
+        <details><summary>Can we self-host?<i></i></summary><p>Team customers can deploy the runtime in their own VPC on AWS, GCP, or Azure while keeping the control plane managed.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-box reveal"><h2>Ready to build something remarkable?</h2><p class="lede" style="margin:18px auto 30px">Join 18,000 teams shipping with Nebula. Free forever for individuals.</p><div class="cta"><a class="btn primary" href="#pricing">Start building free</a><a class="btn ghost" href="#">Book a demo</a></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top" style="color:var(--text)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="url(#lg)"/><circle cx="16" cy="16" r="5.5" fill="#05060b"/></svg>Nebula</a><p style="margin-top:14px;max-width:32ch">The AI workspace for teams that ship. San Francisco · Zurich · Singapore.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Changelog</a></li><li><a href="#">Docs</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Security</a></li><li><a href="#">DPA</a></li></ul></div>
+    </div>
+    <div class="wordmark">Nebula</div>
+    <div class="legal"><span>© 2026 Nebula Labs, Inc. A fictional product for demonstration.</span><span class="mono" id="seedlabel"></span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+
+  const THEMES = [
+    { name: 'Aurora', a: '#7c5cff', b: '#22d3ee', c: '#ff6ad5' },
+    { name: 'Emerald', a: '#10b981', b: '#38bdf8', c: '#a3e635' },
+    { name: 'Ember', a: '#f97316', b: '#f43f5e', c: '#facc15' },
+    { name: 'Cobalt', a: '#3b82f6', b: '#818cf8', c: '#2dd4bf' },
+    { name: 'Frost', a: '#cbd5e1', b: '#94a3b8', c: '#e2e8f0' },
+  ];
+  const HEADLINES = [
+    'Intelligence that <span class="grad">ships</span> with you.',
+    'One workspace. <span class="grad">Every model.</span>',
+    'Turn ideas into <span class="grad">shipped work.</span>',
+    'AI that knows your <span class="grad">company</span> by heart.',
+  ];
+  const SCENES = [
+    { q: 'Draft the launch note for our new pricing page.', a: 'Here’s a first draft — warm, short, and clear:',
+      code: '<span class="k">Subject:</span> A simpler way to pay\n\nHi {{first_name}},\n\nToday we’re introducing three plans that grow with your team.\nNo hidden usage tiers, no surprises — just clear value.\n\n<span class="s">→ See the new plans</span>' },
+    { q: 'Summarize this week’s sales pipeline.', a: 'You closed 14 deals, up 18% week over week. Two accounts need attention:',
+      rows: [['Acme Co.', '$48,000', 'Negotiation', 'good'], ['Northwind', '$31,500', 'At risk', 'warn'], ['Lumen', '$22,000', 'Won', 'good']] },
+    { q: 'Refactor this function to be type-safe.', a: 'Done. I added generics and removed the unsafe casts:',
+      code: '<span class="k">export function</span> <span class="n">groupBy</span>&lt;T, K <span class="k">extends</span> keyof T&gt;(rows: T[], key: K) {\n  <span class="k">return</span> rows.<span class="n">reduce</span>&lt;Record&lt;string, T[]&gt;&gt;((acc, row) =&gt; {\n    (acc[String(row[key])] ??= []).<span class="n">push</span>(row)\n    <span class="k">return</span> acc\n  }, {})\n}' },
+    { q: 'Name our new analytics product.', a: 'Three directions, each with a different tone:',
+      rows: [['Halcyon', 'Calm, trustworthy', 'Recommended', 'good'], ['Vantage', 'Sharp, enterprise', 'Alternative', ''], ['Lumen', 'Bright, friendly', 'Alternative', '']] },
+  ];
+
+  let seed = 0, rnd = null, timer = null, token = 0;
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i);
+    return i;
+  }
+
+  function type(text, el, done) {
+    const my = ++token; let i = 0;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (my !== token) return clearInterval(timer);
+      el.textContent = text.slice(0, ++i);
+      if (i >= text.length) { clearInterval(timer); done(); }
+    }, 16);
+  }
+
+  function playScene(sc) {
+    const chat = $('#chat'); chat.innerHTML = '';
+    const u = document.createElement('div'); u.className = 'msg user'; u.textContent = sc.q; chat.appendChild(u);
+    const a = document.createElement('div'); a.className = 'msg ai';
+    a.innerHTML = '<span class="ava"></span><div class="bubble"><span class="typed"></span><span class="caret"></span><div class="artifact"></div></div>';
+    chat.appendChild(a);
+    type(sc.a, a.querySelector('.typed'), () => {
+      const art = a.querySelector('.artifact');
+      if (sc.code) art.innerHTML = '<pre>' + sc.code + '</pre>';
+      else art.innerHTML = '<table>' + sc.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2] ? `<span class="tag ${r[3]}">${r[2]}</span>` : ''}</td></tr>`).join('') + '</table>';
+      art.classList.add('in');
+    });
+  }
+
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    const th = THEMES[pick(THEMES.length, 'nebula-theme')];
+    const rs = document.documentElement.style;
+    rs.setProperty('--a', th.a); rs.setProperty('--b', th.b); rs.setProperty('--c', th.c);
+    const R = (a, b) => (rnd() * (b - a) + a).toFixed(1);
+    rs.setProperty('--x1', R(-14, 46) + 'vw'); rs.setProperty('--y1', R(-20, 4) + 'vh');
+    rs.setProperty('--x2', R(34, 72) + 'vw'); rs.setProperty('--y2', R(-12, 16) + 'vh');
+    rs.setProperty('--x3', R(-6, 62) + 'vw'); rs.setProperty('--y3', R(18, 44) + 'vh');
+    $('#h1').innerHTML = HEADLINES[pick(HEADLINES.length, 'nebula-h1')];
+    $('#variant').textContent = th.name + ' · ' + String(seed % 10000).padStart(4, '0');
+    $('#seedlabel').textContent = 'Variant #' + String(seed % 100000).padStart(5, '0');
+    // shuffle bento (keep the wide API card last) and quotes
+    const bento = $('#bento'); const cards = $$('.card', bento); const api = cards.pop();
+    const rowA = shuffle(cards.filter(c => c.classList.contains('s7') || c.classList.contains('s5')), rnd);
+    const rowB = shuffle(cards.filter(c => c.classList.contains('s4')), rnd);
+    [...rowA, ...rowB].forEach(c => bento.insertBefore(c, api));
+    const q = $('#quotes'); shuffle($$('.quote', q), rnd).forEach(c => q.appendChild(c));
+    playScene(SCENES[pick(SCENES.length, 'nebula-scene')]);
+  }
+
+  // interactions
+  $('#shuffle').addEventListener('click', () => {
+    document.body.classList.add('swap');
+    setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 280);
+  });
+  $('#burger').addEventListener('click', () => $('#mobile').classList.toggle('open'));
+  $$('#mobile a').forEach(a => a.addEventListener('click', () => $('#mobile').classList.remove('open')));
+  addEventListener('scroll', () => $('#hdr').classList.toggle('scrolled', scrollY > 10), { passive: true });
+  $('#toggle').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#toggle button').forEach(x => x.classList.toggle('on', x === b));
+    $$('.tier .price span[data-m]').forEach(s => s.textContent = '$' + s.dataset[b.dataset.plan]);
+  });
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%'); c.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%'); }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMA® — Independent brand &amp; digital studio</title>
+<meta name="description" content="FORMA is an independent brand and digital studio in Zurich and Shanghai. We shape brands that move culture.">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M9 7h14v4h-9v4h7v4h-7v6H9z' fill='%23ff4d2e'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/inter.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/jetbrains-mono.woff2") format("woff2")}
+:root{
+  --bg:#f4f1ea; --ink:#111111; --muted:#6b675f; --line:rgba(17,17,17,.14); --soft:rgba(17,17,17,.05);
+  --acc:#ff4d2e; --acc2:#1f3cff; --on-acc:#fff;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s ease,color .5s ease,opacity .28s ease}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1440px,100% - 48px);margin-inline:auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.disp{font-family:"Archivo","Inter",sans-serif;font-stretch:62% 125%}
+.rule{border-top:1px solid var(--line)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;gap:20px}
+.logo{font-family:"Archivo";font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+.nav nav{display:flex;gap:30px;font-size:.88rem}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--ink);font-size:.82rem;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill.solid{background:var(--ink);color:var(--bg)}
+.pill.solid:hover{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:.74rem;color:var(--muted);transition:all .25s}
+.shuffle:hover{color:var(--ink);border-color:var(--ink)}
+.shuffle svg{width:13px;height:13px;transition:transform .6s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+
+/* hero */
+.hero{padding:120px 0 40px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;color:var(--muted);margin-bottom:44px}
+.meta b{display:block;color:var(--ink);font-weight:500;margin-top:4px;text-transform:none;letter-spacing:0;font-family:"Inter";font-size:.9rem}
+h1{font-family:"Archivo";font-weight:800;font-stretch:100%;font-size:clamp(3.1rem,10.4vw,10.5rem);line-height:.88;letter-spacing:-.045em}
+h1 .rot{display:inline-block;color:var(--acc);font-variation-settings:"wdth" 62;transition:font-variation-settings 1.1s var(--ease)}
+.hero-b{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;align-items:end}
+.hero-b p{max-width:44ch;font-size:1.08rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tags span{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:.82rem}
+
+/* marquee */
+.marquee{margin:72px 0 0;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0}
+.marquee div{display:inline-flex;gap:36px;font-family:"Archivo";font-weight:700;font-stretch:125%;font-size:1.5rem;letter-spacing:-.01em;animation:scroll 28s linear infinite}
+.marquee i{font-style:normal;color:var(--acc)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:120px 0}
+.sec-h{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:56px}
+h2{font-family:"Archivo";font-weight:800;font-stretch:112%;font-size:clamp(2.3rem,5.4vw,5rem);line-height:.95;letter-spacing:-.04em}
+.count{color:var(--muted)}
+
+/* work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:72px 40px}
+.proj{cursor:pointer}
+.poster{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.poster svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s var(--ease)}
+.proj:hover .poster svg{transform:scale(1.045)}
+.proj:nth-child(even){margin-top:96px}
+.proj .info{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.proj h3{font-family:"Archivo";font-weight:700;font-stretch:110%;font-size:1.5rem;letter-spacing:-.02em;position:relative}
+.proj:hover h3::after{transform:scaleX(1)}
+.proj h3::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.proj .tags2{color:var(--muted);font-size:.86rem;margin-top:6px}
+
+/* services */
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:20px;padding:30px 0;text-align:left;transition:padding .4s var(--ease)}
+.acc-btn h3{font-family:"Archivo";font-weight:700;font-stretch:110%;font-size:clamp(1.6rem,3.6vw,3rem);letter-spacing:-.03em;line-height:1}
+.acc-btn .plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,color .3s}
+.acc-item.open .plus{transform:rotate(45deg);background:var(--ink);color:var(--bg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .7s var(--ease)}
+.acc-inner{display:grid;grid-template-columns:90px 1fr 1fr;gap:20px;padding:0 0 34px}
+.acc-inner p{color:var(--muted);max-width:46ch}
+.acc-inner ul{list-style:none;display:grid;gap:6px;font-size:.95rem}
+
+/* about */
+.statement{font-family:"Archivo";font-weight:600;font-stretch:105%;font-size:clamp(1.7rem,3.7vw,3.4rem);line-height:1.12;letter-spacing:-.03em;max-width:26ch}
+.statement em{font-style:normal;color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:72px}
+.stat{border-top:1px solid var(--ink);padding-top:16px}
+.stat b{display:block;font-family:"Archivo";font-weight:800;font-stretch:115%;font-size:clamp(2.4rem,5vw,4.4rem);letter-spacing:-.04em;line-height:1}
+.stat span{color:var(--muted);font-size:.9rem}
+.awards{margin-top:72px;border-top:1px solid var(--line)}
+.awards div{display:grid;grid-template-columns:1fr 1.4fr 1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:.95rem;transition:background .3s,padding .4s var(--ease),color .3s}
+.awards div:hover{background:var(--ink);color:var(--bg);padding-inline:18px}
+.awards div span:nth-child(2){font-weight:600}.awards div span:last-child{color:var(--muted)}.awards div:hover span:last-child{color:inherit}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:64px}
+.bigmail{font-family:"Archivo";font-weight:800;font-stretch:112%;font-size:clamp(1.8rem,5vw,4.4rem);letter-spacing:-.04em;line-height:1;display:inline-block;position:relative;margin:20px 0 32px;word-break:break-all}
+.bigmail::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.bigmail:hover::after{transform:scaleX(1)}
+form{display:grid;gap:18px}
+.field{display:grid;gap:7px}
+.field label{font-size:.78rem;color:var(--muted)}
+.field input,.field textarea,.field select{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;border-radius:0;outline:none;transition:border-color .3s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--acc)}
+.field textarea{min-height:92px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:.84rem;transition:all .25s}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.submit{justify-self:start;height:52px;padding:0 30px;border-radius:99px;background:var(--acc);color:var(--on-acc);font-weight:600;transition:transform .3s var(--ease),filter .3s}
+.submit:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.sent{padding:28px;border:1px solid var(--line);display:none}
+.sent.show{display:block;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* footer */
+footer{padding:40px 0 24px;border-top:1px solid var(--line)}
+.giant{font-family:"Archivo";font-weight:800;font-stretch:125%;font-size:20vw;line-height:.74;letter-spacing:-.055em;padding-right:.04em;
+.giant span{letter-spacing:0}margin:40px 0 20px;white-space:nowrap;overflow:hidden}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:24px}
+.modal.open{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-in{display:grid;grid-template-columns:minmax(0,420px) minmax(0,440px);gap:48px;align-items:center;max-width:940px;width:100%}
+.modal .poster{box-shadow:0 40px 100px -40px rgba(0,0,0,.5)}
+.modal h3{font-family:"Archivo";font-weight:800;font-stretch:110%;font-size:2.4rem;letter-spacing:-.035em;line-height:1;margin:14px 0 16px}
+.modal p{color:var(--muted);margin-bottom:22px}
+.modal dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:.9rem;border-top:1px solid var(--line);padding-top:18px}
+.modal dt{color:var(--muted)}.modal dd{font-weight:500}
+.close{position:fixed;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:1.2rem;transition:background .3s,color .3s}
+.close:hover{background:var(--ink);color:var(--bg)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee div{animation:none}}
+@media (max-width:960px){
+  .nav{grid-template-columns:1fr auto}.nav nav,.nav-r .pill.solid{display:none}
+  .meta{grid-template-columns:1fr 1fr}.hero-b,.contact{grid-template-columns:1fr}.tags{justify-content:flex-start}
+  .work{gap:48px 20px}.proj:nth-child(even){margin-top:0}
+  .stats{grid-template-columns:1fr 1fr}.acc-inner{grid-template-columns:1fr}.acc-inner>span{display:none}
+  .acc-btn{grid-template-columns:54px 1fr auto}.awards div{grid-template-columns:1fr 1fr}
+  .modal-in{grid-template-columns:1fr;gap:24px}.modal .poster{max-width:300px}
+  section{padding:80px 0}.hero{padding:100px 0 24px}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}.work{grid-template-columns:1fr}.shuffle span{display:none}.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">FORMA®</a>
+    <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav>
+    <div class="nav-r">
+      <span class="mono" id="clock">ZRH —</span>
+      <button class="shuffle" id="shuffle" title="Roll a new look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="mono" id="variant">—</span></button>
+      <a class="pill solid" href="#contact">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <div class="meta mono reveal">
+      <div>Discipline<b>Brand &amp; digital</b></div>
+      <div>Founded<b>2016 — Zurich / Shanghai</b></div>
+      <div>Availability<b>Booking Q2 2027</b></div>
+      <div>Variant<b id="vname">—</b></div>
+    </div>
+    <h1 class="reveal">We <span class="rot" id="rot">shape</span><br>brands that<br>move culture.</h1>
+    <div class="hero-b reveal">
+      <p>FORMA is an independent studio of strategists, designers, and engineers. We partner with ambitious founders and category leaders to build identities and digital products with lasting presence.</p>
+      <div class="tags"><span>Strategy</span><span>Identity</span><span>Digital products</span><span>Motion</span><span>Packaging</span><span>Editorial</span></div>
+    </div>
+  </div>
+
+  <div class="marquee"><div id="mq"></div></div>
+
+  <section id="work" class="wrap">
+    <div class="sec-h reveal"><h2>Selected work</h2><span class="mono count">(06) — 2024–2026</span></div>
+    <div class="work" id="work-grid"></div>
+  </section>
+
+  <section id="services" class="wrap">
+    <div class="sec-h reveal"><h2>What we do</h2><span class="mono count">(04) disciplines</span></div>
+    <div class="acc reveal" id="acc"></div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="reveal"><span class="mono" style="color:var(--muted)">Studio</span>
+      <p class="statement" style="margin-top:20px">We believe a brand is not a logo — it is a <em>system of decisions</em> made visible. We make those decisions with clarity, rigor, and a little bit of joy.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>120+</b><span>Brands launched</span></div>
+      <div class="stat reveal"><b>14</b><span>International awards</span></div>
+      <div class="stat reveal"><b>9</b><span>Years independent</span></div>
+      <div class="stat reveal"><b>3</b><span>Continents, one team</span></div>
+    </div>
+    <div class="awards reveal">
+      <div><span class="mono">2026</span><span>Site of the Year — Shortlist</span><span>Awwwards</span><span class="mono">Kestrel AI</span></div>
+      <div><span class="mono">2025</span><span>Graphite Pencil, Brand Systems</span><span>D&amp;AD</span><span class="mono">Halcyon</span></div>
+      <div><span class="mono">2025</span><span>Best of the Best, Packaging</span><span>Red Dot</span><span class="mono">Oro Roasters</span></div>
+      <div><span class="mono">2024</span><span>Certificate of Typographic Excellence</span><span>TDC</span><span class="mono">Monolith</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="contact">
+      <div class="reveal"><span class="mono" style="color:var(--muted)">New business</span>
+        <div><a class="bigmail" href="mailto:hello@forma.studio">hello@forma.studio</a></div>
+        <p style="color:var(--muted);max-width:42ch">Tell us what you’re building. We read every note and reply within two business days.</p>
+        <div style="margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:.92rem">
+          <div><span class="mono" style="color:var(--muted)">Zurich</span><br>Talstrasse 82<br>8001 Zürich</div>
+          <div><span class="mono" style="color:var(--muted)">Shanghai</span><br>Wukang Road 210<br>Xuhui District</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="form">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" required placeholder="Ada Lovelace"></div>
+          <div class="field"><label for="f-mail">Email</label><input id="f-mail" type="email" required placeholder="ada@company.com"></div>
+          <div class="field"><label>Scope</label><div class="chips" id="chips"><button type="button">Brand</button><button type="button">Product</button><button type="button">Website</button><button type="button">Motion</button><button type="button">Retainer</button></div></div>
+          <div class="field"><label for="f-msg">Project</label><textarea id="f-msg" required placeholder="A few lines about the idea, timeline, and budget…"></textarea></div>
+          <button class="submit" type="submit">Send inquiry →</button>
+          <p style="font-size:.76rem;color:var(--muted)">Demo form — nothing is sent anywhere.</p>
+        </form>
+        <div class="sent" id="sent"><span class="mono" style="color:var(--acc)">Received</span><h3 style="font-family:Archivo;font-size:1.8rem;margin:10px 0 8px;letter-spacing:-.03em">Thank you.</h3><p style="color:var(--muted)">We’ll get back to you within two business days.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="rule" style="padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <span class="mono">© 2026 FORMA Studio — fictional, for demonstration</span>
+    <span class="mono" style="display:flex;gap:22px"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">Studio</a><a href="#contact">Contact</a></span>
+  </div>
+  <div class="giant">FORMA<span>®</span></div>
+  <div class="legal"><span>Zurich · Shanghai</span><span class="mono" id="seedlabel"></span></div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="close" id="close" aria-label="Close">✕</button>
+  <div class="modal-in"><div class="poster" id="mposter"></div>
+    <div><span class="mono" id="mno" style="color:var(--muted)"></span><h3 id="mtitle"></h3><p id="mdesc"></p><dl id="mdl"></dl></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const THEMES = [
+    { name: 'Paper', bg: '#f4f1ea', ink: '#111111', muted: '#6b675f', line: 'rgba(17,17,17,.14)', soft: 'rgba(17,17,17,.05)', acc: '#ff4d2e', acc2: '#1f3cff', on: '#fff', meta: '#050505' },
+    { name: 'Mono', bg: '#0d0d0d', ink: '#f3f1ea', muted: '#9a968c', line: 'rgba(243,241,234,.16)', soft: 'rgba(243,241,234,.06)', acc: '#d7ff00', acc2: '#8a8a8a', on: '#0d0d0d', meta: '#050505' },
+    { name: 'Ice', bg: '#e8edf5', ink: '#0b1a3a', muted: '#5b6783', line: 'rgba(11,26,58,.15)', soft: 'rgba(11,26,58,.05)', acc: '#2d5bff', acc2: '#ffb000', on: '#fff', meta: '#050505' },
+    { name: 'Clay', bg: '#e9dfd3', ink: '#2a1d14', muted: '#7a6656', line: 'rgba(42,29,20,.15)', soft: 'rgba(42,29,20,.05)', acc: '#c2410c', acc2: '#0f766e', on: '#fff', meta: '#050505' },
+  ];
+  const WORDS = ['shape', 'design', 'build', 'craft', 'move'];
+  const PROJECTS = [
+    { t: 'Kestrel AI', tags: 'Strategy · Identity · Product', y: '2026', d: 'A complete brand system for a Zurich-based AI company — from positioning and naming to a design system that scales across product, docs, and launch film.', del: 'Strategy, Identity, Design system, Web', loc: 'Zurich' },
+    { t: 'Halcyon', tags: 'Brand · Packaging', y: '2025', d: 'Calm, trustworthy, and unmistakably ownable. We built a packaging architecture and retail world for a new generation of sleep products.', del: 'Identity, Packaging, Retail', loc: 'Copenhagen' },
+    { t: 'Oro Roasters', tags: 'Identity · Packaging · Web', y: '2025', d: 'A specialty coffee roaster reimagined as a neighborhood institution. Custom typography, tactile labels, and a subscription experience.', del: 'Identity, Packaging, E-commerce', loc: 'Lisbon' },
+    { t: 'Monolith', tags: 'Digital product · Motion', y: '2024', d: 'A data platform that feels like a calm instrument. We designed the interface, motion language, and the brand around it.', del: 'Product design, Motion, Brand', loc: 'Berlin' },
+    { t: 'Northwind', tags: 'Rebrand · Web', y: '2024', d: 'A 30-year-old logistics company, redrawn for the next century. A modular identity that works from truck livery to dashboard.', del: 'Strategy, Identity, Web', loc: 'Rotterdam' },
+    { t: 'Lumen Type', tags: 'Typeface · Editorial', y: '2024', d: 'A variable typeface and editorial system for a cultural foundation, spanning print publications, exhibition graphics, and digital.', del: 'Type design, Editorial, Exhibition', loc: 'Shanghai' },
+  ];
+  const SERVICES = [
+    { t: 'Brand strategy', d: 'Positioning, naming, and narrative that give your team a clear point of view — and the language to express it.', l: ['Research & insight', 'Positioning', 'Naming', 'Brand architecture', 'Tone of voice'] },
+    { t: 'Identity systems', d: 'Visual identities built as living systems: marks, type, color, and motion that stay coherent as you grow.', l: ['Logo & symbol', 'Typography', 'Color & material', 'Guidelines', 'Design systems'] },
+    { t: 'Digital products', d: 'Websites and applications designed and engineered with the same care as the brand they carry.', l: ['Websites', 'Product design', 'Design systems', 'Front-end engineering', 'Interaction & motion'] },
+    { t: 'Motion & film', d: 'Motion that makes a brand feel alive — launch films, product demos, and a motion language for everyday use.', l: ['Launch films', '3D & CGI', 'Motion systems', 'Sound design', 'Social assets'] },
+  ];
+
+  let seed = 0, rnd = null, theme = null, rotTimer = null, posters = [];
+
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+
+  /* ---- generative posters ---- */
+  function poster(r, pal, idx) {
+    const W = 600, H = 800, uid = 'p' + idx + Math.floor(r() * 1e6);
+    const cols = [pal.ink, pal.acc, pal.acc2, pal.bg];
+    const rect = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+    const circ = (cx, cy, rad, f) => `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${f}"/>`;
+    const pickc = () => cols[Math.floor(r() * 3)];
+    let s = '';
+    const kind = idx % 6;
+    if (kind === 0) {           // quarter arcs
+      s += rect(0, 0, W, H, pal.bg);
+      const n = 3, cell = W / n;
+      for (let a = 0; a < n; a++) for (let b = 0; b < 4; b++) {
+        const rad = cell * (1 + Math.floor(r() * 3));
+        const cx = a * cell + (r() < .5 ? 0 : cell), cy = b * cell + (r() < .5 ? 0 : cell);
+        s += `<clipPath id="${uid}${a}${b}"><rect x="${a * cell}" y="${b * cell}" width="${cell}" height="${cell}"/></clipPath>`;
+        s += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${pickc()}" clip-path="url(#${uid}${a}${b})"/>`;
+      }
+    } else if (kind === 1) {    // dot matrix
+      s += rect(0, 0, W, H, pal.ink);
+      const n = 5, cell = W / n;
+      for (let a = 0; a < n; a++) for (let b = 0; b < 8; b++) {
+        const k = r(); const f = k < .2 ? pal.bg : k < .5 ? pal.acc : k < .65 ? pal.acc2 : pal.ink;
+        const rad = cell * [.16, .28, .4, .46][Math.floor(r() * 4)];
+        if (r() < .12) s += rect(a * cell + cell * .1, b * cell + cell * .1, cell * .8, cell * .8, f);
+        else s += circ(a * cell + cell / 2, b * cell + cell / 2, rad, f);
+      }
+    } else if (kind === 2) {    // stripes & sun
+      s += rect(0, 0, W, H, pal.bg);
+      let x = 0; while (x < W) { const w = 8 + Math.floor(r() * 46); s += rect(x, 0, w, H, r() < .5 ? pal.ink : pal.bg); x += w; }
+      const cy = 260 + r() * 260;
+      s += circ(300, cy, 190, pal.acc) + circ(300 + (r() - .5) * 180, cy + 120, 70, pal.acc2);
+    } else if (kind === 3) {    // letterform
+      const L = 'FORMA'[Math.floor(r() * 5)];
+      s += rect(0, 0, W, H, pal.acc);
+      s += `<text x="300" y="610" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="820" fill="${pal.ink}" style="font-stretch:125%">${L}</text>`;
+      s += circ(470, 150, 62, pal.bg) + rect(60, 690, 480, 4, pal.ink);
+    } else if (kind === 4) {    // checker + diamond
+      s += rect(0, 0, W, H, pal.bg);
+      const n = 6, cell = 100;
+      for (let a = 0; a < n; a++) for (let b = 0; b < 8; b++) if ((a + b) % 2) s += rect(a * cell, b * cell, cell, cell, pal.ink);
+      s += `<rect x="150" y="250" width="300" height="300" fill="${pal.acc}" transform="rotate(45 300 400)"/>` + circ(300, 400, 70, pal.acc2);
+    } else {                    // waves
+      s += rect(0, 0, W, H, pal.bg) + circ(410, 230, 150, pal.acc);
+      for (let k = 0; k < 16; k++) {
+        const y = 250 + k * 34, amp = 14 + r() * 26, ph = r() * 6.28, f = k % 5 === 0 ? pal.acc2 : pal.ink;
+        let d = `M-20 ${y}`; for (let x = 0; x <= 640; x += 40) d += ` L${x} ${(y + Math.sin(x / 70 + ph) * amp).toFixed(1)}`;
+        s += `<path d="${d}" fill="none" stroke="${f}" stroke-width="${k % 5 === 0 ? 5 : 2.5}"/>`;
+      }
+    }
+    s += `<text x="36" y="${H - 34}" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="2" fill="${kind === 1 ? pal.bg : pal.ink}">FORMA® — 0${idx + 1}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  }
+
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    theme = THEMES[pick(THEMES.length, 'forma-theme')];
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', theme.bg); rs.setProperty('--ink', theme.ink); rs.setProperty('--muted', theme.muted);
+    rs.setProperty('--line', theme.line); rs.setProperty('--soft', theme.soft); rs.setProperty('--acc', theme.acc); rs.setProperty('--acc2', theme.acc2); rs.setProperty('--on-acc', theme.on);
+    document.querySelector('meta[name=theme-color]').content = theme.bg;
+    $('#variant').textContent = theme.name + ' · ' + String(seed % 10000).padStart(4, '0');
+    $('#vname').textContent = theme.name + ' / ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = 'Variant #' + String(seed % 100000).padStart(5, '0');
+
+    // marquee
+    const items = ['Brand strategy', 'Identity systems', 'Digital products', 'Motion', 'Packaging', 'Editorial', 'Type design'];
+    $('#mq').innerHTML = [...items, ...items].map(t => `<span>${t}</span><i>✦</i>`).join('');
+
+    // work grid
+    const order = shuffle(PROJECTS.map((p, i) => i), rnd);
+    posters = order.map((pi, k) => poster(rnd, theme, k));
+    const grid = $('#work-grid'); grid.innerHTML = '';
+    order.forEach((pi, k) => {
+      const p = PROJECTS[pi];
+      const el = document.createElement('article'); el.className = 'proj reveal';
+      el.innerHTML = `<div class="poster">${posters[k]}</div><div class="info"><h3>${p.t}</h3><span class="mono">${p.y}</span></div><div class="tags2">${p.tags} — ${p.loc}</div>`;
+      el.addEventListener('click', () => openModal(p, k, pi));
+      grid.appendChild(el);
+    });
+
+    // services
+    const acc = $('#acc'); acc.innerHTML = '';
+    shuffle(SERVICES, rnd).forEach((sv, i) => {
+      const item = document.createElement('div'); item.className = 'acc-item' + (i === 0 ? ' open' : '');
+      item.innerHTML = `<button class="acc-btn"><span class="mono">0${i + 1}</span><h3>${sv.t}</h3><span class="plus">+</span></button><div class="acc-body"><div class="acc-inner"><span></span><p>${sv.d}</p><ul>${sv.l.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`;
+      const body = item.querySelector('.acc-body');
+      const setH = () => body.style.maxHeight = item.classList.contains('open') ? body.scrollHeight + 'px' : '0px';
+      item.querySelector('.acc-btn').addEventListener('click', () => {
+        $$('.acc-item', acc).forEach(o => { if (o !== item) { o.classList.remove('open'); o.querySelector('.acc-body').style.maxHeight = '0px'; } });
+        item.classList.toggle('open'); setH();
+      });
+      acc.appendChild(item); requestAnimationFrame(setH);
+    });
+    $$('.reveal').forEach(el => io.observe(el));
+    startRotator();
+  }
+
+  function openModal(p, k, pi) {
+    $('#mposter').innerHTML = posters[k];
+    $('#mno').textContent = 'Project 0' + (pi + 1) + ' — ' + p.y;
+    $('#mtitle').textContent = p.t; $('#mdesc').textContent = p.d;
+    $('#mdl').innerHTML = `<dt>Deliverables</dt><dd>${p.del}</dd><dt>Location</dt><dd>${p.loc}</dd><dt>Year</dt><dd>${p.y}</dd>`;
+    $('#modal').classList.add('open');
+  }
+  $('#close').addEventListener('click', () => $('#modal').classList.remove('open'));
+  $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) $('#modal').classList.remove('open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('open'); });
+
+  function startRotator() {
+    clearInterval(rotTimer);
+    const el = $('#rot'); let i = Math.floor(rnd() * WORDS.length);
+    el.textContent = WORDS[i];
+    rotTimer = setInterval(() => {
+      i = (i + 1) % WORDS.length;
+      el.style.transition = 'none'; el.style.fontVariationSettings = '"wdth" 62'; void el.offsetWidth;
+      el.textContent = WORDS[i]; el.style.transition = ''; el.style.fontVariationSettings = '"wdth" 125';
+    }, 2600);
+  }
+
+  // fit the giant wordmark to the container width
+  const fitGiant = () => { const g = $('.giant'); let size = 600; g.style.fontSize = size + 'px'; while (g.scrollWidth > g.clientWidth && size > 40) { size *= .985; g.style.fontSize = size + 'px'; } };
+  addEventListener('resize', fitGiant); setTimeout(fitGiant, 60); if (document.fonts) document.fonts.ready.then(fitGiant);
+
+  // clock
+  const tick = () => { try { $('#clock').textContent = 'ZRH ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); } catch (e) { } };
+  tick(); setInterval(tick, 15000);
+
+  // form
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.classList.toggle('on'); });
+  $('#form').addEventListener('submit', e => { e.preventDefault(); $('#form').style.display = 'none'; $('#sent').classList.add('show'); });
+
+  $('#shuffle').addEventListener('click', () => {
+    document.body.classList.add('swap');
+    setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 280);
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -30px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+})();
+</script>
+</body>
+</html>

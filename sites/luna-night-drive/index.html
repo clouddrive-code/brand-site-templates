@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUNA — Night Drive</title>
+<meta name="description" content="LUNA — a generative album. Every visit is a new mix. Listen in your browser.">
+<meta name="theme-color" content="#0a0612">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230a0612'/%3E%3Cpath d='M20 6a10 10 0 1 0 6 18 8 8 0 1 1-6-18z' fill='%23ff4fd8'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url("assets/fonts/unbounded.woff2") format("woff2")}
+@font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/sora.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/jetbrains-mono.woff2") format("woff2")}
+:root{
+  --bg:#0a0612; --text:#f4eefc; --muted:#a99fc0; --dim:#6d6486; --line:rgba(255,255,255,.1); --panel:rgba(255,255,255,.04);
+  --a:#ff4fd8; --b:#6a5cff; --c:#ffb347;
+  --disp:"Unbounded",system-ui,sans-serif; --body:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:opacity .28s ease}
+body.swap{opacity:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.glow{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg)}
+.glow i{position:absolute;border-radius:50%;filter:blur(130px);opacity:.34;animation:float 18s var(--ease) infinite alternate}
+.glow i:nth-child(1){width:60vw;height:60vw;left:-18vw;top:-22vw;background:var(--b)}
+.glow i:nth-child(2){width:48vw;height:48vw;right:-16vw;top:8vh;background:var(--a);animation-duration:24s;animation-direction:alternate-reverse;opacity:.26}
+.glow i:nth-child(3){width:40vw;height:40vw;left:28vw;bottom:-22vw;background:var(--c);animation-duration:30s;opacity:.14}
+@keyframes float{to{transform:translate3d(5vw,4vh,0) scale(1.2)}}
+.grain{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+header{position:fixed;inset:0 0 auto 0;z-index:60;padding:20px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--disp);font-weight:900;font-size:1.15rem;letter-spacing:.14em}
+.links{display:flex;gap:30px;font-size:.86rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.shuffle{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:.72rem;color:var(--muted);background:rgba(0,0,0,.2);backdrop-filter:blur(8px);transition:all .25s}
+.shuffle:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
+.shuffle svg{width:13px;height:13px;transition:transform .6s var(--ease)}.shuffle:hover svg{transform:rotate(180deg)}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 18px;border-radius:99px;font-size:.8rem;font-weight:600;color:#0a0612;background:linear-gradient(100deg,var(--a),var(--c));transition:transform .25s var(--ease),filter .25s}
+.pill:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+.hero{position:relative;height:100vh;min-height:660px;display:grid;place-items:center;text-align:center;overflow:hidden}
+#viz{position:absolute;left:50%;top:50%;width:min(92vmin,900px);height:min(92vmin,900px);transform:translate(-50%,-50%)}
+.hero-in{position:relative;z-index:1;padding:0 20px}
+.hero .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(4.4rem,21vw,19rem);line-height:.86;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 20%,color-mix(in srgb,var(--a) 70%,#fff) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 60px color-mix(in srgb,var(--a) 45%,transparent))}
+.hero .album{font-family:var(--disp);font-weight:300;font-size:clamp(1.1rem,2.6vw,2rem);letter-spacing:.3em;text-transform:uppercase;margin:22px 0 30px;padding-left:.3em}
+.play{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;color:#0a0612;background:linear-gradient(135deg,var(--a),var(--c));box-shadow:0 20px 70px -14px var(--a);transition:transform .35s var(--ease),box-shadow .35s}
+.play:hover{transform:scale(1.07)}
+.play svg{width:30px;height:30px;margin-left:4px}
+.play.on svg{margin-left:0}
+.hero .hint{margin-top:22px;font-size:.78rem;color:var(--dim)}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+
+section{padding:110px 0}
+.head{max-width:620px;margin-bottom:44px}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--a);margin-bottom:14px}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.9rem,3.8vw,3.2rem);line-height:1.05;letter-spacing:-.02em}
+.head p{color:var(--muted);margin-top:14px}
+
+.player{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.now{position:sticky;top:96px;border:1px solid var(--line);border-radius:28px;padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.vinyl{position:relative;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;margin:6px auto 26px;background:repeating-radial-gradient(circle at 50% 50%,#15121c 0 2px,#1e1a28 2px 4px);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),inset 0 0 0 2px rgba(255,255,255,.06);animation:spin 7s linear infinite;animation-play-state:paused}
+.vinyl.on{animation-play-state:running}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20deg,rgba(255,255,255,.1) 28deg,transparent 40deg 180deg,rgba(255,255,255,.1) 200deg,transparent 214deg)}
+.vinyl .label{position:absolute;inset:33%;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:1.5rem;color:#fff}
+.vinyl .label::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#0a0612}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now h3{font-family:var(--disp);font-weight:700;font-size:1.3rem;letter-spacing:-.01em;text-align:center}
+.now .sub{text-align:center;color:var(--muted);font-size:.84rem;margin-top:4px}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin:22px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--c));border-radius:4px}
+.times{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+.ctrls button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .25s}
+.ctrls button:hover{border-color:var(--a);color:var(--a)}
+.ctrls .main{width:60px;height:60px;border:0;color:#0a0612;background:linear-gradient(135deg,var(--a),var(--c))}
+.ctrls svg{width:16px;height:16px}.ctrls .main svg{width:22px;height:22px}
+.vol{display:flex;align-items:center;gap:12px;margin-top:20px;font-family:var(--mono);font-size:.68rem;color:var(--dim)}
+.vol input{flex:1;appearance:none;-webkit-appearance:none;height:3px;border-radius:3px;background:rgba(255,255,255,.16);outline:none}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer}
+.vol input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+
+.tracks{border-top:1px solid var(--line)}
+.trk{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:18px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s,padding .4s var(--ease);width:100%;text-align:left}
+.trk:hover{background:rgba(255,255,255,.04);padding-inline:22px}
+.trk .n{font-family:var(--mono);font-size:.78rem;color:var(--dim)}
+.trk b{font-weight:600;font-size:1.05rem;display:block}
+.trk span{font-size:.78rem;color:var(--muted)}
+.trk .d{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.trk.on{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 18%,transparent),transparent)}
+.trk.on .n{color:var(--a)}.trk.on b{color:var(--a)}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:var(--a);border-radius:1px;height:4px}
+.trk.on .eq i{animation:eq .7s ease-in-out infinite alternate}
+.trk.on .eq i:nth-child(2){animation-delay:.18s}.trk.on .eq i:nth-child(3){animation-delay:.33s}
+@keyframes eq{to{height:14px}}
+
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.about p{color:var(--muted);margin-bottom:18px;font-size:1.02rem}
+.about p.big{font-family:var(--disp);font-weight:400;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.35;color:var(--text);letter-spacing:-.01em}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:26px}
+.credits div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.86rem}
+.credits span{color:var(--muted)}
+.cover{aspect-ratio:1;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(140deg,var(--b),var(--a) 55%,var(--c));box-shadow:0 50px 120px -30px var(--a)}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.5),transparent 45%),radial-gradient(circle at 75% 80%,rgba(0,0,0,.5),transparent 55%)}
+.cover .moon{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);box-shadow:inset -26px -14px 0 0 rgba(255,255,255,.92)}
+.cover .t{position:absolute;left:28px;bottom:24px;font-family:var(--disp);font-weight:900;font-size:1.5rem;letter-spacing:.1em}
+.cover .y{position:absolute;right:28px;top:24px;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em}
+
+.tour{border-top:1px solid var(--line)}
+.tour .r{display:grid;grid-template-columns:160px 1fr 1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.tour .r:hover{padding-inline:14px}
+.tour .date{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+.tour b{font-family:var(--disp);font-weight:600;font-size:1.15rem}
+.tour .venue{color:var(--muted)}
+.tag{padding:7px 16px;border-radius:99px;border:1px solid var(--line);font-size:.76rem;font-weight:600;transition:all .25s}
+.tag:hover{background:#fff;color:#0a0612}
+.tag.out{opacity:.4;pointer-events:none}
+
+.join{position:relative;text-align:center;border:1px solid var(--line);border-radius:32px;padding:80px 24px;overflow:hidden}
+.join::before{content:"";position:absolute;left:12%;right:12%;top:-150px;height:340px;background:linear-gradient(100deg,var(--a),var(--b),var(--c));filter:blur(110px);opacity:.4}
+.join>*{position:relative}
+.join p{color:var(--muted);margin:14px auto 28px;max-width:46ch}
+.mail{display:flex;gap:10px;max-width:460px;margin-inline:auto}
+.mail input{flex:1;height:52px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);font:inherit;outline:none;min-width:0}
+.mail input:focus{border-color:var(--a)}
+.mail button{height:52px;padding:0 28px;border-radius:99px;font-weight:700;color:#0a0612;background:linear-gradient(100deg,var(--a),var(--c))}
+.msg{margin-top:14px;font-size:.82rem;color:var(--a);min-height:1.3em}
+
+footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);font-size:.84rem}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.frow .logo{color:var(--text)}
+.frow .soc{display:flex;gap:22px}
+.frow .soc a:hover{color:var(--text)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.glow i{animation:none}}
+@media (max-width:960px){
+  .links{display:none}.player,.about{grid-template-columns:1fr}.now{position:static}
+  .tour .r{grid-template-columns:1fr 1fr}.tour .r .venue{grid-column:1/-1;order:3}
+  section{padding:76px 0}
+}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}.shuffle span{display:none}.mail{flex-direction:column}.credits{grid-template-columns:1fr}.hero h1{font-size:22vw}}
+</style>
+</head>
+<body>
+<div class="glow"><i></i><i></i><i></i></div><div class="grain"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">LUNA</a>
+    <nav class="links"><a href="#listen">Listen</a><a href="#about">Album</a><a href="#tour">Tour</a><a href="#join">Presave</a></nav>
+    <div class="nav-r">
+      <button class="shuffle" id="shuffle" title="Roll a new mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="mono" id="variant">—</span></button>
+      <a class="pill" href="#join">Presave</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="viz" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="eyebrow" id="eyebrow">A generative album</div>
+      <h1>LUNA</h1>
+      <div class="album" id="album">Night Drive</div>
+      <button class="play" id="heroPlay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <div class="hint">Every visit is a new mix — synthesized live in your browser.</div>
+    </div>
+    <div class="scroll">Scroll</div>
+  </section>
+
+  <section id="listen">
+    <div class="wrap">
+      <div class="head reveal"><div class="kicker">Listen</div><h2 id="albumH">Night Drive</h2><p>Eight tracks, no two listens alike. Each track is composed from a seed — tempo, harmony, and rhythm are generated the moment you press play.</p></div>
+      <div class="player">
+        <div class="now reveal">
+          <div class="vinyl" id="vinyl"><div class="label">L</div></div>
+          <h3 id="nowTitle">—</h3><div class="sub" id="nowSub">Press play to begin</div>
+          <div class="bar"><i id="prog"></i></div>
+          <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
+          <div class="ctrls">
+            <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button class="main" id="toggle" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+            <button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          </div>
+          <div class="vol"><span>VOL</span><input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+        </div>
+        <div class="tracks reveal" id="tracks" style="transition-delay:.1s"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="kicker">The album</div>
+        <p class="big" style="margin:14px 0 26px">“I wanted to make a record that never plays the same way twice — a record that is written with the listener, not just for them.”</p>
+        <p>Written and produced in a small room in Lisbon, <b id="albumB" style="color:var(--text)">Night Drive</b> is built from a handful of simple rules: a tempo, a key, four chords, and a lot of space. The rules are re-rolled every time you visit, so the melody you hear now has never existed before — and will not again.</p>
+        <p>No samples, no loops. Everything you hear is synthesized in real time using the Web Audio API.</p>
+        <div class="credits">
+          <div><span>Written &amp; produced</span><b>LUNA</b></div><div><span>Mixed at</span><b>Estúdio Maré</b></div>
+          <div><span>Mastering</span><b>K. Okabe</b></div><div><span>Artwork</span><b>Studio Forma</b></div>
+          <div><span>Label</span><b>Halcyon Tapes</b></div><div><span>Release</span><b>2026</b></div>
+        </div>
+      </div>
+      <div class="cover reveal" style="transition-delay:.12s"><div class="moon"></div><div class="y">HALCYON TAPES — 026</div><div class="t">LUNA</div></div>
+    </div>
+  </section>
+
+  <section id="tour">
+    <div class="wrap">
+      <div class="head reveal"><div class="kicker">Live</div><h2>Tour 2027</h2></div>
+      <div class="tour reveal">
+        <div class="r"><span class="date">MAR 12 · 2027</span><b>Tokyo</b><span class="venue">Liquidroom, Ebisu</span><a class="tag" href="#join">Tickets</a></div>
+        <div class="r"><span class="date">MAR 19 · 2027</span><b>Seoul</b><span class="venue">Yes24 Live Hall</span><a class="tag out" href="#join">Sold out</a></div>
+        <div class="r"><span class="date">APR 02 · 2027</span><b>Berlin</b><span class="venue">Kraftwerk</span><a class="tag" href="#join">Tickets</a></div>
+        <div class="r"><span class="date">APR 09 · 2027</span><b>London</b><span class="venue">HERE at Outernet</span><a class="tag" href="#join">Low availability</a></div>
+        <div class="r"><span class="date">APR 23 · 2027</span><b>New York</b><span class="venue">Elsewhere, Brooklyn</span><a class="tag" href="#join">Tickets</a></div>
+        <div class="r"><span class="date">MAY 07 · 2027</span><b>Lisbon</b><span class="venue">Culturgest</span><a class="tag out" href="#join">Sold out</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join reveal"><div class="kicker">Presave</div><h2>Hear it first.</h2><p>Get the album the moment it drops, plus a new generative mix in your inbox every month.</p>
+        <form class="mail" id="mail"><input type="email" required placeholder="you@domain.com"><button type="submit">Join</button></form><div class="msg" id="msg"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <a class="logo" href="#top">LUNA</a>
+    <div class="soc"><a href="#listen">Listen</a><a href="#about">Album</a><a href="#tour">Tour</a><a href="#join">Presave</a></div>
+    <span>© 2026 LUNA — a fictional artist, for demonstration · <span class="mono" id="seedlabel"></span></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const mix = a => { a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); a = Math.imul(a ^ (a >>> 16), 0x45d9f3b); return (a ^ (a >>> 16)) >>> 0; };
+  const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } } };
+  const params = new URLSearchParams(location.search);
+
+  const THEMES = [
+    { name: 'Night Drive', bg: '#0a0612', a: '#ff4fd8', b: '#6a5cff', c: '#ffb347' },
+    { name: 'Afterglow', bg: '#120806', a: '#ff7a45', b: '#ff3d77', c: '#ffd166' },
+    { name: 'Neon Tide', bg: '#04121a', a: '#2de2e6', b: '#3b6cff', c: '#b6ff6c' },
+    { name: 'Midnight Bloom', bg: '#0b0a14', a: '#b28dff', b: '#ff8fb1', c: '#8fd3ff' },
+    { name: 'Solar Drift', bg: '#140f04', a: '#ffc53d', b: '#ff6b35', c: '#fff1c1' },
+  ];
+  const TRACKS = [
+    ['Night Drive', 222], ['Afterglow', 245], ['Neon Tide', 198], ['Midnight Bloom', 270],
+    ['Solar Drift', 235], ['Parallel Lines', 178], ['Halcyon', 252], ['Last Light', 207],
+  ];
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+
+  let seed = 0, rnd = null, theme = null, cur = 0, playing = false, elapsed = 0;
+
+  function pick(n, key) {
+    let i = Math.floor(rnd() * n);
+    if (!params.has('seed') && store.get(key) !== null && +store.get(key) === i) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    store.set(key, i); return i;
+  }
+
+  /* ================= audio engine ================= */
+  let AC = null, master, analyser, trackGain, revNode, delayNode, noiseBuf, cfg = null, step = 0, nextTime = 0, schedId = 0, tickId = 0;
+  const SCALES = [[0, 3, 5, 7, 10], [0, 2, 3, 5, 7, 9, 10], [0, 1, 3, 5, 7, 8, 10], [0, 2, 4, 6, 7, 9, 11], [0, 2, 3, 5, 7, 9, 10]];
+  const PROGS = [[0, 5, 3, 4], [0, 3, 5, 4], [0, 5, 2, 6], [0, 2, 5, 3], [0, 4, 5, 3]];
+  function makeConfig(i) {
+    const r = mulberry32(mix(seed + i * 7919 + 13));
+    const scale = SCALES[Math.floor(r() * SCALES.length)], root = 45 + Math.floor(r() * 10);
+    const prog = PROGS[Math.floor(r() * PROGS.length)].map(d => [d, d + 2, d + 4]);
+    const style = Math.floor(r() * 3), bp = Math.round(84 + r() * 34);
+    const cfg = { bpm: bp, scale, root, prog, arpWave: r() < .5 ? 'triangle' : 'square', leadOn: r() < .7, padOn: true };
+    cfg.kick = style === 0 ? [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] : style === 1 ? [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0] : [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0];
+    cfg.snare = style === 2 ? Array.from({ length: 16 }, (_, k) => k === 8 ? 1 : 0) : Array.from({ length: 16 }, (_, k) => k === 4 || k === 12 ? 1 : 0);
+    cfg.hat = Array.from({ length: 16 }, (_, k) => k % 2 === 0 ? 1 : (r() < .35 ? .6 : 0));
+    cfg.bass = Array.from({ length: 16 }, (_, k) => k % 2 === 0 ? (k % 8 === 6 && r() < .5 ? 2 : 1) : (r() < .18 ? 1 : 0));
+    cfg.arp = Array.from({ length: 16 }, () => r() < .72 ? Math.floor(r() * 6) : -1);
+    cfg.lead = Array.from({ length: 16 }, () => (r() < .13 && cfg.leadOn) ? 7 + Math.floor(r() * 8) : -1);
+    return cfg;
+  }
+  const nf = (deg, oct) => 440 * Math.pow(2, (cfg.scale[((deg % cfg.scale.length) + cfg.scale.length) % cfg.scale.length] + 12 * Math.floor(deg / cfg.scale.length) + 12 * (oct + 1) + cfg.root - 69) / 12);
+  function initAudio() {
+    if (AC) return;
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = +$('#vol').value;
+    const comp = AC.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3.5;
+    analyser = AC.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = .84;
+    master.connect(comp); comp.connect(analyser); analyser.connect(AC.destination);
+    // reverb impulse
+    const len = AC.sampleRate * 2.6, ir = AC.createBuffer(2, len, AC.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); }
+    revNode = AC.createConvolver(); revNode.buffer = ir;
+    const rg = AC.createGain(); rg.gain.value = .32; revNode.connect(rg); rg.connect(master);
+    delayNode = AC.createDelay(1); delayNode.delayTime.value = .36;
+    const fb = AC.createGain(); fb.gain.value = .36; const dg = AC.createGain(); dg.gain.value = .28;
+    delayNode.connect(fb); fb.connect(delayNode); delayNode.connect(dg); dg.connect(master);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+    const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  }
+  const env = (g, t, a, d, peak) => { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
+  const out = n => { n.connect(trackGain); };
+  function kick(t) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .12); env(g, t, .002, .3, .95); o.connect(g); out(g); o.start(t); o.stop(t + .36); }
+  function hat(t, v) { const s = AC.createBufferSource(); s.buffer = noiseBuf; const f = AC.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7600; const g = AC.createGain(); env(g, t, .001, .05, .13 * v); s.connect(f); f.connect(g); out(g); s.start(t, Math.random() * .5, .08); }
+  function snare(t) { const s = AC.createBufferSource(); s.buffer = noiseBuf; const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = .7; const g = AC.createGain(); env(g, t, .001, .17, .42); s.connect(f); f.connect(g); out(g); g.connect(revNode); s.start(t, Math.random() * .5, .2); }
+  function bass(t, f, d) { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 5; lp.frequency.setValueAtTime(760, t); lp.frequency.exponentialRampToValueAtTime(170, t + d); const g = AC.createGain(); env(g, t, .006, d, .5); o.connect(lp); lp.connect(g); out(g); o.start(t); o.stop(t + d + .06); }
+  function arp(t, f) { const o = AC.createOscillator(); o.type = cfg.arpWave; o.frequency.value = f; const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; const g = AC.createGain(); env(g, t, .004, .24, .13); o.connect(lp); lp.connect(g); out(g); g.connect(delayNode); g.connect(revNode); o.start(t); o.stop(t + .32); }
+  function pad(t, fs, d) { fs.forEach(f => [-8, 8].forEach(det => { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 820; const g = AC.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.04, t + d * .35); g.gain.linearRampToValueAtTime(.0001, t + d * 1.12); o.connect(lp); lp.connect(g); out(g); g.connect(revNode); o.start(t); o.stop(t + d * 1.2); })); }
+  function lead(t, f, d) { const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = f; const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = 5.2; lg.gain.value = 5; lfo.connect(lg); lg.connect(o.frequency); const g = AC.createGain(); env(g, t, .02, d, .17); o.connect(g); out(g); g.connect(revNode); g.connect(delayNode); o.start(t); lfo.start(t); o.stop(t + d + .12); lfo.stop(t + d + .12); }
+  function scheduleStep(s, t) {
+    const bar = Math.floor(s / 16) % 4, st = s % 16, ch = cfg.prog[bar], sd = 60 / cfg.bpm / 4;
+    if (cfg.kick[st]) kick(t);
+    if (cfg.snare[st]) snare(t);
+    if (cfg.hat[st]) hat(t, cfg.hat[st]);
+    if (cfg.bass[st]) bass(t, nf(ch[0], 1) * (cfg.bass[st] === 2 ? 2 : 1), sd * 1.7);
+    if (cfg.arp[st] >= 0) arp(t, nf(ch[cfg.arp[st] % 3] + 12 * Math.floor(cfg.arp[st] / 3), 4));
+    if (st === 0 && cfg.padOn) pad(t, ch.map(d => nf(d, 3)), sd * 16);
+    if (cfg.lead[st] >= 0) lead(t, nf(cfg.lead[st], 4), sd * 3);
+  }
+  function scheduler() { while (nextTime < AC.currentTime + .14) { scheduleStep(step, nextTime); nextTime += 60 / cfg.bpm / 4; step++; } }
+  function stopTrack() {
+    clearInterval(schedId); clearInterval(tickId);
+    if (trackGain) { const g = trackGain; try { g.gain.cancelScheduledValues(AC.currentTime); g.gain.setTargetAtTime(0, AC.currentTime, .08); } catch (e) { } setTimeout(() => { try { g.disconnect(); } catch (e) { } }, 500); trackGain = null; }
+  }
+  function play(i) {
+    initAudio(); if (AC.state === 'suspended') AC.resume();
+    stopTrack(); cur = (i + TRACKS.length) % TRACKS.length; elapsed = 0; step = 0;
+    cfg = makeConfig(cur);
+    trackGain = AC.createGain(); trackGain.gain.value = .0001; trackGain.gain.linearRampToValueAtTime(1, AC.currentTime + .6); trackGain.connect(master);
+    nextTime = AC.currentTime + .08;
+    schedId = setInterval(scheduler, 30); scheduler();
+    tickId = setInterval(() => { elapsed += .25; if (elapsed >= TRACKS[cur][1]) play(cur + 1); else updateProgress(); }, 250);
+    playing = true; updateUI();
+  }
+  function pause() { stopTrack(); playing = false; updateUI(); }
+  const toggle = () => playing ? pause() : play(cur);
+
+  /* ================= UI ================= */
+  function updateProgress() { $('#prog').style.width = Math.min(100, elapsed / TRACKS[cur][1] * 100) + '%'; $('#tcur').textContent = fmt(elapsed); }
+  function updateUI() {
+    $$('.trk').forEach((b, i) => { b.classList.toggle('on', i === cur && playing); b.querySelector('.n').innerHTML = i === cur && playing ? '<span class="eq"><i></i><i></i><i></i></span>' : String(i + 1).padStart(2, '0'); });
+    $('#nowTitle').textContent = TRACKS[cur][0];
+    $('#nowSub').textContent = playing ? `Track ${cur + 1} of ${TRACKS.length} · ${cfg.bpm} BPM · live synthesis` : 'Paused';
+    $('#tdur').textContent = fmt(TRACKS[cur][1]);
+    $('#vinyl').classList.toggle('on', playing);
+    const ic = playing ? ICON_PAUSE : ICON_PLAY;
+    $('#toggle').innerHTML = ic; $('#heroPlay').innerHTML = ic; $('#heroPlay').classList.toggle('on', playing);
+    updateProgress();
+  }
+  function render(s) {
+    seed = s >>> 0; rnd = mulberry32(mix(seed));
+    theme = THEMES[pick(THEMES.length, 'luna-theme')];
+    const rs = document.documentElement.style;
+    ['bg', 'a', 'b', 'c'].forEach(k => rs.setProperty('--' + k, theme[k]));
+    document.querySelector('meta[name=theme-color]').content = theme.bg;
+    document.title = 'LUNA — ' + theme.name;
+    $('#variant').textContent = theme.name + ' · ' + String(seed % 1000).padStart(3, '0');
+    $('#seedlabel').textContent = 'Mix #' + String(seed % 100000).padStart(5, '0');
+    $('#album').textContent = theme.name; $('#albumH').textContent = theme.name; $('#albumB').textContent = theme.name;
+    $('#tracks').innerHTML = TRACKS.map((t, i) => `<button class="trk" data-i="${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span><b>${t[0]}</b><span>${i % 2 ? 'Side B' : 'Side A'} · generative mix</span></span><span class="d">${fmt(t[1])}</span></button>`).join('');
+    if (playing) play(cur); else updateUI();
+  }
+
+  /* ================= visualizer ================= */
+  const cv = $('#viz'), ctx = cv.getContext('2d'); const data = new Uint8Array(128); let t0 = performance.now();
+  function draw(now) {
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const t = (now - t0) / 1000, R = W / 2 * .56, cx = W / 2, cy = H / 2, N = 96;
+    if (playing && analyser) analyser.getByteFrequencyData(data);
+    const grad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R); grad.addColorStop(0, theme.a); grad.addColorStop(1, theme.b);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < N; i++) {
+      const ang = i / N * Math.PI * 2 - Math.PI / 2;
+      const idle = 10 + 8 * Math.sin(t * 1.4 + i * .35) + 5 * Math.sin(t * .7 - i * .2);
+      const v = playing ? data[Math.floor(i / N * 80)] / 255 : 0;
+      const len = idle * .35 + v * R * .42 + (playing ? 4 : 0);
+      ctx.strokeStyle = grad; ctx.globalAlpha = playing ? .55 + v * .45 : .32;
+      ctx.lineWidth = Math.max(2, W / 260);
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R); ctx.lineTo(cx + Math.cos(ang) * (R + len), cy + Math.sin(ang) * (R + len)); ctx.stroke();
+    }
+    ctx.globalAlpha = .5; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.2)';
+    ctx.beginPath(); ctx.arc(cx, cy, R - 12, 0, 7); ctx.stroke();
+    ctx.globalAlpha = .16; ctx.beginPath(); ctx.arc(cx, cy, R + R * .5 + 6 * Math.sin(t), 0, 7); ctx.stroke();
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  /* ================= events ================= */
+  $('#tracks').addEventListener('click', e => { const b = e.target.closest('.trk'); if (b) { +b.dataset.i === cur && playing ? pause() : play(+b.dataset.i); } });
+  $('#toggle').addEventListener('click', toggle); $('#heroPlay').addEventListener('click', toggle);
+  $('#next').addEventListener('click', () => play(cur + 1)); $('#prev').addEventListener('click', () => play(cur - 1));
+  $('#vol').addEventListener('input', e => { if (master) master.gain.setTargetAtTime(+e.target.value, AC.currentTime, .03); });
+  $('#mail').addEventListener('submit', e => { e.preventDefault(); $('#msg').textContent = 'You’re on the list. See you at the drop.'; e.target.reset(); });
+  $('#shuffle').addEventListener('click', () => {
+    document.body.classList.add('swap');
+    setTimeout(() => { render((Math.random() * 2 ** 32) >>> 0); document.body.classList.remove('swap'); }, 280);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -30px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  render(params.has('seed') ? parseInt(params.get('seed'), 10) || 1 : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
